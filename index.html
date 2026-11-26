@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=circulos-sin-marco" />
+  <link rel="stylesheet" href="style.css?v=perspectiva-v9" />
 </head>
 <body>
 
   <!-- ======================================================================
-       MENÚ FIJO KEBAB DE NAVEGACIÓN ENTRE PÁGINAS (Página 1, Página 2, Página 3)
+       MENÚ FIJO KEBAB DE NAVEGACIÓN ENTRE PÁGINAS (Página 1, 2, 3 y 4 en perspectiva)
        ====================================================================== -->
   <nav id="menu-kebab" class="menu-kebab" aria-label="Navegación entre páginas">
     <button class="kebab-punto activo" data-pagina="1" aria-label="Página 1: Título">
@@ -31,6 +31,10 @@
     <button class="kebab-punto" data-pagina="3" aria-label="Página 3: Mapa interactivo">
       <span class="kebab-circulo"></span>
       <span class="kebab-tooltip">Página 3: Mapa</span>
+    </button>
+    <button id="kebab-punto-4" class="kebab-punto kebab-oculto" data-pagina="4" aria-label="Página 4: Calle en perspectiva" aria-hidden="true">
+      <span class="kebab-circulo"></span>
+      <span class="kebab-tooltip">Página 4: Calle</span>
     </button>
   </nav>
 
@@ -328,10 +332,7 @@
           </g>
         </g>
 
-        <!-- Capa 6: Levantamiento tipográfico y onda/montaña de palabras (aparecen al presionar) -->
-        <g id="capa-edificios" class="capa-edificios"></g>
-
-        <!-- Capa 7: Áreas interactivas para clic y hover -->
+        <!-- Capa 6: Áreas interactivas para clic y hover -->
         <g id="capa-interaccion">
           <!-- Serrano hit -->
           <path class="hit-interactivo" data-sector="serrano" d="M 639.098 341.067 C 720.179 550.755 798.308 704.307 804.318 714.907" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" role="button" tabindex="0" aria-label="Calle Serrano: 100% Contención" />
@@ -350,6 +351,9 @@
           <!-- Plaza Echaurren hit -->
           <path class="hit-interactivo" data-sector="echaurren" d="M 713.594 190.093 L 734.922 269.366 L 566.099 330.538 L 535.016 263.228 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Echaurren: 67% Apertura" />
         </g>
+
+        <!-- Capa 7: Palabras planas interactivas sobre la calle o espacio (encima para permitir clic) -->
+        <g id="capa-edificios" class="capa-edificios"></g>
 
       </g>
     </svg>
@@ -403,12 +407,42 @@
       </div>
     </aside>
 
+    <!-- Vista inmersiva en perspectiva 1 punto de fuga al presionar una palabra clave -->
+    <section id="vista-perspectiva" class="vista-perspectiva" aria-hidden="true" aria-label="Recorrido en perspectiva por la calle">
+      <!-- Escena limpia: solo la calle en perspectiva, edificios 2D a los lados y frases dentro de la calle -->
+      <div id="escena-perspectiva" class="escena-perspectiva">
+        <svg id="svg-perspectiva-fondo" class="svg-perspectiva-fondo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad-calle-persp" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" id="persp-stop-top" stop-color="#F17149" stop-opacity="1" />
+              <stop offset="28%" id="persp-stop-mid" stop-color="#F17149" stop-opacity="1" />
+              <stop offset="100%" id="persp-stop-bot" stop-color="#F17149" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+
+          <!-- Edificios 2D planos levantados semitransparentes del color de la calle (izquierda y derecha) -->
+          <g id="persp-edificios-izq"></g>
+          <g id="persp-edificios-der"></g>
+
+          <!-- Calzada en perspectiva 1 punto de fuga (color de la calle) -->
+          <polygon id="persp-calzada" points="926,340 994,340 1620,1080 300,1080" fill="url(#grad-calle-persp)" />
+        </svg>
+
+        <!-- Pista en perspectiva sobre la calle donde se scrollean las frases completas -->
+        <div id="pista-frases-3d" class="pista-frases-3d">
+          <div id="plano-calle-3d" class="plano-calle-3d">
+            <div id="lista-frases-calle" class="lista-frases-calle"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=circulos-sin-marco"></script>
+  <script src="script.js?v=perspectiva-v10"></script>
 </body>
 </html>
 

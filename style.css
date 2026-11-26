@@ -57,6 +57,10 @@ html, body {
   transition: opacity 400ms ease;
 }
 
+.kebab-punto.kebab-oculto {
+  display: none;
+}
+
 .kebab-punto {
   position: relative;
   background: transparent;
@@ -341,6 +345,8 @@ html, body {
   cursor: default;
   touch-action: manipulation;
   outline: none;
+  transform-origin: center center;
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Manzanas negras sólidas exactas del PDF */
@@ -465,16 +471,11 @@ html, body {
 }
 
 /* ==========================================================================
-   LEVANTAMIENTO DE PALABRAS: ONDA / MONTAÑA Y TIPOGRAFÍA
-   "el levantamiento tienen que ser palabras, bajo el mismo parámetro que antes,
-    es decir la misma disposición que los levantamientos de edificios pero con palabras,
-    siguen apareciendo de a poco y están bien optimizadas las animaciones para que
-    carguen bien de forma fluida.
-    y para que las palabras se lean bien tienen que ser blancas (tipografía montserrat),
-    con fondo blur un poco transparente del color de cada calle haciendo una especie
-    de onda, montaña que tenga la forma que dan las diferentes alturas de las palabras.
-    las palabras van en bold las más repetidas, en light las menos repetidas y regular
-    las que están en medio."
+   PALABRAS PLANAS SOBRE LA CALLE O ESPACIO
+   "ahora ya no quiero que las palabras estén en una montaña, al apretar la calle
+    esas palabras van a estar planas por toda la calle, con las jerarquías que
+    te dije según palabra. las palabras tienen que estar sobre la calle seleccionada
+    y no se pueden salir de este color"
    ========================================================================== */
 .capa-edificios {
   pointer-events: none;
@@ -484,92 +485,64 @@ html, body {
 .grupo-levantamiento-sector {
   pointer-events: none;
   opacity: 0;
-  transition: opacity 280ms ease-out;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .grupo-levantamiento-sector.activo {
   opacity: 1;
 }
 
-/* La onda / montaña curva base con fondo blur y color de la calle (sin líneas ni trazos de borde) */
-.montana-onda-blur {
+/* Palabras planas individuales sobre la calzada: emergen fluidamente con aceleración GPU */
+.palabra-calle-plana {
   opacity: 0;
-  transform-origin: 50% 100%;
-  transform: scaleY(0.04);
-  transition: opacity 380ms ease, transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-  stroke: none !important;
-}
-
-.montana-onda-frente {
-  opacity: 0;
-  transform-origin: 50% 100%;
-  transform: scaleY(0.04);
-  transition: opacity 400ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-  stroke: none !important;
-}
-
-/* Al activarse el sector, la montaña emerge fluidamente según nivel de contención */
-.grupo-levantamiento-sector.activo .montana-onda-blur {
-  opacity: var(--opacidad-blur, 0.55);
-  transform: scaleY(1);
-}
-
-.grupo-levantamiento-sector.activo .montana-onda-frente {
-  opacity: var(--opacidad-frente, 0.75);
-  transform: scaleY(1);
-}
-
-/* Posicionamiento de cada palabra parada en vertical dentro de la montaña */
-.posicion-palabra {
-  pointer-events: none;
-}
-
-/* Palabras levantadas dentro de la montaña: emergen verticalmente con aceleración GPU */
-.palabra-levantada {
-  opacity: 0;
-  transform: translateX(-12px) scale(0.92);
   transform-origin: 0 0;
-  transition: opacity 220ms ease-out, transform 220ms ease-out;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
 
-.grupo-levantamiento-sector.activo .palabra-levantada {
+.grupo-levantamiento-sector.activo .palabra-calle-plana {
   opacity: 1;
-  transform: translateX(0) scale(1);
-  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: all;
+  cursor: pointer;
 }
 
-/* Tipografía Montserrat en blanco puro (#ffffff) parada en vertical con efecto perspectiva isométrica 3D */
-.palabra-texto {
+.grupo-levantamiento-sector.activo .texto-calle-plana {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.grupo-levantamiento-sector.activo .palabra-calle-plana:hover .texto-calle-plana {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
+
+/* Tipografía Montserrat en blanco puro (#ffffff) plana sobre el pavimento */
+.texto-calle-plana {
   font-family: 'Montserrat', sans-serif !important;
   fill: #ffffff !important;
   user-select: none;
   pointer-events: none;
   text-rendering: geometricPrecision;
   text-transform: uppercase;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.40));
+  transition: filter 180ms ease;
 }
 
-.palabra-levantada.peso-bold .palabra-texto {
+.palabra-calle-plana.peso-bold .texto-calle-plana {
   font-weight: 900 !important;
-  letter-spacing: 0.04em;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.52));
+  letter-spacing: 0.08em;
+  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.55));
 }
 
-.palabra-levantada.peso-regular .palabra-texto {
+.palabra-calle-plana.peso-regular .texto-calle-plana {
   font-weight: 600 !important;
-  letter-spacing: 0.035em;
-  filter: drop-shadow(0 1.5px 3.5px rgba(0, 0, 0, 0.40));
+  letter-spacing: 0.07em;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
 }
 
-.palabra-levantada.peso-light .palabra-texto {
+.palabra-calle-plana.peso-light .texto-calle-plana {
   font-weight: 400 !important;
-  letter-spacing: 0.03em;
-  filter: drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.32));
+  letter-spacing: 0.06em;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
 }
 
 .modo-enfoque .elemento-hover-elevado {
@@ -647,39 +620,11 @@ html, body {
 }
 
 /* ==========================================================================
-   RECTÁNGULO A LA DERECHA CON INFORMACIÓN DETALLADA (AL APRETAR)
-   "aparecerá un rectángulo a la derecha de lo seleccionado con la información...
-    al presionar y cuando aparece el rectangulo es que aparecerá el resto de la
-    información que está actualmente"
+   RECTÁNGULO DE INFORMACIÓN (ELIMINADO EN ZOOM A PETICIÓN DEL USUARIO)
+   Solo se hace zoom y rotación a la calle
    ========================================================================== */
 .panel-info {
-  position: absolute;
-  top: 36px;
-  right: 360px;
-  right: clamp(160px, 19vw, 380px);
-  bottom: 36px;
-  width: min(390px, calc(100vw - 48px));
-  max-height: calc(100vh - 72px);
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
-  z-index: 60;
-  padding: 32px 28px;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  opacity: 0;
-  transform: translateX(45px);
-  pointer-events: none;
-  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.panel-info.abierto,
-.panel-info.visible {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
+  display: none !important;
 }
 
 .btn-cerrar-info {
@@ -871,5 +816,112 @@ html, body {
   }
   .kebab-tooltip {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   VISTA INMERSIVA EN PERSPECTIVA (1 PUNTO DE FUGA + SCROLL DE FRASES)
+   Al presionar cualquier palabra clave sobre una calle o plaza se entra al
+   lugar en perspectiva con edificios 2D semitransparentes del color de la calle
+   y las respuestas completas de la encuesta en perspectiva scrolleable.
+   ========================================================================== */
+.vista-perspectiva {
+  --color-calle: #F17149;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.985);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.vista-perspectiva.abierta {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.escena-perspectiva {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.svg-perspectiva-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Contenedor 3D en perspectiva real alineado y recortado estrictamente dentro de la calzada */
+.pista-frases-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 620px;
+  perspective-origin: 50% 31.5%;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: polygon(48.3% 31.5%, 51.7% 31.5%, 83.2% 100%, 16.8% 100%);
+  -webkit-clip-path: polygon(48.3% 31.5%, 51.7% 31.5%, 83.2% 100%, 16.8% 100%);
+}
+
+/* Renderizado interno a 2x + scale(0.5) para nitidez absoluta sin desenfoque al proyectar en perspectiva */
+.plano-calle-3d {
+  position: absolute;
+  left: 50%;
+  top: 31.5%;
+  width: min(740px, 72vw);
+  height: 240vh;
+  transform-origin: 50% 0%;
+  transform: translateX(-50%) rotateX(58deg) scale(0.5);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000000 26%, #000000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000000 26%, #000000 95%, transparent 100%);
+}
+
+.lista-frases-calle {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 38px;
+  padding-top: 80px;
+  padding-bottom: 60px;
+}
+
+/* Frases más chicas, nítidas (sin blur ni sombra difusa) y 100% dentro de la calzada */
+.frase-perspectiva {
+  width: 82%;
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(19px, 2.0vw, 25px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  padding: 6px 10px;
+}
+
+.frase-perspectiva .frase-resaltada {
+  font-weight: 900;
+}
+
+@media (max-width: 768px) {
+  .plano-calle-3d {
+    width: 82vw;
   }
 }

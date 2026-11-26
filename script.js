@@ -14,7 +14,7 @@ const datosSectores = {
     contencion: 15,
     cruce: 0,
     apertura: 0,
-    enfoque: { x: 722, y: 528, zoom: 1.8 },
+    enfoque: { x: 722, y: 528, zoom: 2.25 },
     descripcion: '15 de 15 personas perciben contención absoluta. La marcada verticalidad de los edificios de 4 a 5 pisos y el perfil angosto de la calzada producen una fuerte sensación de resguardo, densidad y cobijo urbano continuo.'
   },
   cochrane: {
@@ -25,7 +25,7 @@ const datosSectores = {
     contencion: 7,
     cruce: 7,
     apertura: 1,
-    enfoque: { x: 814, y: 488, zoom: 2.2 },
+    enfoque: { x: 814, y: 488, zoom: 2.35 },
     descripcion: '47% percibe contención y 47% cruce perceptivo. Es un corredor continuo de fachadas patrimoniales que canalizan el flujo peatonal conectando Plaza Echaurren con Plaza Sotomayor bajo un enmarque espacial constante.'
   },
   blanco: {
@@ -36,7 +36,7 @@ const datosSectores = {
     contencion: 11,
     cruce: 3,
     apertura: 1,
-    enfoque: { x: 902, y: 386, zoom: 2.2 },
+    enfoque: { x: 902, y: 386, zoom: 2.35 },
     descripcion: '11 de 15 personas perciben contención. Vía comercial histórica de alta densidad, definida por bloques de gran masa construida y una línea de cornisa continua y homogénea a ambos lados.'
   },
   errazuriz: {
@@ -47,7 +47,7 @@ const datosSectores = {
     contencion: 5,
     cruce: 6,
     apertura: 4,
-    enfoque: { x: 1166, y: 511, zoom: 1.85 },
+    enfoque: { x: 1166, y: 511, zoom: 2.10 },
     descripcion: 'Avenida ancha junto a la faja ferroviaria y el mar; ofrece horizontes abiertos que equilibran la contención de los edificios comerciales con el desahogo visual hacia el puerto.'
   },
   sotomayor: {
@@ -58,7 +58,7 @@ const datosSectores = {
     contencion: 1,
     cruce: 2,
     apertura: 12,
-    enfoque: { x: 929, y: 776, zoom: 2.2 },
+    enfoque: { x: 929, y: 776, zoom: 2.3 },
     guias: [
       [[988, 684], [1042, 772]],
       [[1042, 772], [869, 895]],
@@ -75,7 +75,7 @@ const datosSectores = {
     contencion: 2,
     cruce: 4,
     apertura: 9,
-    enfoque: { x: 1066, y: 696, zoom: 2.6 },
+    enfoque: { x: 1066, y: 696, zoom: 2.65 },
     guias: [
       [[1085, 633], [1131, 706]],
       [[1131, 706], [1048, 759]],
@@ -92,7 +92,7 @@ const datosSectores = {
     contencion: 0,
     cruce: 0,
     apertura: 15,
-    enfoque: { x: 1230, y: 530, zoom: 2.2 },
+    enfoque: { x: 1230, y: 530, zoom: 2.3 },
     guias: [
       [[1195, 550], [1215, 610]]
     ],
@@ -106,7 +106,7 @@ const datosSectores = {
     contencion: 2,
     cruce: 3,
     apertura: 10,
-    enfoque: { x: 637, y: 263, zoom: 2.6 },
+    enfoque: { x: 637, y: 263, zoom: 2.65 },
     guias: [
       [[535, 263], [566, 330]],
       [[566, 330], [735, 269]],
@@ -118,16 +118,11 @@ const datosSectores = {
 };
 
 /* ==========================================================================
-   LEVANTAMIENTOS DE PALABRAS: ONDA / MONTAÑA TIPOGRÁFICA
-   "ahora ya no son edificios, ahora el levantamiento tienen que ser palabras,
-    bajo el mismo parámetro que antes, es decir la misma disposición que los
-    levantamientos de edificios pero con palabras, siguen apareciendo de a poco
-    y están bien optimizadas las animaciones para que carguen bien de forma fluida.
-    y para que las palabras se lean bien tienen que ser blancas (tipografía montserrat),
-    con fondo blur un poco transparente del color de cada calle haciendo una especie
-    de onda, montaña que tenga la forma que dan las diferentes alturas de las palabras.
-    las palabras van en bold las más repetidas, en light las menos repetidas y regular
-    las que están en medio."
+   PALABRAS PLANAS SOBRE LA CALLE Y ESPACIOS
+   "ahora ya no quiero que las palabras estén en una montaña, al apretar la calle
+    esas palabras van a estar planas por toda la calle, con las jerarquías que
+    te dije según palabra. las palabras tienen que estar sobre la calle seleccionada
+    y no se pueden salir de este color"
    ========================================================================== */
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const mapaSvg = document.getElementById('mapa-svg');
@@ -141,532 +136,508 @@ function crearSVG(tag, attrs = {}) {
   return el;
 }
 
-// Datos oficiales de palabras clave y cantidad de respuestas por sector
-// Datos oficiales de palabras clave y cantidad exacta de respuestas por sector (separadas, sin slash)
+// Datos oficiales de palabras clave, cantidad exacta de respuestas y jerarquía por sector
 const DATOS_ENCUESTA_PALABRAS = {
-  muelle: [
-    { palabras: ['Amplio', 'Amplitud'], valor: 7, peso: 'bold' },
-    { palabras: ['Mar'], valor: 7, peso: 'bold' },
-    { palabras: ['Vista'], valor: 7, peso: 'bold' },
-    { palabras: ['Abierto'], valor: 2, peso: 'light' },
-    { palabras: ['Libre'], valor: 2, peso: 'light' },
-    { palabras: ['Cielo'], valor: 2, peso: 'light' },
-    { palabras: ['Construcciones'], valor: 2, peso: 'light' }
-  ],
-  errazuriz: [
-    { palabras: ['Edificios'], valor: 10, peso: 'bold' },
-    { palabras: ['Ancho'], valor: 3, peso: 'regular' },
-    { palabras: ['Autos', 'Vehículos'], valor: 3, peso: 'regular' },
-    { palabras: ['Amplio'], valor: 2, peso: 'regular' },
-    { palabras: ['Cerrado'], valor: 2, peso: 'regular' },
-    { palabras: ['Vista'], valor: 2, peso: 'regular' },
-    { palabras: ['Angosto'], valor: 1, peso: 'light' }
-  ],
-  sotomayor: [
-    { palabras: ['Edificios'], valor: 6, peso: 'bold' },
-    { palabras: ['Despejado'], valor: 3, peso: 'regular' },
-    { palabras: ['Caminar'], valor: 3, peso: 'regular' },
-    { palabras: ['Amplio'], valor: 2, peso: 'regular' },
-    { palabras: ['Extenso'], valor: 2, peso: 'regular' },
-    { palabras: ['Espacioso'], valor: 2, peso: 'regular' },
-    { palabras: ['Feria'], valor: 1, peso: 'light' }
-  ],
-  monumento: [
-    { palabras: ['Edificios'], valor: 5, peso: 'bold' },
-    { palabras: ['Rodeado'], valor: 4, peso: 'regular' },
-    { palabras: ['Amplio'], valor: 3, peso: 'regular' },
-    { palabras: ['Abierto'], valor: 2, peso: 'regular' },
-    { palabras: ['Extenso'], valor: 1, peso: 'light' },
-    { palabras: ['Encerrado'], valor: 1, peso: 'light' }
-  ],
-  blanco: [
-    { palabras: ['Edificios'], valor: 14, peso: 'bold' },
-    { palabras: ['Cerca', 'Cercanos', 'Cercanía'], valor: 6, peso: 'bold' },
-    { palabras: ['Altos', 'Altas'], valor: 5, peso: 'regular' },
-    { palabras: ['Pasillo'], valor: 2, peso: 'regular' },
-    { palabras: ['Cerrado', 'Encerrado'], valor: 2, peso: 'regular' },
-    { palabras: ['Fachadas'], valor: 1, peso: 'light' },
-    { palabras: ['Oscura'], valor: 1, peso: 'light' }
+  serrano: [
+    { texto: 'EDIFICIOS', valor: 6, peso: 'bold' },
+    { texto: 'FACHADAS', valor: 3, peso: 'regular' },
+    { texto: 'ANGOSTO', valor: 3, peso: 'regular' },
+    { texto: 'CERRADO', valor: 3, peso: 'regular' },
+    { texto: 'PASILLO', valor: 2, peso: 'light' },
+    { texto: 'CONTINUA', valor: 2, peso: 'light' },
+    { texto: 'ALTOS', valor: 2, peso: 'light' }
   ],
   cochrane: [
-    { palabras: ['Estrecho', 'Angosto'], valor: 8, peso: 'bold' },
-    { palabras: ['Edificios'], valor: 7, peso: 'bold' },
-    { palabras: ['Cerca', 'Cercanos', 'Próximos'], valor: 6, peso: 'bold' },
-    { palabras: ['Pasillo'], valor: 1, peso: 'light' },
-    { palabras: ['Caminar'], valor: 1, peso: 'light' },
-    { palabras: ['Vehículos'], valor: 1, peso: 'light' }
+    { texto: 'ESTRECHO', valor: 8, peso: 'bold' },
+    { texto: 'EDIFICIOS', valor: 7, peso: 'bold' },
+    { texto: 'CERCA', valor: 6, peso: 'bold' },
+    { texto: 'PASILLO', valor: 1, peso: 'light' },
+    { texto: 'CAMINAR', valor: 1, peso: 'light' },
+    { texto: 'VEHÍCULOS', valor: 1, peso: 'light' }
   ],
-  serrano: [
-    { palabras: ['Edificios'], valor: 6, peso: 'bold' },
-    { palabras: ['Fachadas'], valor: 3, peso: 'regular' },
-    { palabras: ['Angosto'], valor: 3, peso: 'regular' },
-    { palabras: ['Cerrado', 'Encerrado'], valor: 3, peso: 'regular' },
-    { palabras: ['Pasillo', 'Corredor'], valor: 2, peso: 'light' },
-    { palabras: ['Continuidad', 'Continua'], valor: 2, peso: 'light' },
-    { palabras: ['Altos', 'Altas'], valor: 2, peso: 'light' }
+  blanco: [
+    { texto: 'EDIFICIOS', valor: 14, peso: 'bold' },
+    { texto: 'CERCA', valor: 6, peso: 'bold' },
+    { texto: 'ALTOS', valor: 5, peso: 'regular' },
+    { texto: 'PASILLO', valor: 2, peso: 'regular' },
+    { texto: 'CERRADO', valor: 2, peso: 'regular' },
+    { texto: 'FACHADAS', valor: 1, peso: 'light' },
+    { texto: 'OSCURA', valor: 1, peso: 'light' }
+  ],
+  errazuriz: [
+    { texto: 'EDIFICIOS', valor: 10, peso: 'bold' },
+    { texto: 'ANCHO', valor: 3, peso: 'regular' },
+    { texto: 'VEHÍCULOS', valor: 3, peso: 'regular' },
+    { texto: 'AMPLIO', valor: 2, peso: 'regular' },
+    { texto: 'CERRADO', valor: 2, peso: 'regular' },
+    { texto: 'VISTA', valor: 2, peso: 'regular' },
+    { texto: 'ANGOSTO', valor: 1, peso: 'light' }
+  ],
+  sotomayor: [
+    { texto: 'EDIFICIOS', valor: 6, peso: 'bold' },
+    { texto: 'DESPEJADO', valor: 3, peso: 'regular' },
+    { texto: 'CAMINAR', valor: 3, peso: 'regular' },
+    { texto: 'AMPLIO', valor: 2, peso: 'regular' },
+    { texto: 'EXTENSO', valor: 2, peso: 'regular' },
+    { texto: 'ESPACIOSO', valor: 2, peso: 'regular' },
+    { texto: 'FERIA', valor: 1, peso: 'light' }
+  ],
+  monumento: [
+    { texto: 'EDIFICIOS', valor: 5, peso: 'bold' },
+    { texto: 'RODEADO', valor: 4, peso: 'regular' },
+    { texto: 'AMPLIO', valor: 3, peso: 'regular' },
+    { texto: 'ABIERTO', valor: 2, peso: 'regular' },
+    { texto: 'EXTENSO', valor: 1, peso: 'light' },
+    { texto: 'ENCERRADO', valor: 1, peso: 'light' }
   ],
   echaurren: [
-    { palabras: ['Edificios'], valor: 8, peso: 'bold' },
-    { palabras: ['Amplio'], valor: 6, peso: 'bold' },
-    { palabras: ['Rodeado', 'Rodean'], valor: 5, peso: 'regular' },
-    { palabras: ['Abierto'], valor: 3, peso: 'regular' },
-    { palabras: ['Locales'], valor: 2, peso: 'regular' },
-    { palabras: ['Árboles'], valor: 2, peso: 'regular' },
-    { palabras: ['Espaciosa'], valor: 1, peso: 'light' },
-    { palabras: ['Extenso'], valor: 1, peso: 'light' }
+    { texto: 'EDIFICIOS', valor: 8, peso: 'bold' },
+    { texto: 'AMPLIO', valor: 6, peso: 'bold' },
+    { texto: 'RODEADO', valor: 5, peso: 'regular' },
+    { texto: 'ABIERTO', valor: 3, peso: 'regular' },
+    { texto: 'LOCALES', valor: 2, peso: 'regular' },
+    { texto: 'ÁRBOLES', valor: 2, peso: 'regular' },
+    { texto: 'ESPACIOSA', valor: 1, peso: 'light' },
+    { texto: 'EXTENSO', valor: 1, peso: 'light' }
+  ],
+  muelle: [
+    { texto: 'AMPLITUD', valor: 7, peso: 'bold' },
+    { texto: 'MAR', valor: 7, peso: 'bold' },
+    { texto: 'VISTA', valor: 7, peso: 'bold' },
+    { texto: 'ABIERTO', valor: 2, peso: 'light' },
+    { texto: 'LIBRE', valor: 2, peso: 'light' },
+    { texto: 'CIELO', valor: 2, peso: 'light' },
+    { texto: 'CONSTRUCCIONES', valor: 2, peso: 'light' }
   ]
 };
 
-// ==========================================================================
-// LEVANTAMIENTO TIPOGRÁFICO: MONTAÑA CURVA ADAPTATIVA Y PALABRAS EN VERTICAL
-// "que el fondo de las palabras sea una montaña curva que se adapta a la forma
-//  de las palabras, las palabras deben ir paradas en vertical mezcladas utilizando
-//  los parámetros: en bold las más repetidas, en light las menos repetidas y regular
-//  las que están en medio... escritas hacia arriba de diferentes tamaños, más grandes
-//  las más repetidas y más pequeñas las menos repetidas, y no pueden salir de las
-//  montañas ya hechas, deben estar dentro."
-// ==========================================================================
-
-// Función para intercalar armónicamente las palabras según encuesta
-// Creando el patrón rítmico de onda: Cima (bold) -> Bajada (regular) -> Valle (light) -> Subida (regular)
-function generarSecuenciaPalabrasOnda(id, ladoIdx, numPuntos) {
-  const def = DATOS_ENCUESTA_PALABRAS[id];
-  if (!def) return [];
-
-  const boldWords = [];
-  const regularWords = [];
-  const lightWords = [];
-
-  def.forEach(item => {
-    item.palabras.forEach(w => {
-      const obj = { texto: w, valor: item.valor, peso: item.peso };
-      if (item.peso === 'bold') boldWords.push(obj);
-      else if (item.peso === 'regular') regularWords.push(obj);
-      else lightWords.push(obj);
-    });
-  });
-
-  // Ordenar por cantidad de votos de mayor a menor
-  boldWords.sort((a, b) => b.valor - a.valor);
-  regularWords.sort((a, b) => b.valor - a.valor);
-  lightWords.sort((a, b) => b.valor - a.valor);
-
-  // Fallbacks seguros si alguna categoría está vacía en algún sector
-  const poolBold = boldWords.length > 0 ? boldWords : (regularWords.length > 0 ? regularWords : lightWords);
-  const poolRegular = regularWords.length > 0 ? regularWords : (lightWords.length > 0 ? lightWords : poolBold);
-  const poolLight = lightWords.length > 0 ? lightWords : (regularWords.length > 0 ? regularWords : poolBold);
-
-  const resultado = [];
-  // Desfase de fase en el lado opuesto de la calle para crear un contrapunto visual orgánico
-  const offsetFase = ladoIdx === 1 ? 2 : 0;
-
-  for (let k = 0; k < numPuntos; k++) {
-    const paso = (k + offsetFase) % 4;
-    let palabra;
-    if (paso === 0) {
-      // Cima de la montaña: palabra en bold más repetida
-      palabra = poolBold[(Math.floor(k / 4) + ladoIdx) % poolBold.length];
-    } else if (paso === 2) {
-      // Valle de la montaña: palabra en light menos repetida
-      palabra = poolLight[(Math.floor(k / 4) + ladoIdx) % poolLight.length];
-    } else {
-      // Pendiente intermedia: palabra regular
-      palabra = poolRegular[(k + ladoIdx) % poolRegular.length];
-    }
-    resultado.push(palabra);
-  }
-
-  return resultado;
-}
-
-// Muestreo preciso de puntos sobre la acera de una calle en distancia d
-function getSidewalkPointCalle(hit, totalL, d, ladoSign, offsetLateral) {
-  const dClamped = Math.max(0, Math.min(totalL, d));
-  const p = hit.getPointAtLength(dClamped);
-  const pAnt = hit.getPointAtLength(Math.max(0, dClamped - 4));
-  const pSig = hit.getPointAtLength(Math.min(totalL, dClamped + 4));
-  const ang = Math.atan2(pSig.y - pAnt.y, pSig.x - pAnt.x);
-  const nx = -Math.sin(ang);
-  const ny = Math.cos(ang);
-  return {
-    x: p.x + ladoSign * nx * offsetLateral,
-    y: p.y + ladoSign * ny * offsetLateral,
-    ang: ang
-  };
-}
-
-// Guías base de plazas y áreas
-function getAreaGuidePoints(id, ladoSign) {
-  let p1, p2;
-  if (id === 'sotomayor') {
-    if (ladoSign === -1) {
-      p1 = { x: 790, y: 760 }; p2 = { x: 1010, y: 670 };
-    } else {
-      p1 = { x: 840, y: 910 }; p2 = { x: 1060, y: 775 };
-    }
-  } else if (id === 'monumento') {
-    if (ladoSign === -1) {
-      p1 = { x: 990, y: 685 }; p2 = { x: 1065, y: 775 };
-    } else {
-      p1 = { x: 1070, y: 620 }; p2 = { x: 1145, y: 715 };
-    }
-  } else if (id === 'muelle') {
-    if (ladoSign === -1) {
-      p1 = { x: 1160, y: 610 }; p2 = { x: 1270, y: 360 };
-    } else {
-      p1 = { x: 1220, y: 645 }; p2 = { x: 1330, y: 410 };
-    }
-  } else if (id === 'echaurren') {
-    if (ladoSign === -1) {
-      p1 = { x: 520, y: 280 }; p2 = { x: 740, y: 180 };
-    } else {
-      p1 = { x: 540, y: 350 }; p2 = { x: 760, y: 250 };
-    }
-  } else {
-    p1 = { x: 700, y: 500 }; p2 = { x: 800, y: 500 };
-  }
-  return { p1, p2 };
-}
-
-// Muestreo lineal en plazas o áreas
-function getSidewalkPointArea(p1, p2, t) {
-  const dx = p2.x - p1.x;
-  const dy = p2.y - p1.y;
-  return {
-    x: p1.x + dx * t,
-    y: p1.y + dy * t,
-    ang: Math.atan2(dy, dx)
-  };
-}
-
-// Curva Bézier cúbica suave continua que modela la silueta curva de la montaña
-function splineCurvaMontaña(pts) {
-  if (pts.length < 2) return '';
-  let d = '';
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = i > 0 ? pts[i - 1] : pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = i < pts.length - 2 ? pts[i + 2] : p2;
-
-    const dx = p2.x - p1.x;
-
-    // Tangentes cúbicas amortiguadas para que la curva no cree caídas bruscas entre cumbres
-    const cp1x = p1.x + dx * 0.36;
-    const cp1y = p1.y + (p2.y - p0.y) * 0.22;
-    const cp2x = p2.x - dx * 0.36;
-    const cp2y = p2.y - (p3.y - p1.y) * 0.22;
-
-    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-  }
-  return d;
-}
-
-// Crear gradientes en <defs> para el fondo transparente con color de cada calle
 const defsSvg = mapaSvg.querySelector('defs') || mapaSvg.insertBefore(crearSVG('defs'), mapaSvg.firstChild);
 
-Object.keys(datosSectores).forEach(id => {
-  const sec = datosSectores[id];
-  const ratioCont = sec.contencion / TOTAL_ENCUESTAS;
-  const gradId = `grad-montana-${id}`;
-  if (!document.getElementById(gradId)) {
-    const grad = crearSVG('linearGradient', {
-      id: gradId,
-      x1: '0%', y1: '0%', x2: '0%', y2: '100%'
-    });
-    const opTop = (0.78 + 0.18 * ratioCont).toFixed(2);
-    const opMid = (0.48 + 0.32 * ratioCont).toFixed(2);
-    const opBot = (0.16 + 0.20 * ratioCont).toFixed(2);
-
-    grad.appendChild(crearSVG('stop', { offset: '0%', 'stop-color': sec.color, 'stop-opacity': opTop }));
-    grad.appendChild(crearSVG('stop', { offset: '65%', 'stop-color': sec.color, 'stop-opacity': opMid }));
-    grad.appendChild(crearSVG('stop', { offset: '100%', 'stop-color': sec.color, 'stop-opacity': opBot }));
-    defsSvg.appendChild(grad);
-  }
-});
-
-// Construir la montaña curva y las palabras paradas en vertical
-function crearLevantamientoLado(gOndas, gPalabras, sec, id, ladoIdx, ladoSign, ratioContencion) {
-  let hit = null;
-  let totalL = 0;
-  let dStart = 0;
-  let dEnd = 0;
-  let usableL = 0;
-  let offsetLateral = 24;
-  let p1Area = null, p2Area = null;
-
-  if (sec.tipoGeom === 'calle') {
-    hit = document.querySelector(`.hit-interactivo[data-sector="${id}"]`);
-    if (!hit || !hit.getTotalLength) return;
-    totalL = hit.getTotalLength();
-    const startRatio = id === 'errazuriz' ? 0.08 : 0.03;
-    const endRatio = id === 'errazuriz' ? 0.88 : 0.97;
-    dStart = totalL * startRatio;
-    dEnd = totalL * endRatio;
-    usableL = dEnd - dStart;
-    offsetLateral = id === 'errazuriz' ? 46 : (id === 'serrano' ? 26 : 24);
-  } else {
-    const guides = getAreaGuidePoints(id, ladoSign);
-    p1Area = guides.p1;
-    p2Area = guides.p2;
-    usableL = Math.hypot(p2Area.x - p1Area.x, p2Area.y - p1Area.y);
-  }
-
-  if (usableL < 40) return;
-
-  // Cantidad óptima de puntos para que las palabras tengan espacio horizontal cómodo
-  // y nunca choquen entre sí
-  let numPuntos;
-  if (id === 'errazuriz') {
-    numPuntos = 16;
-  } else if (id === 'blanco') {
-    numPuntos = 14;
-  } else if (id === 'serrano' || id === 'cochrane') {
-    numPuntos = 12;
-  } else if (id === 'monumento') {
-    numPuntos = 5;
-  } else {
-    numPuntos = Math.max(4, Math.min(10, Math.round(usableL / 28)));
-  }
-
-  const palabrasLado = generarSecuenciaPalabrasOnda(id, ladoIdx, numPuntos);
-  if (!palabrasLado || palabrasLado.length === 0) return;
-
-  const minVal = Math.min(...palabrasLado.map(p => p.valor));
-  const maxVal = Math.max(...palabrasLado.map(p => p.valor));
-  const spanVal = (maxVal - minVal) || 1;
-
-  // Muestreo equidistante de puntos base en la acera
-  const basePts = [];
-  for (let i = 0; i < numPuntos; i++) {
-    const t = numPuntos === 1 ? 0.5 : i / (numPuntos - 1);
-    let pt;
-    if (sec.tipoGeom === 'calle') {
-      pt = getSidewalkPointCalle(hit, totalL, dStart + t * usableL, ladoSign, offsetLateral);
-    } else {
-      pt = getSidewalkPointArea(p1Area, p2Area, t);
-    }
-    basePts.push(pt);
-  }
-
-  const topPts = [];
-  const datosPalabras = [];
-
-  for (let i = 0; i < numPuntos; i++) {
-    const p = palabrasLado[i];
-    const valNorm = (p.valor - minVal) / spanVal;
-
-    // Jerarquía visual tipográfica: bold más grandes, regular medianas, light más pequeñas
-    let fontSize;
-    if (p.peso === 'bold') {
-      fontSize = Math.round(11.5 + 3.0 * ratioContencion + 1.5 * valNorm);
-    } else if (p.peso === 'regular') {
-      fontSize = Math.round(9.2 + 2.0 * ratioContencion + 0.8 * valNorm);
-    } else {
-      fontSize = Math.round(7.6 + 1.2 * ratioContencion);
-    }
-    fontSize = Math.max(fontSize, 7.2);
-
-    // Longitud física del texto vertical hacia arriba
-    const charW = fontSize * 0.70;
-    const largoTexto = Math.round(p.texto.length * charW);
-
-    // Márgenes superior e inferior dentro de la montaña
-    const margenBase = Math.round(5 + 4 * ratioContencion);
-    // Margen superior holgado garantizado para que el texto NUNCA toque la cresta de la montaña
-    const margenCresta = Math.round(18 + 18 * ratioContencion);
-
-    const hMinWord = largoTexto + margenBase + margenCresta;
-    const hContencion = Math.round(28 + 65 * Math.pow(ratioContencion, 0.85) + (14 + 18 * ratioContencion) * valNorm);
-    const h = Math.max(hContencion, hMinWord);
-
-    const B = basePts[i];
-    const T = { x: B.x, y: B.y - h };
-    topPts.push(T);
-
-    // Ángulo e inclinación isométrica exacta según la calzada en el punto B (estilo afiche "UPON GRACE")
-    const streetAng = B.ang !== undefined ? B.ang : Math.PI / 3;
-    let crossAng = (sec.tipoGeom === 'calle') ? (streetAng - Math.PI / 2) : streetAng;
-    while (crossAng > Math.PI / 2) crossAng -= Math.PI;
-    while (crossAng < -Math.PI / 2) crossAng += Math.PI;
-
-    // Coseno y seno acotados para garantizar legibilidad óptima y proporción condensada del afiche "GRACE"
-    let cosA = Math.max(0.74, Math.abs(Math.cos(crossAng)));
-    let sinA = Math.sin(crossAng);
-    sinA = Math.max(-0.46, Math.min(0.46, sinA));
-
-    // Proporción condensada estilizada estilo afiche "UPON GRACE" (scaleW = 0.84)
-    const scaleW = 0.84;
-    const cMat = (cosA * scaleW).toFixed(5);
-    const dMat = (sinA * scaleW).toFixed(5);
-
-    datosPalabras.push({
-      p,
-      fontSize,
-      largoTexto,
-      margenBase,
-      B,
-      T,
-      h,
-      cMat,
-      dMat
+// Clonar una sola vez las manzanas negras en <defs> en color #000000 para restarlas de las máscaras de calles,
+// garantizando que ninguna letra pueda montarse sobre un edificio negro ni salir del color de la calle.
+let gManzanasMascara = document.getElementById('mask-manzanas-negro');
+if (!gManzanasMascara) {
+  gManzanasMascara = crearSVG('g', { id: 'mask-manzanas-negro' });
+  const capaManzanas = document.getElementById('capa-manzanas');
+  if (capaManzanas) {
+    capaManzanas.querySelectorAll('.bloque-manzana').forEach(p => {
+      const c = p.cloneNode(true);
+      c.removeAttribute('class');
+      c.setAttribute('fill', '#000000');
+      c.setAttribute('stroke', 'none');
+      gManzanasMascara.appendChild(c);
     });
   }
-
-  // Puntos suaves en los extremos para anclar la montaña curva a la calzada
-  const vStart = { x: basePts[0].x - basePts[1].x, y: basePts[0].y - basePts[1].y };
-  const distS = Math.hypot(vStart.x, vStart.y) || 1;
-  const TStart = { x: basePts[0].x + (vStart.x / distS) * 20, y: basePts[0].y + (vStart.y / distS) * 20 };
-
-  const vEnd = { x: basePts[numPuntos - 1].x - basePts[numPuntos - 2].x, y: basePts[numPuntos - 1].y - basePts[numPuntos - 2].y };
-  const distE = Math.hypot(vEnd.x, vEnd.y) || 1;
-  const TEnd = { x: basePts[numPuntos - 1].x + (vEnd.x / distE) * 20, y: basePts[numPuntos - 1].y + (vEnd.y / distE) * 20 };
-
-  // Silueta de la montaña curva que se adapta a la forma dada por las diferentes alturas de las palabras
-  const dCresta = `M ${TStart.x.toFixed(1)} ${TStart.y.toFixed(1)}` + splineCurvaMontaña([TStart, ...topPts, TEnd]);
-  const baseRev = [TEnd, ...basePts.slice().reverse(), TStart];
-  const dMontana = dCresta + splineCurvaMontaña(baseRev) + ' Z';
-
-  // ID único de clip-path para asegurar que las palabras queden 100% dentro de la montaña curva
-  const clipId = `clip-montana-${id}-${ladoIdx}`;
-  let clipEl = document.getElementById(clipId);
-  if (!clipEl) {
-    clipEl = crearSVG('clipPath', { id: clipId });
-    defsSvg.appendChild(clipEl);
-  }
-  while (clipEl.firstChild) clipEl.removeChild(clipEl.firstChild);
-  clipEl.appendChild(crearSVG('path', { d: dMontana }));
-
-  // Capa 1: Fondo blur translúcido del color del sector
-  const pathBlur = crearSVG('path', {
-    class: 'montana-onda-blur',
-    d: dMontana,
-    fill: `url(#grad-montana-${id})`,
-    filter: 'url(#blur-montana)',
-    stroke: 'none'
-  });
-  gOndas.appendChild(pathBlur);
-
-  // Capa 2: Frente nítido translúcido del color del sector
-  const pathFrente = crearSVG('path', {
-    class: 'montana-onda-frente',
-    d: dMontana,
-    fill: `url(#grad-montana-${id})`,
-    stroke: 'none'
-  });
-  gOndas.appendChild(pathFrente);
-
-  // Contenedor de palabras de este lado, vinculado estrictamente al clipPath de la montaña curva
-  const gPalabrasLado = crearSVG('g', {
-    class: 'contenedor-palabras-lado',
-    'clip-path': `url(#${clipId})`
-  });
-
-  // Palabras PARADAS EN VERTICAL dentro de la montaña curva, escritas hacia arriba
-  for (let i = 0; i < numPuntos; i++) {
-    const item = datosPalabras[i];
-    const p = item.p;
-
-    // Base del texto parado en vertical: empieza en B.y - margenBase y sube verticalmente hacia la cresta
-    const yBase = item.B.y - item.margenBase;
-
-    // Matriz de proyección isométrica: dirección 100% vertical hacia arriba (0, -1)
-    // y trazos transversales/línea base acompañando la pendiente exacta de la calzada (cMat, dMat)
-    const gWordPos = crearSVG('g', {
-      class: 'posicion-palabra',
-      transform: `matrix(0, -1, ${item.cMat}, ${item.dMat}, ${item.B.x.toFixed(1)}, ${yBase.toFixed(1)})`
-    });
-
-    // Elemento animado individual (escalonado con GPU)
-    const gWordAnim = crearSVG('g', {
-      class: `palabra-levantada peso-${p.peso}`
-    });
-    gWordAnim.style.transitionDelay = `${(ladoIdx * 2 + (i % 8)) * 35 + 40}ms`;
-
-    // Texto en Montserrat blanco puro (#ffffff) parado en vertical (SIN NÚMERO Y CON CONTRASTE VECTORIAL)
-    const txt = crearSVG('text', {
-      class: 'palabra-texto',
-      x: '0',
-      y: '0',
-      fill: '#ffffff',
-      'text-anchor': 'start',
-      'dominant-baseline': 'central',
-      'font-family': "'Montserrat', sans-serif",
-      'font-size': `${item.fontSize}px`,
-      'font-weight': p.peso === 'bold' ? '900' : (p.peso === 'regular' ? '600' : '400'),
-      'letter-spacing': '0.08em'
-    });
-    txt.textContent = p.texto.toUpperCase();
-
-    gWordAnim.appendChild(txt);
-    gWordPos.appendChild(gWordAnim);
-    gPalabrasLado.appendChild(gWordPos);
-  }
-
-  gPalabras.appendChild(gPalabrasLado);
+  defsSvg.appendChild(gManzanasMascara);
 }
 
-// Construir el levantamiento tipográfico bilateral para cada sector
-// Según las respuestas de las encuestas: mientras más contención más alto y más lleno, mientras más apertura más bajo
+// Crear máscaras SVG estrictas para cada sector basadas en la geometría exacta de su color base.
+// En calles se usa trazo blanco menos manzanas negras; en plazas/áreas se usa relleno blanco completo.
 Object.keys(datosSectores).forEach(id => {
   const sec = datosSectores[id];
-  const gSector = crearSVG('g', { class: 'grupo-levantamiento-sector', 'data-sector': id });
+  const maskId = `mask-calle-${id}`;
+  let maskEl = document.getElementById(maskId);
+  if (!maskEl) {
+    maskEl = crearSVG('mask', { id: maskId, maskUnits: 'userSpaceOnUse' });
+    defsSvg.appendChild(maskEl);
+  }
+  while (maskEl.firstChild) maskEl.removeChild(maskEl.firstChild);
 
-  // Contenedor de las ondas montañosas (capa de fondo)
-  const gOndas = crearSVG('g', { class: 'contenedor-ondas' });
-  // Contenedor de las palabras (capa superior)
-  const gPalabras = crearSVG('g', { class: 'contenedor-palabras' });
-
-  gSector.appendChild(gOndas);
-  gSector.appendChild(gPalabras);
-
-  // Ratio oficial de contención (0.0 en Muelle Prat hasta 1.0 en Serrano)
-  const ratioContencion = sec.contencion / TOTAL_ENCUESTAS;
-
-  // Más lleno: mayor opacidad y densidad visual mientras mayor sea la contención
-  const opacidadFrente = (0.35 + 0.50 * ratioContencion).toFixed(2);
-  const opacidadBlur = (0.25 + 0.45 * ratioContencion).toFixed(2);
-  gSector.style.setProperty('--opacidad-frente', opacidadFrente);
-  gSector.style.setProperty('--opacidad-blur', opacidadBlur);
-
-  const lados = [
-    { ladoIdx: 0, ladoSign: -1 },
-    { ladoIdx: 1, ladoSign: 1 }
-  ];
-
-  // Calcular Y promedio para ordenar en profundidad (fondo primero, frente después)
-  lados.forEach(ld => {
-    let pMid;
+  const baseEl = document.getElementById(`base-${id}`);
+  if (baseEl) {
+    const clone = baseEl.cloneNode(true);
+    clone.removeAttribute('id');
     if (sec.tipoGeom === 'calle') {
-      const hit = document.querySelector(`.hit-interactivo[data-sector="${id}"]`);
-      if (hit && hit.getTotalLength) {
-        const totalL = hit.getTotalLength();
-        const offsetLat = id === 'errazuriz' ? 46 : (id === 'serrano' ? 26 : 24);
-        pMid = getSidewalkPointCalle(hit, totalL, totalL * 0.5, ld.ladoSign, offsetLat);
-      }
+      clone.setAttribute('stroke', '#ffffff');
+      clone.setAttribute('fill', 'none');
     } else {
-      const guides = getAreaGuidePoints(id, ld.ladoSign);
-      pMid = { x: (guides.p1.x + guides.p2.x) / 2, y: (guides.p1.y + guides.p2.y) / 2 };
+      clone.setAttribute('fill', '#ffffff');
+      clone.setAttribute('stroke', 'none');
     }
-    ld.avgY = pMid ? pMid.y : 0;
-  });
+    maskEl.appendChild(clone);
+  }
 
-  lados.sort((a, b) => a.avgY - b.avgY);
-
-  // Generar la montaña curva y palabras paradas en vertical en ambos lados
-  lados.forEach(ld => {
-    crearLevantamientoLado(gOndas, gPalabras, sec, id, ld.ladoIdx, ld.ladoSign, ratioContencion);
-  });
-
-  capaEdificios.appendChild(gSector);
-  mapaSectoresEdificios.set(id, gSector);
+  if (sec.tipoGeom === 'calle') {
+    maskEl.appendChild(crearSVG('use', { href: '#mask-manzanas-negro' }));
+  }
 });
 
+// Elemento medidor oculto para obtener el ancho exacto en píxeles de cada palabra en Montserrat
+const txtMedidor = crearSVG('text', {
+  x: '-9999',
+  y: '-9999',
+  opacity: '0',
+  'pointer-events': 'none',
+  'font-family': "'Montserrat', sans-serif",
+  'letter-spacing': '0.07em'
+});
+mapaSvg.appendChild(txtMedidor);
+
+function medirAnchoTextoSVG(texto, fontSize, peso) {
+  txtMedidor.setAttribute('font-size', `${fontSize}px`);
+  txtMedidor.setAttribute('font-weight', peso === 'bold' ? '900' : (peso === 'regular' ? '600' : '400'));
+  txtMedidor.textContent = texto;
+  const len = txtMedidor.getComputedTextLength ? txtMedidor.getComputedTextLength() : 0;
+  if (len > 0) return len;
+  const factor = peso === 'bold' ? 0.72 : (peso === 'regular' ? 0.66 : 0.62);
+  return texto.length * fontSize * factor;
+}
+
+// Generar palabras planas juntas y con espaciado uniforme (horizontal y vertical idéntico) dentro del zoom de cada calle
+function crearPalabrasCalle(gSector, sec, id) {
+  const hit = document.querySelector(`.hit-interactivo[data-sector="${id}"]`);
+  if (!hit || !hit.getTotalLength) return;
+
+  const totalL = hit.getTotalLength();
+
+  // 1. Calcular el tramo exacto visible dentro del encuadre de zoom del sector
+  const { x: cx, y: cy, zoom } = sec.enfoque;
+  const safeHalfW = (960 / zoom) * 0.85;
+  const safeHalfH = (540 / zoom) * 0.85;
+  const minX = cx - safeHalfW;
+  const maxX = cx + safeHalfW;
+  const minY = cy - safeHalfH;
+  const maxY = cy + safeHalfH;
+
+  let dVisStart = null;
+  let dVisEnd = null;
+  const muestras = 160;
+  for (let s = 0; s <= muestras; s++) {
+    const d = (s / muestras) * totalL;
+    const pt = hit.getPointAtLength(d);
+    if (pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY) {
+      if (dVisStart === null) dVisStart = d;
+      dVisEnd = d;
+    }
+  }
+  if (dVisStart === null || dVisEnd === null || dVisEnd - dVisStart < 80) {
+    dVisStart = totalL * 0.08;
+    dVisEnd = totalL * 0.92;
+  }
+
+  // 2. Configuración por calle con espaciado uniforme fijo (hGap idéntico entre palabras y carriles juntos)
+  const configCalle = {
+    serrano: {
+      bold: 15.5, regular: 12.5, light: 10.0,
+      hGap: 8.5,
+      laneOffsets: [-8.2, 8.2],
+      margenExtremo: 14,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'FACHADAS',  peso: 'regular' },
+        { texto: 'ANGOSTO',   peso: 'regular' },
+        { texto: 'CERRADO',   peso: 'regular' },
+        { texto: 'PASILLO',   peso: 'light' },
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'CONTINUA',  peso: 'light' },
+        { texto: 'ALTOS',     peso: 'light' }
+      ]
+    },
+    cochrane: {
+      bold: 12.5, regular: 10.5, light: 8.8,
+      hGap: 7.0,
+      laneOffsets: [-6.6, 6.6],
+      margenExtremo: 14,
+      pool: [
+        { texto: 'ESTRECHO',  peso: 'bold' },
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'PASILLO',   peso: 'light' },
+        { texto: 'CERCA',     peso: 'bold' },
+        { texto: 'CAMINAR',   peso: 'light' },
+        { texto: 'ANGOSTO',   peso: 'bold' },
+        { texto: 'VEHÍCULOS', peso: 'light' }
+      ]
+    },
+    blanco: {
+      bold: 13.0, regular: 10.8, light: 9.0,
+      hGap: 7.5,
+      laneOffsets: [-6.9, 6.9],
+      margenExtremo: 14,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'ALTOS',     peso: 'regular' },
+        { texto: 'PASILLO',   peso: 'regular' },
+        { texto: 'CERCA',     peso: 'bold' },
+        { texto: 'FACHADAS',  peso: 'light' },
+        { texto: 'CERRADO',   peso: 'regular' },
+        { texto: 'OSCURA',    peso: 'light' },
+        { texto: 'EDIFICIOS', peso: 'bold' }
+      ]
+    },
+    errazuriz: {
+      bold: 21.0, regular: 16.5, light: 13.2,
+      hGap: 10.0,
+      laneOffsets: [-16.5, 0.0, 16.5],
+      margenExtremo: 18,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'ANCHO',     peso: 'regular' },
+        { texto: 'VEHÍCULOS', peso: 'regular' },
+        { texto: 'AMPLIO',    peso: 'regular' },
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'CERRADO',   peso: 'regular' },
+        { texto: 'VISTA',     peso: 'regular' },
+        { texto: 'AUTOS',     peso: 'regular' },
+        { texto: 'ANGOSTO',   peso: 'light' }
+      ]
+    }
+  }[id];
+
+  if (!configCalle) return;
+
+  const dStart = Math.min(dVisEnd - 40, dVisStart + configCalle.margenExtremo);
+  const dEnd = Math.max(dStart + 40, dVisEnd - configCalle.margenExtremo);
+  const usableL = dEnd - dStart;
+  const hGap = configCalle.hGap;
+  const numLanes = configCalle.laneOffsets.length;
+
+  // 3. Empaquetar cada carril con ancho real medido y separación EXACTA constante (hGap)
+  let animIdx = 0;
+  for (let laneIdx = 0; laneIdx < numLanes; laneIdx++) {
+    const offsetLat = configCalle.laneOffsets[laneIdx];
+    const laneItems = [];
+    let totalOcupado = 0;
+
+    // Secuencia rotada por carril para variar el inicio de cada línea
+    const offsetPool = laneIdx * 2;
+    let intentos = 0;
+    while (intentos < 20) {
+      const wDef = configCalle.pool[(offsetPool + intentos) % configCalle.pool.length];
+      const fontSize = wDef.peso === 'bold' ? configCalle.bold : (wDef.peso === 'regular' ? configCalle.regular : configCalle.light);
+      const realW = medirAnchoTextoSVG(wDef.texto, fontSize, wDef.peso);
+      const extra = (laneItems.length > 0 ? hGap : 0) + realW;
+
+      if (totalOcupado + extra <= usableL) {
+        laneItems.push({ ...wDef, fontSize, realW });
+        totalOcupado += extra;
+      } else {
+        break;
+      }
+      intentos++;
+    }
+
+    if (laneItems.length === 0) continue;
+
+    // Centrar el bloque compacto dentro del tramo visible de la calle
+    let currentDist = dStart + (usableL - totalOcupado) / 2;
+
+    laneItems.forEach((w) => {
+      const centerDist = currentDist + w.realW / 2;
+      currentDist += w.realW + hGap;
+
+      const dClamped = Math.max(0, Math.min(totalL, centerDist));
+      const p = hit.getPointAtLength(dClamped);
+      const pAnt = hit.getPointAtLength(Math.max(0, dClamped - 3));
+      const pSig = hit.getPointAtLength(Math.min(totalL, dClamped + 3));
+
+      const dx = pSig.x - pAnt.x;
+      const dy = pSig.y - pAnt.y;
+      const angRad = Math.atan2(dy, dx);
+      const nx = -Math.sin(angRad);
+      const ny = Math.cos(angRad);
+      const px = p.x + nx * offsetLat;
+      const py = p.y + ny * offsetLat;
+
+      let angDeg = angRad * 180 / Math.PI;
+      if (angDeg > 90) angDeg -= 180;
+      if (angDeg < -90) angDeg += 180;
+
+      const gPalabra = crearSVG('g', {
+        class: `palabra-calle-plana peso-${w.peso}`,
+        'data-sector': id,
+        'data-palabra': w.texto,
+        role: 'button',
+        tabindex: '0',
+        transform: `translate(${px.toFixed(2)}, ${py.toFixed(2)}) rotate(${angDeg.toFixed(2)})`
+      });
+      gPalabra.style.transitionDelay = `${animIdx * 28 + 35}ms`;
+      animIdx++;
+
+      gPalabra.addEventListener('click', (e) => {
+        if (sectorSeleccionado !== id) return;
+        e.stopPropagation();
+        abrirVistaPerspectiva(id, w.texto);
+      });
+
+      const txt = crearSVG('text', {
+        class: 'texto-calle-plana',
+        x: '0',
+        y: '0',
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'font-family': "'Montserrat', sans-serif",
+        'font-size': `${w.fontSize}px`,
+        'font-weight': w.peso === 'bold' ? '900' : (w.peso === 'regular' ? '600' : '400'),
+        'letter-spacing': '0.07em',
+        fill: '#ffffff'
+      });
+      txt.textContent = w.texto;
+
+      gPalabra.appendChild(txt);
+      gSector.appendChild(gPalabra);
+    });
+  }
+}
+
+// Generar palabras planas sobre plazas, monumento y muelle con espaciado horizontal y vertical exactamente uniforme
+function crearPalabrasArea(gSector, sec, id) {
+  const areaDefs = {
+    sotomayor: {
+      cx: 929, cy: 782, ang: -30, hGap: 9, vGap: 8,
+      rows: [
+        [{ texto: 'DESPEJADO', peso: 'regular', size: 11.5 }, { texto: 'CAMINAR', peso: 'regular', size: 11.5 }],
+        [{ texto: 'EDIFICIOS', peso: 'bold',    size: 16.0 }],
+        [{ texto: 'AMPLIO',    peso: 'regular', size: 11.5 }, { texto: 'EXTENSO', peso: 'regular', size: 11.5 }],
+        [{ texto: 'ESPACIOSO', peso: 'regular', size: 11.0 }, { texto: 'FERIA',   peso: 'light',   size: 9.8 }]
+      ]
+    },
+    monumento: {
+      cx: 1066, cy: 696, ang: -32.5, hGap: 4.5, vGap: 4.5,
+      rows: [
+        [{ texto: 'RODEADO',   peso: 'regular', size: 7.6 }],
+        [{ texto: 'EDIFICIOS', peso: 'bold',    size: 10.2 }],
+        [{ texto: 'AMPLIO',    peso: 'regular', size: 7.4 }, { texto: 'ABIERTO',   peso: 'regular', size: 7.4 }],
+        [{ texto: 'EXTENSO',   peso: 'light',   size: 6.6 }, { texto: 'ENCERRADO', peso: 'light',   size: 6.6 }]
+      ]
+    },
+    echaurren: {
+      cx: 637, cy: 262, ang: -21, hGap: 8, vGap: 7,
+      rows: [
+        [{ texto: 'RODEADO',   peso: 'regular', size: 10.0 }, { texto: 'ABIERTO',   peso: 'regular', size: 10.0 }, { texto: 'LOCALES', peso: 'regular', size: 9.8 }],
+        [{ texto: 'EDIFICIOS', peso: 'bold',    size: 13.8 }, { texto: 'AMPLIO',    peso: 'bold',    size: 13.8 }],
+        [{ texto: 'ÁRBOLES',   peso: 'regular', size: 9.8  }, { texto: 'ESPACIOSA', peso: 'light',   size: 8.8  }, { texto: 'EXTENSO', peso: 'light',   size: 8.8 }]
+      ]
+    },
+    muelle: {
+      // Muelle Prat tiene forma de dos brazos en ángulo: espolón norte (+60°) y explanada principal (-38.5°)
+      groups: [
+        {
+          cx: 1268, cy: 454, ang: 60, hGap: 6, vGap: 5.5,
+          rows: [
+            [{ texto: 'ABIERTO',  peso: 'light', size: 8.5  }, { texto: 'LIBRE', peso: 'light', size: 8.5 }],
+            [{ texto: 'AMPLITUD', peso: 'bold',  size: 11.0 }]
+          ]
+        },
+        {
+          cx: 1270, cy: 540, ang: -38.5, hGap: 8, vGap: 7,
+          rows: [
+            [{ texto: 'AMPLIO',         peso: 'bold',  size: 13.8 }, { texto: 'MAR',   peso: 'bold',  size: 14.5 }],
+            [{ texto: 'VISTA',          peso: 'bold',  size: 13.8 }, { texto: 'CIELO', peso: 'light', size: 10.0 }],
+            [{ texto: 'CONSTRUCCIONES', peso: 'light', size: 9.0  }, { texto: 'LIBRE', peso: 'light', size: 9.5  }]
+          ]
+        }
+      ]
+    }
+  };
+
+  const defRoot = areaDefs[id];
+  if (!defRoot) return;
+
+  const groups = defRoot.groups ? defRoot.groups : [defRoot];
+  let animIdx = 0;
+
+  groups.forEach((def) => {
+    const rad = def.ang * Math.PI / 180;
+    const cosA = Math.cos(rad);
+    const sinA = Math.sin(rad);
+
+    const rowHeights = def.rows.map(r => Math.max(...r.map(w => w.size)) * 0.74);
+    const totalH = rowHeights.reduce((a, b) => a + b, 0) + def.vGap * Math.max(0, def.rows.length - 1);
+    let curV = -totalH / 2;
+
+    def.rows.forEach((row, ri) => {
+      const rh = rowHeights[ri];
+      const v = curV + rh / 2;
+      curV += rh + def.vGap;
+
+      const widths = row.map(w => medirAnchoTextoSVG(w.texto, w.size, w.peso));
+      const totalW = widths.reduce((a, b) => a + b, 0) + def.hGap * Math.max(0, row.length - 1);
+      let curU = -totalW / 2;
+
+      row.forEach((w, wi) => {
+        const ww = widths[wi];
+        const u = curU + ww / 2;
+        curU += ww + def.hGap;
+
+        const x = def.cx + u * cosA - v * sinA;
+        const y = def.cy + u * sinA + v * cosA;
+
+        const gPalabra = crearSVG('g', {
+          class: `palabra-calle-plana peso-${w.peso}`,
+          'data-sector': id,
+          'data-palabra': w.texto,
+          role: 'button',
+          tabindex: '0',
+          transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${def.ang.toFixed(2)})`
+        });
+        gPalabra.style.transitionDelay = `${animIdx * 28 + 35}ms`;
+        animIdx++;
+
+        gPalabra.addEventListener('click', (e) => {
+          if (sectorSeleccionado !== id) return;
+          e.stopPropagation();
+          abrirVistaPerspectiva(id, w.texto);
+        });
+
+        const txt = crearSVG('text', {
+          class: 'texto-calle-plana',
+          x: '0',
+          y: '0',
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'font-family': "'Montserrat', sans-serif",
+          'font-size': `${w.size}px`,
+          'font-weight': w.peso === 'bold' ? '900' : (w.peso === 'regular' ? '600' : '400'),
+          'letter-spacing': '0.07em',
+          fill: '#ffffff'
+        });
+        txt.textContent = w.texto;
+
+        gPalabra.appendChild(txt);
+        gSector.appendChild(gPalabra);
+      });
+    });
+  });
+}
+
+// Construir (o reconstruir con métricas exactas de Montserrat) los contenedores de palabras planas
+function construirPalabrasTodosLosSectores(activoActual = null) {
+  while (capaEdificios.firstChild) capaEdificios.removeChild(capaEdificios.firstChild);
+  mapaSectoresEdificios.clear();
+
+  Object.keys(datosSectores).forEach(id => {
+    const sec = datosSectores[id];
+    const gSector = crearSVG('g', {
+      class: activoActual === id ? 'grupo-levantamiento-sector activo' : 'grupo-levantamiento-sector',
+      'data-sector': id,
+      mask: `url(#mask-calle-${id})`
+    });
+
+    if (sec.tipoGeom === 'calle') {
+      crearPalabrasCalle(gSector, sec, id);
+    } else {
+      crearPalabrasArea(gSector, sec, id);
+    }
+
+    capaEdificios.appendChild(gSector);
+    mapaSectoresEdificios.set(id, gSector);
+  });
+}
+
+construirPalabrasTodosLosSectores(null);
+
+// Re-medir y ajustar exactamente cuando la fuente Montserrat termine de cargar
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    construirPalabrasTodosLosSectores(sectorSeleccionado);
+  });
+}
+
 /* ==========================================================================
-   SISTEMA DE CÁMARA (ZOOM Y PAN FLUIDO CON INTERPOLACIÓN SUAVE)
+   SISTEMA DE CÁMARA (ZOOM Y PAN FLUIDO SIN GIRO NI ROTACIÓN)
+   Centrado directamente en pantalla al eliminar el panel lateral
    ========================================================================== */
 const PIVOT_BASE = 960;
-const PIVOT_ZOOM = 690; // Centra el mapa en el espacio despejado a la izquierda del panel de información
 
 const VISTA_BASE = { x: 960, y: 540, zoom: 1.0, pivotX: PIVOT_BASE };
 let camActual = { x: 960, y: 540, zoom: 1.0, pivotX: PIVOT_BASE };
@@ -681,7 +652,10 @@ function aplicarTransformCamara() {
   const cy = camActual.y;
   const z = camActual.zoom;
   const px = camActual.pivotX !== undefined ? camActual.pivotX : PIVOT_BASE;
-  mapaContenido.setAttribute('transform', `translate(${px.toFixed(2)}, 540) scale(${z.toFixed(4)}) translate(${-cx.toFixed(2)}, ${-cy.toFixed(2)})`);
+  mapaContenido.setAttribute(
+    'transform',
+    `translate(${px.toFixed(2)}, 540) scale(${z.toFixed(4)}) translate(${-cx.toFixed(2)}, ${-cy.toFixed(2)})`
+  );
 }
 
 function loopCamara() {
@@ -708,7 +682,7 @@ function loopCamara() {
   }
 }
 
-function animarHacia(x, y, zoom, pivotX = PIVOT_ZOOM) {
+function animarHacia(x, y, zoom, pivotX = PIVOT_BASE) {
   camDestino.x = x;
   camDestino.y = y;
   camDestino.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom));
@@ -823,7 +797,12 @@ function desactivarHover(secId) {
 }
 
 function seleccionarSector(secId) {
-  if (sectorSeleccionado === secId) return;
+  // Si ya está seleccionado, hacer clic nuevamente deselecciona y aleja la cámara a vista general
+  if (sectorSeleccionado === secId) {
+    deseleccionarSector();
+    animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
+    return;
+  }
 
   if (sectorSeleccionado) {
     const antElevado = document.getElementById(`hover-${sectorSeleccionado}`);
@@ -838,18 +817,17 @@ function seleccionarSector(secId) {
   const sec = datosSectores[secId];
   if (!sec) return;
 
-  // 1. Desactivar elevación de la calle para que se mantenga en su posición base del plano (0,0),
-  // garantizando cero desfase entre la calzada y las bases de los edificios 3D
+  // 1. Desactivar elevación de la calle en hover
   const elElevado = document.getElementById(`hover-${secId}`);
   if (elElevado) elElevado.classList.remove('activo');
 
-  // 2. Activar modo desenfoque en el resto del mapa
+  // 2. Activar modo enfoque suave en el resto del mapa
   visor.classList.add('modo-enfoque');
 
-  // 3. Zoom automático hacia esa zona
-  animarHacia(sec.enfoque.x, sec.enfoque.y, sec.enfoque.zoom);
+  // 3. Zoom automático hacia la calle centrada (sin giro ni rotación, sin rectángulo de información)
+  animarHacia(sec.enfoque.x, sec.enfoque.y, sec.enfoque.zoom, PIVOT_BASE);
 
-  // 4. Mostrar levantamiento de palabras y onda/montaña fluidamente
+  // 4. Mostrar palabras planas sobre la calle seleccionada fluidamente
   const gEd = mapaSectoresEdificios.get(secId);
   if (gEd) {
     setTimeout(() => {
@@ -857,25 +835,7 @@ function seleccionarSector(secId) {
     }, 120);
   }
 
-  // 5. Mostrar rectángulo de información a la derecha
-  piTipo.textContent = sec.tipo;
-  piNombre.textContent = sec.nombre;
-
-  const pctCont = Math.round((sec.contencion / TOTAL_ENCUESTAS) * 100);
-  const pctCruc = Math.round((sec.cruce / TOTAL_ENCUESTAS) * 100);
-  const pctAper = Math.round((sec.apertura / TOTAL_ENCUESTAS) * 100);
-
-  piSegContencion.style.width = `${pctCont}%`;
-  piSegCruce.style.width = `${pctCruc}%`;
-  piSegApertura.style.width = `${pctAper}%`;
-
-  piValContencion.textContent = `${pctCont}%`;
-  piValApertura.textContent = `${pctAper}%`;
-  piVotosContencion.textContent = `${sec.contencion} de 15 votos`;
-  piVotosApertura.textContent = `${sec.apertura} de 15 votos`;
-  piDescripcion.textContent = sec.descripcion;
-
-  panelInfo.classList.add('abierto');
+  // 5. Se elimina la apertura del rectángulo de información a petición del usuario
 }
 
 function deseleccionarSector() {
@@ -889,7 +849,7 @@ function deseleccionarSector() {
 
   sectorSeleccionado = null;
   visor.classList.remove('modo-enfoque');
-  panelInfo.classList.remove('abierto');
+  if (panelInfo) panelInfo.classList.remove('abierto');
 }
 
 // Asignar eventos a las zonas interactivas (inmediatos, nativos sin retardo)
@@ -924,7 +884,7 @@ btnCerrarInfo.addEventListener('click', (e) => {
 });
 
 mapaSvg.addEventListener('click', (e) => {
-  if (e.target.closest('.hit-interactivo') || e.target.closest('#panel-info')) return;
+  if (e.target.closest('.hit-interactivo') || e.target.closest('.palabra-calle-plana') || e.target.closest('#panel-info')) return;
   if (sectorSeleccionado) {
     deseleccionarSector();
     animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
@@ -933,6 +893,10 @@ mapaSvg.addEventListener('click', (e) => {
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (perspAbierta) {
+      cerrarVistaPerspectiva();
+      return;
+    }
     deseleccionarSector();
     animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
   }
@@ -1164,6 +1128,11 @@ puntosKebab.forEach(btn => {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const pag = parseInt(btn.dataset.pagina, 10);
+    if (pag === 4) return;
+    if (perspAbierta) {
+      cerrarVistaPerspectiva();
+      if (pag === 3) return;
+    }
     irAPagina(pag, true);
   });
 });
@@ -1175,5 +1144,423 @@ pantallaIntro.addEventListener('click', (e) => {
     irAPagina(2, true);
   } else if (paginaActual === 2) {
     irAPagina(3, true);
+  }
+});
+
+/* ==========================================================================
+   VISTA INMERSIVA EN PERSPECTIVA (1 PUNTO DE FUGA + SCROLL POR LA CALLE)
+   - Al presionar cualquier palabra clave sobre una calle o espacio se entra
+     a la perspectiva de ese lugar.
+   - Edificios 2D levantados a ambos lados, semitransparentes del color de la calle.
+   - Respuestas completas relacionadas a la palabra clave seleccionada en
+     perspectiva sobre la calle (estilo tipográfico Montserrat, scrolleable).
+   ========================================================================== */
+const vistaPerspectiva = document.getElementById('vista-perspectiva');
+const btnVolverMapa = document.getElementById('btn-volver-mapa');
+const perspSectorNombre = document.getElementById('persp-sector-nombre');
+const perspPalabraBadge = document.getElementById('persp-palabra-badge');
+const perspPillsPalabras = document.getElementById('persp-pills-palabras');
+const perspEdificiosIzq = document.getElementById('persp-edificios-izq');
+const perspEdificiosDer = document.getElementById('persp-edificios-der');
+const perspStopTop = document.getElementById('persp-stop-top');
+const perspStopMid = document.getElementById('persp-stop-mid');
+const perspStopBot = document.getElementById('persp-stop-bot');
+const listaFrasesCalle = document.getElementById('lista-frases-calle');
+const perspIndicadorScroll = document.getElementById('persp-indicador-scroll');
+const perspProgresoBarra = document.getElementById('persp-progreso-barra');
+
+let perspAbierta = false;
+let perspSectorActual = null;
+let perspPalabraActual = null;
+let perspScrollActual = 0;
+let perspScrollDestino = 0;
+let perspScrollMax = 600;
+let perspAnimando = false;
+let perspTouchY = null;
+
+// Base de respuestas completas por sector y palabra clave
+// (Estructura lista para cargar las frases textuales exactas que adjunte el usuario)
+const RESPUESTAS_ENCUESTA_COMPLETAS = {
+  serrano: {
+    EDIFICIOS: [
+      'Los edificios altos a ambos lados encierran completamente el recorrido.',
+      'La altura continua de los edificios hace sentir un espacio muy contenido.',
+      'Edificios antiguos y muy cercanos entre sí marcan todo el paso.',
+      'Se siente rodeado por edificios de cuatro y cinco pisos sin pausa.',
+      'La verticalidad de los edificios domina la vista al caminar por Serrano.',
+      'Edificios pegados uno al otro generan una sensación fuerte de resguardo.'
+    ],
+    FACHADAS: [
+      'Fachadas continuas que acompañan toda la calle sin dejar vacíos.',
+      'Las fachadas patrimoniales contienen el espacio y guían la mirada.',
+      'Muro continuo de fachadas antiguas muy próximas al peatón.'
+    ],
+    ANGOSTO: [
+      'Perfil muy angosto que intensifica la sensación de contención.',
+      'Calle angosta donde los muros se sienten encima al caminar.',
+      'El ancho reducido de la calle acentúa el cobijo urbano.'
+    ],
+    CERRADO: [
+      'Se percibe un espacio cerrado y protegido del exterior.',
+      'Sensación de estar encerrado entre muros altos y continuos.',
+      'Un tramo cerrado que apenas deja ver el cielo arriba.'
+    ],
+    PASILLO: [
+      'Funciona como un pasillo urbano largo y contenido.',
+      'Un corredor estrecho que conduce directo hacia Plaza Sotomayor.'
+    ],
+    CONTINUA: [
+      'Continuidad total de las construcciones sin interrupciones.',
+      'Línea continua de edificios que mantiene un mismo ritmo espacial.'
+    ],
+    ALTOS: [
+      'Muros muy altos en proporción al ancho de la calzada.',
+      'Construcciones altas que proyectan sombra y contención constante.'
+    ]
+  }
+};
+
+function normalizarClave(str) {
+  return String(str || '').trim().toUpperCase();
+}
+
+function obtenerFrasesParaPalabra(secId, palabra) {
+  const clave = normalizarClave(palabra);
+  const porSector = RESPUESTAS_ENCUESTA_COMPLETAS[secId];
+  if (porSector && porSector[clave] && porSector[clave].length > 0) {
+    return porSector[clave];
+  }
+  const sec = datosSectores[secId];
+  const nombreLugar = sec ? sec.nombre : secId;
+  return [
+    `Percepción asociada a "${clave}" al recorrer ${nombreLugar}.`,
+    `Las personas encuestadas destacan "${clave}" como rasgo principal de ${nombreLugar}.`,
+    `${nombreLugar}: experiencia espacial marcada por "${clave}".`,
+    `Al caminar por ${nombreLugar}, la sensación de "${clave}" define la amplitud del lugar.`
+  ];
+}
+
+// Construir edificios 2D semitransparentes en perspectiva a ambos lados de la calle
+function construirEdificiosPerspectiva2D(sec, scrollNorm = 0) {
+  if (!perspEdificiosIzq || !perspEdificiosDer) return;
+  while (perspEdificiosIzq.firstChild) perspEdificiosIzq.removeChild(perspEdificiosIzq.firstChild);
+  while (perspEdificiosDer.firstChild) perspEdificiosDer.removeChild(perspEdificiosDer.firstChild);
+
+  const color = sec.color || '#F17149';
+  const ratioCont = sec.contencion / TOTAL_ENCUESTAS; // 1.0 en Serrano, 0.0 en Muelle Prat
+  const vpX = 960;
+  const vpY = 340;
+
+  // Altura grande de los edificios 2D según contención del sector
+  const escalaAltura = 0.48 + 0.72 * Math.pow(ratioCont, 0.6);
+  const numBloques = 7;
+
+  // Desplazamiento sutil en profundidad al scrollear (efecto caminar por la calle)
+  const faseScroll = (scrollNorm * 1.4) % 1;
+
+  function renderLado(gContenedor, esDerecha) {
+    const dir = esDerecha ? 1 : -1;
+    // Borde de calzada en y=1080 está en x=300 (izq) o x=1620 (der) -> dx desde vpX = 660
+    const bordeBaseDx = 660;
+    const roadTopDx = ANCHO_TOPE_CALLE_PERSP[perspSectorActual] || 66;
+
+    // Dibujar desde el fondo hacia el frente para correcta superposición
+    for (let i = numBloques - 1; i >= 0; i--) {
+      // Profundidad continua sin separación entre edificios contiguos
+      const baseT = (i + faseScroll) / numBloques;
+      const tFar = Math.max(0.04, Math.pow(baseT, 1.55));
+      const tNear = Math.min(1.22, Math.pow((i + 1.005 + faseScroll) / numBloques, 1.55));
+      if (tNear <= tFar + 0.01) continue;
+
+      // Posición de base de la fachada junto a la acera
+      const xFar = vpX + dir * (roadTopDx + (bordeBaseDx - roadTopDx) * tFar);
+      const yFarBot = vpY + (1080 - vpY) * tFar;
+      const xNear = vpX + dir * (roadTopDx + (bordeBaseDx - roadTopDx) * tNear);
+      const yNearBot = vpY + (1080 - vpY) * tNear;
+
+      // Variación arquitectónica determinista de altura por bloque
+      const variacion = 0.82 + ((i * 37 + (esDerecha ? 13 : 5)) % 5) * 0.12;
+      // En Errázuriz el lado derecho es más abierto hacia el mar/puerto
+      const factorLado = (perspSectorActual === 'errazuriz' && esDerecha) ? 0.35 : 1.0;
+      const hUnit = 780 * escalaAltura * variacion * factorLado;
+
+      const yFarTop = yFarBot - hUnit * tFar;
+      const yNearTop = yNearBot - hUnit * tNear;
+
+      // Opacidad semitransparente escalonada por profundidad (más tenue al fondo)
+      const opLateral = (0.16 + 0.26 * Math.min(1, tNear)).toFixed(3);
+      const opBorde = (0.28 + 0.30 * Math.min(1, tNear)).toFixed(3);
+
+      // 1. Muro único 2D en perspectiva (una sola pared plana mirando hacia la calle, sin volumen 3D)
+      const ptsLateral = `${xFar.toFixed(1)},${yFarBot.toFixed(1)} ${xFar.toFixed(1)},${yFarTop.toFixed(1)} ${xNear.toFixed(1)},${yNearTop.toFixed(1)} ${xNear.toFixed(1)},${yNearBot.toFixed(1)}`;
+      gContenedor.appendChild(crearSVG('polygon', {
+        points: ptsLateral,
+        fill: color,
+        'fill-opacity': opLateral,
+        stroke: color,
+        'stroke-opacity': opBorde,
+        'stroke-width': (1.0 + 1.2 * tNear).toFixed(1)
+      }));
+
+      // 2. Ventanas 2D sutiles en perspectiva sobre la pared plana (si el edificio es suficientemente alto)
+      if (hUnit * tNear > 55) {
+        const pisos = Math.max(2, Math.min(4, Math.round(3.5 * escalaAltura)));
+        for (let p = 0; p < pisos; p++) {
+          const fracY1 = 0.16 + (p / pisos) * 0.64;
+          const fracY2 = fracY1 + (0.42 / pisos);
+          for (let col = 0; col < 2; col++) {
+            const fracX1 = 0.18 + col * 0.36;
+            const fracX2 = fracX1 + 0.24;
+
+            const wx1 = xFar + (xNear - xFar) * fracX1;
+            const wx2 = xFar + (xNear - xFar) * fracX2;
+            const wy1Top = (yFarTop + (yNearTop - yFarTop) * fracX1) + ((yFarBot - yFarTop) + ((yNearBot - yNearTop) - (yFarBot - yFarTop)) * fracX1) * fracY1;
+            const wy1Bot = (yFarTop + (yNearTop - yFarTop) * fracX1) + ((yFarBot - yFarTop) + ((yNearBot - yNearTop) - (yFarBot - yFarTop)) * fracX1) * fracY2;
+            const wy2Top = (yFarTop + (yNearTop - yFarTop) * fracX2) + ((yFarBot - yFarTop) + ((yNearBot - yNearTop) - (yFarBot - yFarTop)) * fracX2) * fracY1;
+            const wy2Bot = (yFarTop + (yNearTop - yFarTop) * fracX2) + ((yFarBot - yFarTop) + ((yNearBot - yNearTop) - (yFarBot - yFarTop)) * fracX2) * fracY2;
+
+            gContenedor.appendChild(crearSVG('polygon', {
+              points: `${wx1.toFixed(1)},${wy1Top.toFixed(1)} ${wx2.toFixed(1)},${wy2Top.toFixed(1)} ${wx2.toFixed(1)},${wy2Bot.toFixed(1)} ${wx1.toFixed(1)},${wy1Bot.toFixed(1)}`,
+              fill: '#ffffff',
+              'fill-opacity': (0.28 + 0.24 * Math.min(1, tNear)).toFixed(2),
+              stroke: color,
+              'stroke-opacity': (0.25 * Math.min(1, tNear)).toFixed(2),
+              'stroke-width': '0.8'
+            }));
+          }
+        }
+      }
+    }
+  }
+
+  renderLado(perspEdificiosIzq, false);
+  renderLado(perspEdificiosDer, true);
+}
+
+let perspBaseY = 0;
+
+// Mitad del ancho superior (en y=340) de la calle en perspectiva para igualar el grosor real de la calle en el mapa
+const ANCHO_TOPE_CALLE_PERSP = {
+  serrano:   68,
+  cochrane:  58,
+  blanco:    58,
+  errazuriz: 108,
+  sotomayor: 96,
+  monumento: 86,
+  echaurren: 94,
+  muelle:    96
+};
+
+// Ángulo de alineación del mapa de fondo para que el sentido de cada calle/espacio quede vertical tras la perspectiva
+const ANGULO_ALINEACION_MAPA = {
+  serrano:   23.8,
+  cochrane:  22.8,
+  blanco:    17.9,
+  errazuriz: 28.9,
+  sotomayor: -60.0,
+  monumento: -57.5,
+  echaurren: -69.0,
+  muelle:    -51.5
+};
+
+function aplicarScrollPerspectiva() {
+  if (!listaFrasesCalle) return;
+  // Base abajo en la primera frase (scroll=0); al scrollear hacia arriba el bloque baja mostrando las frases superiores
+  listaFrasesCalle.style.transform = `translate3d(0, ${(perspBaseY + perspScrollActual).toFixed(2)}px, 0)`;
+
+  const norm = perspScrollMax > 0 ? Math.max(0, Math.min(1, perspScrollActual / perspScrollMax)) : 0;
+  if (perspSectorActual && datosSectores[perspSectorActual]) {
+    construirEdificiosPerspectiva2D(datosSectores[perspSectorActual], norm);
+  }
+}
+
+function loopScrollPerspectiva() {
+  if (!perspAbierta) {
+    perspAnimando = false;
+    return;
+  }
+  const diff = perspScrollDestino - perspScrollActual;
+  if (Math.abs(diff) > 0.35) {
+    perspScrollActual += diff * 0.14;
+    aplicarScrollPerspectiva();
+    requestAnimationFrame(loopScrollPerspectiva);
+  } else {
+    perspScrollActual = perspScrollDestino;
+    aplicarScrollPerspectiva();
+    perspAnimando = false;
+  }
+}
+
+function desplazarPerspectiva(deltaY) {
+  if (!perspAbierta) return;
+  perspScrollDestino = Math.max(0, Math.min(perspScrollMax, perspScrollDestino + deltaY));
+  if (!perspAnimando) {
+    perspAnimando = true;
+    requestAnimationFrame(loopScrollPerspectiva);
+  }
+}
+
+function poblarFrasesPerspectiva(secId, palabra) {
+  const sec = datosSectores[secId];
+  if (!sec || !listaFrasesCalle) return;
+
+  perspPalabraActual = normalizarClave(palabra);
+
+  // Renderizar únicamente las frases completas separadas (column-reverse: 1ª frase abajo, últimas arriba)
+  const frases = obtenerFrasesParaPalabra(secId, perspPalabraActual);
+  listaFrasesCalle.innerHTML = '';
+
+  const regexPalabra = new RegExp(`(${perspPalabraActual.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+
+  frases.forEach((textoFrase) => {
+    const p = document.createElement('p');
+    p.className = 'frase-perspectiva';
+    const htmlSeguro = textoFrase
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(regexPalabra, '<span class="frase-resaltada">$1</span>');
+    p.innerHTML = htmlSeguro;
+    listaFrasesCalle.appendChild(p);
+  });
+
+  // Iniciar con la primera frase abajo en primer plano (tope inferior = 0) y tope superior en la última frase
+  perspScrollActual = 0;
+  perspScrollDestino = 0;
+
+  requestAnimationFrame(() => {
+    const primeraFrase = listaFrasesCalle.firstElementChild; // Abajo en column-reverse
+    const ultimaFrase = listaFrasesCalle.lastElementChild;   // Arriba en column-reverse
+    // En coordenadas 2x (scale 0.5 + rotateX 58deg, perspective 620px),
+    // y ≈ 760px proyecta justo en la zona inferior visible de la pantalla
+    const altoVisible = Math.min(780, Math.max(520, (window.innerHeight || 900) * 0.84));
+
+    if (primeraFrase && ultimaFrase) {
+      const fondoPrimera = primeraFrase.offsetTop + primeraFrase.offsetHeight + 16;
+      // Posicionar la primera frase justo abajo en primer plano (tope inferior en scroll = 0)
+      perspBaseY = altoVisible - fondoPrimera;
+      // Al llegar a perspScrollMax, la última frase queda centrada en la zona visible sin pasarse
+      const yFinalUltima = altoVisible * 0.58;
+      perspScrollMax = Math.max(0, yFinalUltima - (perspBaseY + ultimaFrase.offsetTop));
+    } else {
+      perspBaseY = 0;
+      perspScrollMax = 0;
+    }
+    aplicarScrollPerspectiva();
+  });
+}
+
+function abrirVistaPerspectiva(secId, palabra) {
+  const sec = datosSectores[secId];
+  if (!sec || !vistaPerspectiva) return;
+
+  perspAbierta = true;
+  perspSectorActual = secId;
+
+  // Alinear el mapa de fondo con el sentido exacto de la calle o espacio seleccionado
+  const angMapa = ANGULO_ALINEACION_MAPA[secId] || 0;
+  if (mapaSvg) {
+    mapaSvg.style.transform = `rotate(${angMapa}deg) scale(1.22)`;
+  }
+
+  // Ajustar el ancho superior de la calle en perspectiva para que coincida con el grosor de la calle del mapa
+  const roadTopDx = ANCHO_TOPE_CALLE_PERSP[secId] || 66;
+  const calzadaEl = document.getElementById('persp-calzada');
+  if (calzadaEl) {
+    calzadaEl.setAttribute('points', `${960 - roadTopDx},340 ${960 + roadTopDx},340 1620,1080 300,1080`);
+  }
+  const pistaEl = document.getElementById('pista-frases-3d');
+  if (pistaEl) {
+    const leftTopPct = (((960 - roadTopDx) / 1920) * 100).toFixed(2);
+    const rightTopPct = (((960 + roadTopDx) / 1920) * 100).toFixed(2);
+    const polyClip = `polygon(${leftTopPct}% 31.5%, ${rightTopPct}% 31.5%, 83.4% 100%, 16.6% 100%)`;
+    pistaEl.style.clipPath = polyClip;
+    pistaEl.style.webkitClipPath = polyClip;
+  }
+
+  // Aplicar color sólido de la calle a toda la escena en perspectiva
+  vistaPerspectiva.style.setProperty('--color-calle', sec.color);
+  if (perspStopTop) perspStopTop.setAttribute('stop-color', sec.color);
+  if (perspStopMid) perspStopMid.setAttribute('stop-color', sec.color);
+  if (perspStopBot) perspStopBot.setAttribute('stop-color', sec.color);
+
+  poblarFrasesPerspectiva(secId, palabra);
+  construirEdificiosPerspectiva2D(sec, 0);
+
+  vistaPerspectiva.classList.add('abierta');
+  vistaPerspectiva.setAttribute('aria-hidden', 'false');
+
+  // Mostrar el 4° punto en el menú kebab y marcarlo activo
+  const kebabPunto4 = document.getElementById('kebab-punto-4');
+  if (kebabPunto4) {
+    kebabPunto4.classList.remove('kebab-oculto');
+    kebabPunto4.setAttribute('aria-hidden', 'false');
+  }
+  actualizarKebab(4);
+}
+
+function cerrarVistaPerspectiva() {
+  if (!vistaPerspectiva) return;
+  perspAbierta = false;
+  perspAnimando = false;
+  vistaPerspectiva.classList.remove('abierta');
+  vistaPerspectiva.setAttribute('aria-hidden', 'true');
+
+  // Restaurar el mapa de fondo a su orientación original sin giro
+  if (mapaSvg) {
+    mapaSvg.style.transform = '';
+  }
+
+  // Ocultar el 4° punto y volver a marcar activo el 3° punto (mapa plano)
+  const kebabPunto4 = document.getElementById('kebab-punto-4');
+  if (kebabPunto4) {
+    kebabPunto4.classList.add('kebab-oculto');
+    kebabPunto4.setAttribute('aria-hidden', 'true');
+  }
+  actualizarKebab(3);
+}
+
+if (vistaPerspectiva) {
+  // Hacer clic en la pantalla (o pulsar Escape) vuelve directamente a la calle en zoom con las palabras
+  vistaPerspectiva.addEventListener('click', (e) => {
+    if (!perspAbierta) return;
+    if (e.target.closest('#menu-kebab')) return;
+    e.stopPropagation();
+    cerrarVistaPerspectiva();
+  });
+
+  // Scroll hacia arriba (deltaY < 0) avanza hacia las frases superiores; scroll hacia abajo vuelve a la 1ª frase
+  vistaPerspectiva.addEventListener('wheel', (e) => {
+    if (!perspAbierta) return;
+    e.preventDefault();
+    desplazarPerspectiva(-e.deltaY * 2.1);
+  }, { passive: false });
+
+  vistaPerspectiva.addEventListener('touchstart', (e) => {
+    if (!perspAbierta || !e.touches || !e.touches[0]) return;
+    perspTouchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  vistaPerspectiva.addEventListener('touchmove', (e) => {
+    if (!perspAbierta || perspTouchY === null || !e.touches || !e.touches[0]) return;
+    const y = e.touches[0].clientY;
+    const delta = (y - perspTouchY) * 3.2;
+    perspTouchY = y;
+    desplazarPerspectiva(delta);
+  }, { passive: true });
+
+  vistaPerspectiva.addEventListener('touchend', () => {
+    perspTouchY = null;
+  }, { passive: true });
+}
+
+window.addEventListener('keydown', (e) => {
+  if (!perspAbierta) return;
+  if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === ' ') {
+    e.preventDefault();
+    desplazarPerspectiva(260);
+  } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    desplazarPerspectiva(-260);
   }
 });

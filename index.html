@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=perspectiva-v9" />
+  <link rel="stylesheet" href="style.css?v=split-persp-v4" />
 </head>
 <body>
 
@@ -407,11 +407,10 @@
       </div>
     </aside>
 
-    <!-- Vista inmersiva en perspectiva 1 punto de fuga al presionar una palabra clave -->
+    <!-- Vista dividida a la derecha: calle en perspectiva con edificios 2D y frases scrolleables -->
     <section id="vista-perspectiva" class="vista-perspectiva" aria-hidden="true" aria-label="Recorrido en perspectiva por la calle">
-      <!-- Escena limpia: solo la calle en perspectiva, edificios 2D a los lados y frases dentro de la calle -->
       <div id="escena-perspectiva" class="escena-perspectiva">
-        <svg id="svg-perspectiva-fondo" class="svg-perspectiva-fondo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg id="svg-perspectiva-fondo" class="svg-perspectiva-fondo" viewBox="0 0 1000 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="grad-calle-persp" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" id="persp-stop-top" stop-color="#F17149" stop-opacity="1" />
@@ -420,12 +419,12 @@
             </linearGradient>
           </defs>
 
-          <!-- Edificios 2D planos levantados semitransparentes del color de la calle (izquierda y derecha) -->
+          <!-- Edificios 2D planos semitransparentes del color de la calle (sin ventanas) -->
           <g id="persp-edificios-izq"></g>
           <g id="persp-edificios-der"></g>
 
-          <!-- Calzada en perspectiva 1 punto de fuga (color de la calle) -->
-          <polygon id="persp-calzada" points="926,340 994,340 1620,1080 300,1080" fill="url(#grad-calle-persp)" />
+          <!-- Calzada sólida más ancha en perspectiva 1 punto de fuga (color de la calle) -->
+          <polygon id="persp-calzada" points="390,300 610,300 940,1080 60,1080" fill="url(#grad-calle-persp)" />
         </svg>
 
         <!-- Pista en perspectiva sobre la calle donde se scrollean las frases completas -->
@@ -442,7 +441,7 @@
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=perspectiva-v10"></script>
+  <script src="script.js?v=split-persp-v3"></script>
 </body>
 </html>
 

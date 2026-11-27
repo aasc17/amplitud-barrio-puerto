@@ -346,7 +346,12 @@ html, body {
   touch-action: manipulation;
   outline: none;
   transform-origin: center center;
-  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+#mapa-contenido {
+  will-change: transform;
 }
 
 /* Manzanas negras sólidas exactas del PDF */
@@ -365,14 +370,40 @@ html, body {
   stroke: none;
 }
 
-/* Capa desenfocable: se desenfoca cuando hay un sector seleccionado */
+/* Capa atenuable: se suaviza con opacidad GPU (sin blur CPU) cuando hay un sector seleccionado */
 .capa-desenfocable {
-  transition: filter 600ms ease, opacity 600ms ease;
+  transition: opacity 280ms ease;
 }
 
 .modo-enfoque .capa-desenfocable {
-  filter: blur(0.35px);
   opacity: 0.78;
+}
+
+/* En vista dividida (palabra seleccionada): difuminar todo el resto del mapa
+   excepto la calle seleccionada a la izquierda y sus palabras */
+.modo-perspectiva .capa-desenfocable {
+  filter: blur(3px);
+  opacity: 0.32;
+  transition: filter 320ms ease, opacity 320ms ease;
+}
+
+.modo-perspectiva #capa-interaccion {
+  pointer-events: none !important;
+}
+
+.modo-perspectiva .elemento-hover-elevado.calle-enfoque-izq {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 220ms ease;
+}
+
+.modo-perspectiva .elemento-hover-elevado.calle-enfoque-izq > path:first-child {
+  display: none;
+}
+
+.palabra-calle-plana.palabra-activa-izq .texto-calle-plana {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -499,6 +530,12 @@ html, body {
   transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   will-change: opacity;
+  outline: none;
+}
+
+.palabra-calle-plana:focus,
+.palabra-calle-plana:focus-visible {
+  outline: none;
 }
 
 .grupo-levantamiento-sector.activo .palabra-calle-plana {
@@ -513,36 +550,33 @@ html, body {
 }
 
 .grupo-levantamiento-sector.activo .palabra-calle-plana:hover .texto-calle-plana {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+  opacity: 0.78;
 }
 
-/* Tipografía Montserrat en blanco puro (#ffffff) plana sobre el pavimento */
+/* Tipografía Montserrat en blanco puro (#ffffff) plana sobre el pavimento (sin filtros CPU) */
 .texto-calle-plana {
   font-family: 'Montserrat', sans-serif !important;
   fill: #ffffff !important;
   user-select: none;
   pointer-events: none;
-  text-rendering: geometricPrecision;
+  text-rendering: optimizeSpeed;
   text-transform: uppercase;
-  transition: filter 180ms ease;
+  transition: opacity 120ms ease;
 }
 
 .palabra-calle-plana.peso-bold .texto-calle-plana {
   font-weight: 900 !important;
   letter-spacing: 0.08em;
-  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.55));
 }
 
 .palabra-calle-plana.peso-regular .texto-calle-plana {
   font-weight: 600 !important;
   letter-spacing: 0.07em;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.42));
 }
 
 .palabra-calle-plana.peso-light .texto-calle-plana {
   font-weight: 400 !important;
   letter-spacing: 0.06em;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
 }
 
 .modo-enfoque .elemento-hover-elevado {
@@ -828,14 +862,18 @@ html, body {
 .vista-perspectiva {
   --color-calle: #F17149;
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 54vw;
   z-index: 95;
-  background: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 12%, rgba(255, 255, 255, 0.92) 100%);
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.985);
-  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(28px);
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   font-family: 'Montserrat', sans-serif;
 }
@@ -843,15 +881,20 @@ html, body {
 .vista-perspectiva.abierta {
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1);
+  transform: translateX(0);
 }
 
 .escena-perspectiva {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   user-select: none;
+  cursor: grab;
+}
+
+.vista-perspectiva.arrastrando .escena-perspectiva {
+  cursor: grabbing;
 }
 
 .svg-perspectiva-fondo {
@@ -863,57 +906,63 @@ html, body {
   pointer-events: none;
 }
 
-/* Contenedor 3D en perspectiva real alineado y recortado estrictamente dentro de la calzada */
+/* Contenedor 3D en perspectiva real alineado y recortado estrictamente dentro de la calzada derecha */
 .pista-frases-3d {
   position: absolute;
   inset: 0;
-  perspective: 620px;
-  perspective-origin: 50% 31.5%;
+  perspective: 520px;
+  perspective-origin: 50% 27.8%;
   overflow: hidden;
   pointer-events: none;
-  clip-path: polygon(48.3% 31.5%, 51.7% 31.5%, 83.2% 100%, 16.8% 100%);
-  -webkit-clip-path: polygon(48.3% 31.5%, 51.7% 31.5%, 83.2% 100%, 16.8% 100%);
+  clip-path: polygon(39% 27.8%, 61% 27.8%, 94% 100%, 6% 100%);
+  -webkit-clip-path: polygon(39% 27.8%, 61% 27.8%, 94% 100%, 6% 100%);
 }
 
-/* Renderizado interno a 2x + scale(0.5) para nitidez absoluta sin desenfoque al proyectar en perspectiva */
+/* Renderizado interno a 2x + scale(0.5): ancho 42% => 21% arriba (<22% calle) y ~61% abajo (<88% calle),
+   garantizando que ninguna letra salga jamás del color de la calle a ninguna profundidad */
 .plano-calle-3d {
   position: absolute;
   left: 50%;
-  top: 31.5%;
-  width: min(740px, 72vw);
+  top: 27.8%;
+  width: 42%;
   height: 240vh;
   transform-origin: 50% 0%;
-  transform: translateX(-50%) rotateX(58deg) scale(0.5);
+  transform: translateX(-50%) rotateX(60deg) scale(0.5);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000000 26%, #000000 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 12%, #000000 26%, #000000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 8%, #000000 22%, #000000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 8%, #000000 22%, #000000 96%, transparent 100%);
 }
 
 .lista-frases-calle {
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-  gap: 38px;
+  gap: 36px;
   padding-top: 80px;
   padding-bottom: 60px;
+  will-change: transform;
 }
 
-/* Frases más chicas, nítidas (sin blur ni sombra difusa) y 100% dentro de la calzada */
+/* Frases nítidas, adaptables al ancho y 100% contenidas dentro de la calzada derecha */
 .frase-perspectiva {
-  width: 82%;
+  width: 94%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
   text-align: center;
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(19px, 2.0vw, 25px);
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: 0.04em;
+  line-height: 1.28;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   text-shadow: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
-  padding: 6px 10px;
+  padding: 4px 6px;
 }
 
 .frase-perspectiva .frase-resaltada {
@@ -921,7 +970,10 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .vista-perspectiva {
+    width: 100vw;
+  }
   .plano-calle-3d {
-    width: 82vw;
+    width: 86%;
   }
 }

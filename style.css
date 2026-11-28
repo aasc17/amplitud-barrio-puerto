@@ -872,20 +872,31 @@ html, body {
   z-index: 95;
   background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 10%, rgba(255, 255, 255, 0.94) 100%);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translate3d(24px, 0, 0);
   transition: opacity 220ms ease-out,
-              transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0s linear 240ms;
   overflow: hidden;
   contain: layout style;
   will-change: transform, opacity;
   font-family: 'Montserrat', sans-serif;
 }
 
+.vista-perspectiva:not(.abierta),
+.vista-perspectiva:not(.abierta) * {
+  pointer-events: none !important;
+}
+
 .vista-perspectiva.abierta {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
+  transition: opacity 220ms ease-out,
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0s linear 0s;
 }
 
 .escena-perspectiva {
@@ -899,11 +910,7 @@ html, body {
   box-sizing: border-box;
   overflow: hidden;
   user-select: none;
-  cursor: grab;
-}
-
-.vista-perspectiva.arrastrando .escena-perspectiva {
-  cursor: grabbing;
+  cursor: default;
 }
 
 /* Lienzo proporcional 10:9 para que la calle diagonal y los edificios verticales calcen al píxel */
@@ -922,6 +929,10 @@ html, body {
   display: block;
   pointer-events: none;
   z-index: 12;
+}
+
+#persp-calzada {
+  pointer-events: auto;
 }
 
 /* Palabra clave seleccionada en GRANDE sobre la calle diagonal */

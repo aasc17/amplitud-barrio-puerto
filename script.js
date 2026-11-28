@@ -797,10 +797,8 @@ function desactivarHover(secId) {
 }
 
 function seleccionarSector(secId) {
-  // Si ya está seleccionado, hacer clic nuevamente deselecciona y aleja la cámara a vista general
+  // Si ya está seleccionada esta misma calle, mantenerse en ella (solo salir al hacer clic fuera de las calles)
   if (sectorSeleccionado === secId) {
-    deseleccionarSector();
-    animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
     return;
   }
 
@@ -831,7 +829,9 @@ function seleccionarSector(secId) {
   const gEd = mapaSectoresEdificios.get(secId);
   if (gEd) {
     setTimeout(() => {
-      gEd.classList.add('activo');
+      if (sectorSeleccionado === secId) {
+        gEd.classList.add('activo');
+      }
     }, 120);
   }
 
@@ -1462,37 +1462,18 @@ function cerrarVistaPerspectiva() {
   actualizarKebab(3);
 }
 
-let perspArrastrando = false;
-let perspDragY = 0;
-
 if (vistaPerspectiva) {
   vistaPerspectiva.addEventListener('click', (e) => {
     e.stopPropagation();
-  });
-
-  // Arrastrar con el mouse hacia abajo/arriba para ir rotando los edificios
-  vistaPerspectiva.addEventListener('mousedown', (e) => {
-    if (!perspAbierta || e.button !== 0) return;
-    if (e.target.closest('.edificio-frase')) return;
-    e.preventDefault();
-    perspArrastrando = true;
-    perspDragY = e.clientY;
-    vistaPerspectiva.classList.add('arrastrando');
-  });
-
-  window.addEventListener('mousemove', (e) => {
-    if (!perspArrastrando || !perspAbierta) return;
-    const diff = e.clientY - perspDragY;
-    if (Math.abs(diff) >= 52) {
-      rotarEdificios(diff > 0 ? 1 : -1);
-      perspDragY = e.clientY;
+    if (!perspAbierta) return;
+    // Al presionar el fondo (fuera de los edificios y la calle diagonal), salir y volver a la calle con palabras
+    if (
+      !e.target.closest('.edificio-frase') &&
+      !e.target.closest('#persp-calzada') &&
+      !e.target.closest('#persp-palabra-calle')
+    ) {
+      cerrarVistaPerspectiva();
     }
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (!perspArrastrando) return;
-    perspArrastrando = false;
-    vistaPerspectiva.classList.remove('arrastrando');
   });
 
   // Scroll del mouse / trackpad para avanzar y rotar los edificios fluidamente

@@ -379,12 +379,11 @@ html, body {
   opacity: 0.78;
 }
 
-/* En vista dividida (palabra seleccionada): difuminar todo el resto del mapa
-   excepto la calle seleccionada a la izquierda y sus palabras */
+/* En vista dividida (palabra seleccionada): atenuar suavemente el resto del mapa en GPU
+   (sin filter: blur en CPU que trababa el SVG al abrir las frases) */
 .modo-perspectiva .capa-desenfocable {
-  filter: blur(3px);
-  opacity: 0.32;
-  transition: filter 320ms ease, opacity 320ms ease;
+  opacity: 0.16;
+  transition: opacity 260ms ease;
 }
 
 .modo-perspectiva #capa-interaccion {
@@ -416,7 +415,7 @@ html, body {
   text-align: right;
   z-index: 15;
   pointer-events: none;
-  transition: opacity 500ms ease, filter 500ms ease;
+  transition: opacity 240ms ease;
 }
 
 .encabezado-linea-1,
@@ -438,7 +437,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: opacity 500ms ease, filter 500ms ease;
+  transition: opacity 240ms ease;
 }
 
 .leyenda-fila {
@@ -515,21 +514,23 @@ html, body {
 
 .grupo-levantamiento-sector {
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
-  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 180ms ease-out, visibility 0s linear 180ms;
 }
 
 .grupo-levantamiento-sector.activo {
+  visibility: visible;
   opacity: 1;
+  transition: opacity 180ms ease-out, visibility 0s linear 0s;
 }
 
-/* Palabras planas individuales sobre la calzada: emergen fluidamente con aceleración GPU */
+/* Palabras planas individuales sobre la calzada: emergen fluidamente */
 .palabra-calle-plana {
   opacity: 0;
   transform-origin: 0 0;
-  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 160ms ease-out;
   pointer-events: none;
-  will-change: opacity;
   outline: none;
 }
 
@@ -872,17 +873,19 @@ html, body {
   background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 10%, rgba(255, 255, 255, 0.94) 100%);
   opacity: 0;
   pointer-events: none;
-  transform: translateX(28px);
-  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(24px, 0, 0);
+  transition: opacity 220ms ease-out,
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
+  contain: layout style;
+  will-change: transform, opacity;
   font-family: 'Montserrat', sans-serif;
 }
 
 .vista-perspectiva.abierta {
   opacity: 1;
   pointer-events: auto;
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .escena-perspectiva {
@@ -938,6 +941,7 @@ html, body {
   inset: 0;
   z-index: 6;
   pointer-events: none;
+  contain: layout style;
 }
 
 /* Cada edificio vertical negro 3D-isométrico = una frase completa en blanco */
@@ -954,13 +958,13 @@ html, body {
   pointer-events: auto;
   cursor: pointer;
   outline: none;
-  transition: left 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              bottom 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              width 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              height 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 380ms ease,
-              background-color 320ms ease;
-  will-change: left, bottom, width, height, opacity;
+  contain: layout style;
+  transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              bottom 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 200ms ease,
+              background-color 200ms ease;
 }
 
 /* Techo oscuro inclinado en perspectiva (igual al boceto) */
@@ -1019,7 +1023,7 @@ html, body {
   overflow: hidden;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  transition: opacity 320ms ease, font-size 320ms ease;
+  transition: opacity 180ms ease;
 }
 
 .edificio-frase:not(.al-frente) .edificio-frase-texto {

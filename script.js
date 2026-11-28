@@ -450,7 +450,7 @@ function crearPalabrasCalle(gSector, sec, id) {
         tabindex: '0',
         transform: `translate(${px.toFixed(2)}, ${py.toFixed(2)}) rotate(${angDeg.toFixed(2)})`
       });
-      gPalabra.style.transitionDelay = `${animIdx * 28 + 35}ms`;
+      gPalabra.style.transitionDelay = `${animIdx * 10 + 10}ms`;
       animIdx++;
 
       gPalabra.addEventListener('click', (e) => {
@@ -570,7 +570,7 @@ function crearPalabrasArea(gSector, sec, id) {
           tabindex: '0',
           transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${def.ang.toFixed(2)})`
         });
-        gPalabra.style.transitionDelay = `${animIdx * 28 + 35}ms`;
+        gPalabra.style.transitionDelay = `${animIdx * 10 + 10}ms`;
         animIdx++;
 
         gPalabra.addEventListener('click', (e) => {
@@ -1319,6 +1319,7 @@ function poblarFrasesPerspectiva(secId, palabra) {
   edificioActivo = 0;
 
   const regexPalabra = new RegExp(`(${perspPalabraActual.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  const frag = document.createDocumentFragment();
 
   frases.forEach((textoFrase, idx) => {
     const edificio = document.createElement('article');
@@ -1352,11 +1353,22 @@ function poblarFrasesPerspectiva(secId, palabra) {
       irAEdificio(idx);
     });
 
-    carrusel.appendChild(edificio);
+    // Pre-posicionar cada edificio fuera del DOM para evitar saltos o bloqueos al abrir
+    const slot = SLOTS_EDIFICIOS_DERECHA[Math.min(idx, SLOTS_EDIFICIOS_DERECHA.length - 1)];
+    if (idx === 0) edificio.classList.add('al-frente');
+    edificio.style.left = `${slot.left}%`;
+    edificio.style.bottom = `${slot.bottom}%`;
+    edificio.style.width = `${slot.width}%`;
+    edificio.style.height = `${slot.height}%`;
+    edificio.style.opacity = idx >= SLOTS_EDIFICIOS_DERECHA.length ? '0' : String(slot.opacity);
+    edificio.style.pointerEvents = idx >= SLOTS_EDIFICIOS_DERECHA.length ? 'none' : 'auto';
+    edificio.style.zIndex = String(slot.z);
+
+    frag.appendChild(edificio);
     edificiosDom.push(edificio);
   });
 
-  actualizarPosicionesEdificios();
+  carrusel.appendChild(frag);
 }
 
 function marcarPalabraActivaIzquierda(secId, palabra) {
@@ -1488,7 +1500,7 @@ if (vistaPerspectiva) {
     if (!perspAbierta) return;
     e.preventDefault();
     const ahora = Date.now();
-    if (ahora - ultimoScrollEdificioMs < 190) return;
+    if (ahora - ultimoScrollEdificioMs < 130) return;
     if (Math.abs(e.deltaY) < 6) return;
     ultimoScrollEdificioMs = ahora;
     rotarEdificios(e.deltaY > 0 ? 1 : -1);

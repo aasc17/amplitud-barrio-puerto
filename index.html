@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=split-persp-v4" />
+  <link rel="stylesheet" href="style.css?v=edificios-negros-v16" />
 </head>
 <body>
 
@@ -407,31 +407,34 @@
       </div>
     </aside>
 
-    <!-- Vista dividida a la derecha: calle en perspectiva con edificios 2D y frases scrolleables -->
+    <!-- Vista dividida a la derecha: calle diagonal con sombras + edificios verticales negros escalonados a la derecha -->
     <section id="vista-perspectiva" class="vista-perspectiva" aria-hidden="true" aria-label="Recorrido en perspectiva por la calle">
       <div id="escena-perspectiva" class="escena-perspectiva">
-        <svg id="svg-perspectiva-fondo" class="svg-perspectiva-fondo" viewBox="0 0 1000 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="grad-calle-persp" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" id="persp-stop-top" stop-color="#F17149" stop-opacity="1" />
-              <stop offset="28%" id="persp-stop-mid" stop-color="#F17149" stop-opacity="1" />
-              <stop offset="100%" id="persp-stop-bot" stop-color="#F17149" stop-opacity="1" />
-            </linearGradient>
-          </defs>
+        <div id="escena-arquitectura" class="escena-arquitectura">
+          <!-- Calle diagonal coloreada con sombras arquitectónicas proyectadas (exacto al boceto) -->
+          <svg id="svg-calle-derecha" class="svg-calle-derecha" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Sombra proyectada en el suelo bajo el edificio principal -->
+            <polygon points="730,810 965,850 790,900 665,870" fill="rgba(0, 0, 0, 0.11)" />
 
-          <!-- Edificios 2D planos semitransparentes del color de la calle (sin ventanas) -->
-          <g id="persp-edificios-izq"></g>
-          <g id="persp-edificios-der"></g>
+            <!-- Calzada diagonal sólida del color de la calle (larga de punta a punta, mismo ancho) -->
+            <polygon id="persp-calzada" points="144,118 240,55 735,815 639,878" fill="#F17149" />
 
-          <!-- Calzada sólida más ancha en perspectiva 1 punto de fuga (color de la calle) -->
-          <polygon id="persp-calzada" points="390,300 610,300 940,1080 60,1080" fill="url(#grad-calle-persp)" />
-        </svg>
+            <!-- Sombras arquitectónicas sutiles proyectadas sobre la calle por los edificios -->
+            <polygon points="240,55 352,227 248,274" fill="rgba(0, 0, 0, 0.11)" />
+            <polygon points="352,227 480,424 373,467" fill="rgba(0, 0, 0, 0.11)" />
+            <polygon points="480,424 612,626 505,670" fill="rgba(0, 0, 0, 0.11)" />
+            <polygon points="612,626 735,815 639,878 574,779" fill="rgba(0, 0, 0, 0.11)" />
 
-        <!-- Pista en perspectiva sobre la calle donde se scrollean las frases completas -->
-        <div id="pista-frases-3d" class="pista-frases-3d">
-          <div id="plano-calle-3d" class="plano-calle-3d">
-            <div id="lista-frases-calle" class="lista-frases-calle"></div>
-          </div>
+            <!-- Palabra clave seleccionada en GRANDE sobre la calle diagonal -->
+            <text id="persp-palabra-calle" class="persp-palabra-calle-svg"
+                  x="440" y="467"
+                  transform="rotate(56.9 440 467)"
+                  text-anchor="middle"
+                  dominant-baseline="central">EDIFICIOS</text>
+          </svg>
+
+          <!-- Edificios verticales negros escalonados a la derecha de la calle (cada edificio = una frase) -->
+          <div id="carrusel-edificios" class="carrusel-edificios" role="list" aria-label="Frases sobre edificios"></div>
         </div>
       </div>
     </section>
@@ -441,7 +444,7 @@
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=split-persp-v3"></script>
+  <script src="script.js?v=edificios-negros-v16"></script>
 </body>
 </html>
 

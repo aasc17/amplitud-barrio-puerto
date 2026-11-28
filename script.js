@@ -1245,90 +1245,96 @@ function obtenerFrasesParaPalabra(secId, palabra) {
   ];
 }
 
-let perspBaseY = 0;
+// Posiciones exactas de los 5 edificios verticales negros visibles escalonados a la derecha de la calle diagonal
+// (Slot 0 = edificio principal grande al frente abajo-derecha; Slots 1..4 = escalonados hacia atrás-izquierda)
+const SLOTS_EDIFICIOS_DERECHA = [
+  { left: 74.0, bottom: 10.0, width: 29.0, height: 67.0, opacity: 1.00, z: 30 },
+  { left: 61.4, bottom: 12.0, width: 11.4, height: 72.0, opacity: 0.96, z: 25 },
+  { left: 48.4, bottom: 34.0, width: 11.8, height: 42.0, opacity: 0.94, z: 20 },
+  { left: 35.8, bottom: 55.0, width: 11.4, height: 39.0, opacity: 0.92, z: 15 },
+  { left: 24.0, bottom: 74.0, width: 10.6, height: 25.0, opacity: 0.88, z: 10 }
+];
 
-// Mitad del ancho superior (en y=340) de la calle en perspectiva para igualar el grosor real de la calle en el mapa
-const ANCHO_TOPE_CALLE_PERSP = {
-  serrano:   68,
-  cochrane:  58,
-  blanco:    58,
-  errazuriz: 108,
-  sotomayor: 96,
-  monumento: 86,
-  echaurren: 94,
-  muelle:    96
-};
+let edificiosDom = [];
+let edificioActivo = 0;
+let ultimoScrollEdificioMs = 0;
 
-// Ángulo de alineación del mapa de fondo para que el sentido de cada calle/espacio quede vertical tras la perspectiva
-const ANGULO_ALINEACION_MAPA = {
-  serrano:   23.8,
-  cochrane:  22.8,
-  blanco:    17.9,
-  errazuriz: 28.9,
-  sotomayor: -60.0,
-  monumento: -57.5,
-  echaurren: -69.0,
-  muelle:    -51.5
-};
+function actualizarPosicionesEdificios() {
+  const total = edificiosDom.length;
+  if (total === 0) return;
 
-function aplicarScrollPerspectiva() {
-  if (!listaFrasesCalle) return;
-  // Desplazamiento 100% GPU (sin reconstruir SVG en cada frame)
-  listaFrasesCalle.style.transform = `translate3d(0, ${(perspBaseY + perspScrollActual).toFixed(2)}px, 0)`;
+  edificiosDom.forEach((el, idx) => {
+    // Distancia cíclica desde el edificio principal al frente (0 = frente grande, 1..N-1 = atrás escalonados)
+    const rel = (idx - edificioActivo + total) % total;
+    const slot = SLOTS_EDIFICIOS_DERECHA[Math.min(rel, SLOTS_EDIFICIOS_DERECHA.length - 1)];
+
+    if (rel === 0) {
+      el.classList.add('al-frente');
+    } else {
+      el.classList.remove('al-frente');
+    }
+
+    el.style.left = `${slot.left}%`;
+    el.style.bottom = `${slot.bottom}%`;
+    el.style.width = `${slot.width}%`;
+    el.style.height = `${slot.height}%`;
+    el.style.opacity = rel >= SLOTS_EDIFICIOS_DERECHA.length ? '0' : String(slot.opacity);
+    el.style.pointerEvents = rel >= SLOTS_EDIFICIOS_DERECHA.length ? 'none' : 'auto';
+    el.style.zIndex = String(slot.z);
+  });
 }
 
-function loopScrollPerspectiva() {
-  if (!perspAbierta) {
-    perspAnimando = false;
-    return;
-  }
-  const diff = perspScrollDestino - perspScrollActual;
-  if (Math.abs(diff) > 0.35) {
-    perspScrollActual += diff * 0.22;
-    aplicarScrollPerspectiva();
-    requestAnimationFrame(loopScrollPerspectiva);
-  } else {
-    perspScrollActual = perspScrollDestino;
-    aplicarScrollPerspectiva();
-    perspAnimando = false;
-  }
+function irAEdificio(idx) {
+  const total = edificiosDom.length;
+  if (total === 0) return;
+  edificioActivo = ((idx % total) + total) % total;
+  actualizarPosicionesEdificios();
 }
 
-function desplazarPerspectiva(deltaY) {
-  if (!perspAbierta) return;
-  perspScrollDestino = Math.max(0, Math.min(perspScrollMax, perspScrollDestino + deltaY));
-  if (!perspAnimando) {
-    perspAnimando = true;
-    requestAnimationFrame(loopScrollPerspectiva);
-  }
+function rotarEdificios(paso) {
+  if (!perspAbierta || edificiosDom.length <= 1) return;
+  irAEdificio(edificioActivo + paso);
 }
 
 function poblarFrasesPerspectiva(secId, palabra) {
   const sec = datosSectores[secId];
-  if (!sec || !listaFrasesCalle) return;
+  const carrusel = document.getElementById('carrusel-edificios');
+  const palabraCalleEl = document.getElementById('persp-palabra-calle');
+  if (!sec || !carrusel) return;
 
   perspPalabraActual = normalizarClave(palabra);
 
-  // Renderizar únicamente las frases completas separadas (column-reverse: 1ª frase abajo, últimas arriba)
+  // Escribir la palabra seleccionada en GRANDE sobre la calle coloreada diagonal
+  if (palabraCalleEl) {
+    palabraCalleEl.textContent = perspPalabraActual;
+    const len = perspPalabraActual.length;
+    const fs = len > 11 ? 36 : (len > 8 ? 44 : 54);
+    palabraCalleEl.style.fontSize = `${fs}px`;
+  }
+
+  // Crear un edificio negro por cada frase asociada a la palabra seleccionada
   const frases = obtenerFrasesParaPalabra(secId, perspPalabraActual);
-  listaFrasesCalle.innerHTML = '';
+  carrusel.innerHTML = '';
+  edificiosDom = [];
+  edificioActivo = 0;
 
   const regexPalabra = new RegExp(`(${perspPalabraActual.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
 
-  frases.forEach((textoFrase) => {
-    const p = document.createElement('p');
-    p.className = 'frase-perspectiva';
+  frases.forEach((textoFrase, idx) => {
+    const edificio = document.createElement('article');
+    edificio.className = 'edificio-frase';
+    edificio.setAttribute('role', 'listitem');
+    edificio.dataset.idx = String(idx);
 
-    // Ajustar automáticamente el tamaño según el largo de la frase para que siempre quepa dentro de la calle
+    const p = document.createElement('p');
+    p.className = 'edificio-frase-texto';
+
+    // Ajustar tamaño suavemente si la frase es larga para mantener legibilidad impecable dentro del edificio negro
     const largo = textoFrase.length;
-    if (largo > 130) {
-      p.style.fontSize = '14.5px';
-    } else if (largo > 85) {
-      p.style.fontSize = '16.5px';
-    } else if (largo > 45) {
-      p.style.fontSize = '19px';
-    } else {
-      p.style.fontSize = '22px';
+    if (largo > 140) {
+      p.style.fontSize = '12.5px';
+    } else if (largo > 95) {
+      p.style.fontSize = '13.5px';
     }
 
     const htmlSeguro = textoFrase
@@ -1337,89 +1343,20 @@ function poblarFrasesPerspectiva(secId, palabra) {
       .replace(/>/g, '&gt;')
       .replace(regexPalabra, '<span class="frase-resaltada">$1</span>');
     p.innerHTML = htmlSeguro;
-    listaFrasesCalle.appendChild(p);
+
+    edificio.appendChild(p);
+
+    // Al hacer clic en cualquier edificio, pasa suavemente al frente para leer su frase
+    edificio.addEventListener('click', (e) => {
+      e.stopPropagation();
+      irAEdificio(idx);
+    });
+
+    carrusel.appendChild(edificio);
+    edificiosDom.push(edificio);
   });
 
-  // Iniciar con la primera frase abajo en primer plano (tope inferior = 0)
-  // y permitir scrollear hasta traer también la última frase al frente (primer plano abajo)
-  perspScrollActual = 0;
-  perspScrollDestino = 0;
-
-  requestAnimationFrame(() => {
-    const primeraFrase = listaFrasesCalle.firstElementChild; // Abajo en column-reverse
-    const ultimaFrase = listaFrasesCalle.lastElementChild;   // Arriba en column-reverse
-    // En coordenadas 2x (scale 0.5 + rotateX 60deg, perspective 520px),
-    // y ≈ 700px proyecta justo en primer plano abajo (grande y perfectamente legible)
-    const altoVisible = Math.min(720, Math.max(500, (window.innerHeight || 900) * 0.78));
-
-    if (primeraFrase && ultimaFrase) {
-      const fondoPrimera = primeraFrase.offsetTop + primeraFrase.offsetHeight + 18;
-      // Posicionar la primera frase justo al frente abajo (tope inferior en scroll = 0)
-      perspBaseY = altoVisible - fondoPrimera;
-      // Al llegar a perspScrollMax, la última frase también llega al frente abajo para leerse grande y clara
-      const yFinalUltima = altoVisible - (ultimaFrase.offsetHeight + 18);
-      perspScrollMax = Math.max(0, yFinalUltima - (perspBaseY + ultimaFrase.offsetTop));
-    } else {
-      perspBaseY = 0;
-      perspScrollMax = 0;
-    }
-    aplicarScrollPerspectiva();
-  });
-}
-
-// Construir edificios 2D planos semitransparentes (sin ventanas, sin huecos, una sola vez por apertura)
-function construirEdificiosPerspectiva2D(sec) {
-  const gIzq = document.getElementById('persp-edificios-izq');
-  const gDer = document.getElementById('persp-edificios-der');
-  if (!gIzq || !gDer) return;
-  while (gIzq.firstChild) gIzq.removeChild(gIzq.firstChild);
-  while (gDer.firstChild) gDer.removeChild(gDer.firstChild);
-
-  const color = sec.color || '#F17149';
-  const ratioCont = sec.contencion / TOTAL_ENCUESTAS;
-  const vpX = 500;
-  const vpY = 300;
-  const roadTopDx = 110;   // 390..610 en viewBox 1000x1080
-  const bordeBaseDx = 440; // 60..940 en viewBox 1000x1080
-  const escalaAltura = 0.50 + 0.68 * Math.pow(ratioCont, 0.6);
-  const numBloques = 7;
-
-  function renderLado(gContenedor, esDerecha) {
-    const dir = esDerecha ? 1 : -1;
-    for (let i = numBloques - 1; i >= 0; i--) {
-      const tFar = Math.max(0.04, Math.pow(i / numBloques, 1.55));
-      const tNear = Math.min(1.18, Math.pow((i + 1.005) / numBloques, 1.55));
-      if (tNear <= tFar + 0.01) continue;
-
-      const xFar = vpX + dir * (roadTopDx + (bordeBaseDx - roadTopDx) * tFar);
-      const yFarBot = vpY + (1080 - vpY) * tFar;
-      const xNear = vpX + dir * (roadTopDx + (bordeBaseDx - roadTopDx) * tNear);
-      const yNearBot = vpY + (1080 - vpY) * tNear;
-
-      const variacion = 0.82 + ((i * 37 + (esDerecha ? 13 : 5)) % 5) * 0.12;
-      const factorLado = (perspSectorActual === 'errazuriz' && esDerecha) ? 0.35 : 1.0;
-      const hUnit = 740 * escalaAltura * variacion * factorLado;
-
-      const yFarTop = yFarBot - hUnit * tFar;
-      const yNearTop = yNearBot - hUnit * tNear;
-
-      const opLateral = (0.16 + 0.28 * Math.min(1, tNear)).toFixed(3);
-      const opBorde = (0.28 + 0.30 * Math.min(1, tNear)).toFixed(3);
-
-      const pts = `${xFar.toFixed(1)},${yFarBot.toFixed(1)} ${xFar.toFixed(1)},${yFarTop.toFixed(1)} ${xNear.toFixed(1)},${yNearTop.toFixed(1)} ${xNear.toFixed(1)},${yNearBot.toFixed(1)}`;
-      gContenedor.appendChild(crearSVG('polygon', {
-        points: pts,
-        fill: color,
-        'fill-opacity': opLateral,
-        stroke: color,
-        'stroke-opacity': opBorde,
-        'stroke-width': (1.0 + 1.1 * tNear).toFixed(1)
-      }));
-    }
-  }
-
-  renderLado(gIzq, false);
-  renderLado(gDer, true);
+  actualizarPosicionesEdificios();
 }
 
 function marcarPalabraActivaIzquierda(secId, palabra) {
@@ -1447,8 +1384,8 @@ function abrirVistaPerspectiva(secId, palabra) {
   marcarPalabraActivaIzquierda(secId, palabra);
 
   if (!yaEstabaEnMismoSector) {
-    // 1. Desplazar la calle seleccionada hacia la mitad izquierda de la pantalla (sin girar el mapa)
-    animarHacia(sec.enfoque.x, sec.enfoque.y, sec.enfoque.zoom, 480);
+    // 1. Desplazar la calle seleccionada hacia la izquierda de la pantalla (sin girar el mapa)
+    animarHacia(sec.enfoque.x, sec.enfoque.y, sec.enfoque.zoom, 375);
 
     // 2. Difuminar todo el resto del mapa y mantener 100% nítida SOLO la calle seleccionada a la izquierda
     visor.classList.add('modo-perspectiva');
@@ -1458,13 +1395,10 @@ function abrirVistaPerspectiva(secId, palabra) {
     const elCalleSharp = document.getElementById(`hover-${secId}`);
     if (elCalleSharp) elCalleSharp.classList.add('calle-enfoque-izq');
 
-    // 3. Aplicar color sólido de la calle al panel derecho y construir edificios 2D (una sola vez)
+    // 3. Aplicar color sólido de la calle al panel derecho
     vistaPerspectiva.style.setProperty('--color-calle', sec.color);
-    if (perspStopTop) perspStopTop.setAttribute('stop-color', sec.color);
-    if (perspStopMid) perspStopMid.setAttribute('stop-color', sec.color);
-    if (perspStopBot) perspStopBot.setAttribute('stop-color', sec.color);
-
-    construirEdificiosPerspectiva2D(sec);
+    const calzadaEl = document.getElementById('persp-calzada');
+    if (calzadaEl) calzadaEl.setAttribute('fill', sec.color);
 
     vistaPerspectiva.classList.add('abierta');
     vistaPerspectiva.setAttribute('aria-hidden', 'false');
@@ -1478,7 +1412,7 @@ function abrirVistaPerspectiva(secId, palabra) {
     actualizarKebab(4);
   }
 
-  // Cargar las frases de la palabra seleccionada en el lado derecho
+  // Cargar la palabra en grande sobre la calle y los edificios negros con frases a la derecha
   poblarFrasesPerspectiva(secId, palabra);
 }
 
@@ -1520,14 +1454,14 @@ let perspArrastrando = false;
 let perspDragY = 0;
 
 if (vistaPerspectiva) {
-  // Evitar que hacer clic en el panel derecho cierre la vista (para salir: 3° punto del menú, Escape o clic en el mapa difuminado)
   vistaPerspectiva.addEventListener('click', (e) => {
     e.stopPropagation();
   });
 
-  // Arrastrar la calle con el mouse (clic sostenido + mover arriba/abajo)
+  // Arrastrar con el mouse hacia abajo/arriba para ir rotando los edificios
   vistaPerspectiva.addEventListener('mousedown', (e) => {
     if (!perspAbierta || e.button !== 0) return;
+    if (e.target.closest('.edificio-frase')) return;
     e.preventDefault();
     perspArrastrando = true;
     perspDragY = e.clientY;
@@ -1536,9 +1470,11 @@ if (vistaPerspectiva) {
 
   window.addEventListener('mousemove', (e) => {
     if (!perspArrastrando || !perspAbierta) return;
-    const delta = (e.clientY - perspDragY) * 2.8;
-    perspDragY = e.clientY;
-    desplazarPerspectiva(delta);
+    const diff = e.clientY - perspDragY;
+    if (Math.abs(diff) >= 52) {
+      rotarEdificios(diff > 0 ? 1 : -1);
+      perspDragY = e.clientY;
+    }
   });
 
   window.addEventListener('mouseup', () => {
@@ -1547,11 +1483,15 @@ if (vistaPerspectiva) {
     vistaPerspectiva.classList.remove('arrastrando');
   });
 
-  // Scroll hacia arriba (deltaY < 0) avanza hacia las frases superiores; scroll hacia abajo vuelve a la 1ª frase
+  // Scroll del mouse / trackpad para avanzar y rotar los edificios fluidamente
   vistaPerspectiva.addEventListener('wheel', (e) => {
     if (!perspAbierta) return;
     e.preventDefault();
-    desplazarPerspectiva(-e.deltaY * 2.1);
+    const ahora = Date.now();
+    if (ahora - ultimoScrollEdificioMs < 190) return;
+    if (Math.abs(e.deltaY) < 6) return;
+    ultimoScrollEdificioMs = ahora;
+    rotarEdificios(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
 
   vistaPerspectiva.addEventListener('touchstart', (e) => {
@@ -1562,9 +1502,11 @@ if (vistaPerspectiva) {
   vistaPerspectiva.addEventListener('touchmove', (e) => {
     if (!perspAbierta || perspTouchY === null || !e.touches || !e.touches[0]) return;
     const y = e.touches[0].clientY;
-    const delta = (y - perspTouchY) * 3.2;
-    perspTouchY = y;
-    desplazarPerspectiva(delta);
+    const diff = y - perspTouchY;
+    if (Math.abs(diff) >= 48) {
+      rotarEdificios(diff > 0 ? 1 : -1);
+      perspTouchY = y;
+    }
   }, { passive: true });
 
   vistaPerspectiva.addEventListener('touchend', () => {
@@ -1574,11 +1516,11 @@ if (vistaPerspectiva) {
 
 window.addEventListener('keydown', (e) => {
   if (!perspAbierta) return;
-  if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === ' ') {
+  if (e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === ' ') {
     e.preventDefault();
-    desplazarPerspectiva(260);
-  } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    rotarEdificios(1);
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'PageDown') {
     e.preventDefault();
-    desplazarPerspectiva(-260);
+    rotarEdificios(-1);
   }
 });

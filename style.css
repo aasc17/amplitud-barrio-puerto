@@ -854,10 +854,11 @@ html, body {
 }
 
 /* ==========================================================================
-   VISTA INMERSIVA EN PERSPECTIVA (1 PUNTO DE FUGA + SCROLL DE FRASES)
-   Al presionar cualquier palabra clave sobre una calle o plaza se entra al
-   lugar en perspectiva con edificios 2D semitransparentes del color de la calle
-   y las respuestas completas de la encuesta en perspectiva scrolleable.
+   VISTA DIVIDIDA DERECHA: CALLE DIAGONAL + EDIFICIOS VERTICALES NEGROS (BOCETO)
+   - Izquierda: calle nítida con palabras clickeables (intacta).
+   - Derecha: calle diagonal del color del sector con sombras proyectadas y
+     palabra clave en grande + edificios verticales negros escalonados al lado
+     derecho (cada edificio = una frase en blanco, el de adelante más grande).
    ========================================================================== */
 .vista-perspectiva {
   --color-calle: #F17149;
@@ -866,9 +867,9 @@ html, body {
   right: 0;
   bottom: 0;
   left: auto;
-  width: 54vw;
+  width: 70vw;
   z-index: 95;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 12%, rgba(255, 255, 255, 0.92) 100%);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 10%, rgba(255, 255, 255, 0.94) 100%);
   opacity: 0;
   pointer-events: none;
   transform: translateX(28px);
@@ -888,6 +889,11 @@ html, body {
   position: relative;
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 0;
+  box-sizing: border-box;
   overflow: hidden;
   user-select: none;
   cursor: grab;
@@ -897,83 +903,142 @@ html, body {
   cursor: grabbing;
 }
 
-.svg-perspectiva-fondo {
+/* Lienzo proporcional 10:9 para que la calle diagonal y los edificios verticales calcen al píxel */
+.escena-arquitectura {
+  position: relative;
+  aspect-ratio: 10 / 9;
+  width: min(96%, 98vh);
+  max-height: 92vh;
+}
+
+.svg-calle-derecha {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   pointer-events: none;
+  z-index: 12;
 }
 
-/* Contenedor 3D en perspectiva real alineado y recortado estrictamente dentro de la calzada derecha */
-.pista-frases-3d {
+/* Palabra clave seleccionada en GRANDE sobre la calle diagonal */
+.persp-palabra-calle-svg {
+  fill: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Contenedor de los edificios verticales negros escalonados a la derecha de la calle */
+.carrusel-edificios {
   position: absolute;
   inset: 0;
-  perspective: 520px;
-  perspective-origin: 50% 27.8%;
-  overflow: hidden;
+  z-index: 6;
   pointer-events: none;
-  clip-path: polygon(39% 27.8%, 61% 27.8%, 94% 100%, 6% 100%);
-  -webkit-clip-path: polygon(39% 27.8%, 61% 27.8%, 94% 100%, 6% 100%);
 }
 
-/* Renderizado interno a 2x + scale(0.5): ancho 42% => 21% arriba (<22% calle) y ~61% abajo (<88% calle),
-   garantizando que ninguna letra salga jamás del color de la calle a ninguna profundidad */
-.plano-calle-3d {
+/* Cada edificio vertical negro 3D-isométrico = una frase completa en blanco */
+.edificio-frase {
+  --prof-x: clamp(11px, 1.25vw, 17px);
+  --prof-y: clamp(9px, 1.0vw, 14px);
   position: absolute;
-  left: 50%;
-  top: 27.8%;
-  width: 42%;
-  height: 240vh;
-  transform-origin: 50% 0%;
-  transform: translateX(-50%) rotateX(60deg) scale(0.5);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 8%, #000000 22%, #000000 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 8%, #000000 22%, #000000 96%, transparent 100%);
-}
-
-.lista-frases-calle {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 36px;
-  padding-top: 80px;
-  padding-bottom: 60px;
-  will-change: transform;
-}
-
-/* Frases nítidas, adaptables al ancho y 100% contenidas dentro de la calzada derecha */
-.frase-perspectiva {
-  width: 94%;
-  max-width: 100%;
+  background: #363636;
+  padding: 24px 10px 12px;
   box-sizing: border-box;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  transition: left 480ms cubic-bezier(0.22, 1, 0.36, 1),
+              bottom 480ms cubic-bezier(0.22, 1, 0.36, 1),
+              width 480ms cubic-bezier(0.22, 1, 0.36, 1),
+              height 480ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 380ms ease,
+              background-color 320ms ease;
+  will-change: left, bottom, width, height, opacity;
+}
+
+/* Techo oscuro inclinado en perspectiva (igual al boceto) */
+.edificio-frase::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--prof-x));
+  top: calc(-1 * var(--prof-y));
+  height: var(--prof-y);
+  background: #242424;
+  clip-path: polygon(0 100%, var(--prof-x) 0, 100% 0, calc(100% - var(--prof-x)) 100%);
+  pointer-events: none;
+}
+
+/* Cara lateral derecha en negro profundo (igual al boceto) */
+.edificio-frase::after {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--prof-y));
+  bottom: 0;
+  right: calc(-1 * var(--prof-x));
+  width: var(--prof-x);
+  background: #0B0B0B;
+  clip-path: polygon(0 var(--prof-y), 100% 0, 100% calc(100% - var(--prof-y)), 0 100%);
+  pointer-events: none;
+}
+
+.edificio-frase:hover:not(.al-frente) {
+  background: #424242;
+}
+
+/* Edificio principal al frente (abajo-derecha): más ancho y con el texto más grande y legible */
+.edificio-frase.al-frente {
+  --prof-x: clamp(18px, 2.0vw, 26px);
+  --prof-y: clamp(13px, 1.4vw, 19px);
+  background: #2C2C2C;
+  padding: 24px 20px;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+/* Frase escrita en blanco dentro del edificio negro */
+.edificio-frase-texto {
+  margin: 0;
+  width: 100%;
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.28;
+  font-size: clamp(14px, 1.3vw, 18.5px);
+  font-weight: 600;
+  line-height: 1.38;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  text-shadow: none;
+  text-align: left;
+  overflow: hidden;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  text-rendering: geometricPrecision;
-  padding: 4px 6px;
+  transition: opacity 320ms ease, font-size 320ms ease;
 }
 
-.frase-perspectiva .frase-resaltada {
+.edificio-frase:not(.al-frente) .edificio-frase-texto {
+  font-size: clamp(9px, 0.78vw, 11.5px);
+  line-height: 1.25;
+  opacity: 0.68;
+}
+
+.edificio-frase.al-frente .edificio-frase-texto {
+  opacity: 1;
+}
+
+.edificio-frase-texto .frase-resaltada {
   font-weight: 900;
+  color: var(--color-calle);
 }
 
 @media (max-width: 768px) {
   .vista-perspectiva {
     width: 100vw;
-  }
-  .plano-calle-3d {
-    width: 86%;
   }
 }

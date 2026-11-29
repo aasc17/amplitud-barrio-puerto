@@ -1368,8 +1368,8 @@ function programarSiguientePais() {
       if (!modoSelectorPais) return;
       mostrarMapaPaisConPiezas(siguiente);
       programarSiguientePais();
-    }, 520);
-  }, 3800);
+    }, 380);
+  }, 2100);
 }
 
 function iniciarModoSelectorPais() {

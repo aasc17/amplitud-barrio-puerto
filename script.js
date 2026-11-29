@@ -114,6 +114,79 @@ const datosSectores = {
       [[714, 190], [535, 263]]
     ],
     descripcion: '10 de 15 personas perciben apertura. Espacio público fundacional del puerto; su centro arbolado interrumpe la compacidad del tejido urbano inmediato, aportando una pausa de ventilación y luz.'
+  },
+  // Sectores de ARGENTINA (Barrio Puerto, Buenos Aires — nombres provisorios hasta recibir el listado definitivo)
+  arg_calle1: {
+    pais: 'argentina',
+    nombre: 'Calle 1 (Buenos Aires)',
+    tipo: 'AVENIDA DE BUENOS AIRES',
+    tipoGeom: 'calle',
+    color: '#AA918A',
+    contencion: 5,
+    cruce: 6,
+    apertura: 4,
+    enfoque: { x: 950, y: 326, zoom: 1.85 },
+    descripcion: 'Corredor amplio con equilibrio entre contención edificada y apertura visual.'
+  },
+  arg_calle2: {
+    pais: 'argentina',
+    nombre: 'Calle 2 (Buenos Aires)',
+    tipo: 'CALLE DE BUENOS AIRES',
+    tipoGeom: 'calle',
+    color: '#F17149',
+    contencion: 13,
+    cruce: 2,
+    apertura: 0,
+    enfoque: { x: 952, y: 415, zoom: 1.85 },
+    descripcion: 'Tramo continuo de alta contención rodeado por manzanas compactas.'
+  },
+  arg_calle3: {
+    pais: 'argentina',
+    nombre: 'Calle 3 (Buenos Aires)',
+    tipo: 'CALLE DE BUENOS AIRES',
+    tipoGeom: 'calle',
+    color: '#DA7C5F',
+    contencion: 8,
+    cruce: 6,
+    apertura: 1,
+    enfoque: { x: 953, y: 517, zoom: 1.85 },
+    descripcion: 'Eje intermedio donde se mezclan fachadas cercanas y cruces transversales.'
+  },
+  arg_calle4: {
+    pais: 'argentina',
+    nombre: 'Calle 4 (Buenos Aires)',
+    tipo: 'CALLE DE BUENOS AIRES',
+    tipoGeom: 'calle',
+    color: '#F17149',
+    contencion: 12,
+    cruce: 3,
+    apertura: 0,
+    enfoque: { x: 955, y: 641, zoom: 2.05 },
+    descripcion: 'Calzada ancha pero contenida por frentes construidos de gran presencia.'
+  },
+  arg_plaza_izq: {
+    pais: 'argentina',
+    nombre: 'Plaza Oeste (Buenos Aires)',
+    tipo: 'PLAZA DE BUENOS AIRES',
+    tipoGeom: 'area',
+    color: '#86A1A9',
+    contencion: 2,
+    cruce: 4,
+    apertura: 9,
+    enfoque: { x: 462, y: 586, zoom: 2.55 },
+    descripcion: 'Espacio abierto que interrumpe la trama densa y entrega respiro espacial.'
+  },
+  arg_plaza_der: {
+    pais: 'argentina',
+    nombre: 'Plaza Este (Buenos Aires)',
+    tipo: 'EXPLANADA DE BUENOS AIRES',
+    tipoGeom: 'area',
+    color: '#3FC2E9',
+    contencion: 0,
+    cruce: 1,
+    apertura: 14,
+    enfoque: { x: 1442, y: 724, zoom: 2.65 },
+    descripcion: 'Zona abierta de máxima amplitud visual y sensación de libertad espacial.'
   }
 };
 
@@ -208,6 +281,50 @@ const DATOS_ENCUESTA_PALABRAS = {
     { texto: 'LIBRE', valor: 2, peso: 'light' },
     { texto: 'CIELO', valor: 2, peso: 'light' },
     { texto: 'CONSTRUCCIONES', valor: 2, peso: 'light' }
+  ],
+  arg_calle1: [
+    { texto: 'EDIFICIOS', valor: 8, peso: 'bold' },
+    { texto: 'ANCHO', valor: 5, peso: 'regular' },
+    { texto: 'AMPLIO', valor: 4, peso: 'regular' },
+    { texto: 'TRÁNSITO', valor: 3, peso: 'regular' },
+    { texto: 'ABIERTO', valor: 2, peso: 'light' },
+    { texto: 'VISTA', valor: 2, peso: 'light' }
+  ],
+  arg_calle2: [
+    { texto: 'EDIFICIOS', valor: 10, peso: 'bold' },
+    { texto: 'CERRADO', valor: 6, peso: 'bold' },
+    { texto: 'ANGOSTO', valor: 4, peso: 'regular' },
+    { texto: 'FACHADAS', valor: 3, peso: 'regular' },
+    { texto: 'PASILLO', valor: 2, peso: 'light' },
+    { texto: 'ALTOS', valor: 2, peso: 'light' }
+  ],
+  arg_calle3: [
+    { texto: 'CERCA', valor: 7, peso: 'bold' },
+    { texto: 'EDIFICIOS', valor: 6, peso: 'bold' },
+    { texto: 'ESTRECHO', valor: 4, peso: 'regular' },
+    { texto: 'CAMINAR', valor: 3, peso: 'regular' },
+    { texto: 'CONTINUA', valor: 2, peso: 'light' }
+  ],
+  arg_calle4: [
+    { texto: 'EDIFICIOS', valor: 11, peso: 'bold' },
+    { texto: 'ALTOS', valor: 6, peso: 'bold' },
+    { texto: 'CERRADO', valor: 4, peso: 'regular' },
+    { texto: 'FACHADAS', valor: 3, peso: 'regular' },
+    { texto: 'RODEADO', valor: 2, peso: 'light' }
+  ],
+  arg_plaza_izq: [
+    { texto: 'AMPLIO', valor: 7, peso: 'bold' },
+    { texto: 'ABIERTO', valor: 5, peso: 'regular' },
+    { texto: 'RODEADO', valor: 4, peso: 'regular' },
+    { texto: 'ESPACIOSO', valor: 2, peso: 'light' },
+    { texto: 'ÁRBOLES', valor: 2, peso: 'light' }
+  ],
+  arg_plaza_der: [
+    { texto: 'AMPLITUD', valor: 8, peso: 'bold' },
+    { texto: 'ABIERTO', valor: 7, peso: 'bold' },
+    { texto: 'LIBRE', valor: 4, peso: 'regular' },
+    { texto: 'CIELO', valor: 3, peso: 'light' },
+    { texto: 'VISTA', valor: 3, peso: 'light' }
   ]
 };
 
@@ -229,6 +346,22 @@ if (!gManzanasMascara) {
     });
   }
   defsSvg.appendChild(gManzanasMascara);
+}
+
+let gManzanasMascaraArg = document.getElementById('mask-manzanas-negro-arg');
+if (!gManzanasMascaraArg) {
+  gManzanasMascaraArg = crearSVG('g', { id: 'mask-manzanas-negro-arg' });
+  const capaManzanasArg = document.getElementById('capa-manzanas-arg');
+  if (capaManzanasArg) {
+    capaManzanasArg.querySelectorAll('.bloque-manzana').forEach(p => {
+      const c = p.cloneNode(true);
+      c.removeAttribute('class');
+      c.setAttribute('fill', '#000000');
+      c.setAttribute('stroke', 'none');
+      gManzanasMascaraArg.appendChild(c);
+    });
+  }
+  defsSvg.appendChild(gManzanasMascaraArg);
 }
 
 // Crear máscaras SVG estrictas para cada sector basadas en la geometría exacta de su color base.
@@ -258,7 +391,8 @@ Object.keys(datosSectores).forEach(id => {
   }
 
   if (sec.tipoGeom === 'calle') {
-    maskEl.appendChild(crearSVG('use', { href: '#mask-manzanas-negro' }));
+    const refMask = sec.pais === 'argentina' ? '#mask-manzanas-negro-arg' : '#mask-manzanas-negro';
+    maskEl.appendChild(crearSVG('use', { href: refMask }));
   }
 });
 
@@ -379,6 +513,60 @@ function crearPalabrasCalle(gSector, sec, id) {
         { texto: 'VISTA',     peso: 'regular' },
         { texto: 'AUTOS',     peso: 'regular' },
         { texto: 'ANGOSTO',   peso: 'light' }
+      ]
+    },
+    arg_calle1: {
+      bold: 14.5, regular: 11.5, light: 9.5,
+      hGap: 14.0,
+      laneOffsets: [0.0],
+      margenExtremo: 30,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'ANCHO',     peso: 'regular' },
+        { texto: 'AMPLIO',    peso: 'regular' },
+        { texto: 'TRÁNSITO',  peso: 'regular' },
+        { texto: 'ABIERTO',   peso: 'light' },
+        { texto: 'VISTA',     peso: 'light' }
+      ]
+    },
+    arg_calle2: {
+      bold: 14.5, regular: 11.5, light: 9.5,
+      hGap: 14.0,
+      laneOffsets: [0.0],
+      margenExtremo: 30,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'CERRADO',   peso: 'bold' },
+        { texto: 'ANGOSTO',   peso: 'regular' },
+        { texto: 'FACHADAS',  peso: 'regular' },
+        { texto: 'PASILLO',   peso: 'light' },
+        { texto: 'ALTOS',     peso: 'light' }
+      ]
+    },
+    arg_calle3: {
+      bold: 14.0, regular: 11.2, light: 9.2,
+      hGap: 14.0,
+      laneOffsets: [0.0],
+      margenExtremo: 30,
+      pool: [
+        { texto: 'CERCA',     peso: 'bold' },
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'ESTRECHO',  peso: 'regular' },
+        { texto: 'CAMINAR',   peso: 'regular' },
+        { texto: 'CONTINUA',  peso: 'light' }
+      ]
+    },
+    arg_calle4: {
+      bold: 17.5, regular: 13.5, light: 11.0,
+      hGap: 12.0,
+      laneOffsets: [-12.0, 12.0],
+      margenExtremo: 24,
+      pool: [
+        { texto: 'EDIFICIOS', peso: 'bold' },
+        { texto: 'ALTOS',     peso: 'bold' },
+        { texto: 'CERRADO',   peso: 'regular' },
+        { texto: 'FACHADAS',  peso: 'regular' },
+        { texto: 'RODEADO',   peso: 'light' }
       ]
     }
   }[id];
@@ -526,6 +714,22 @@ function crearPalabrasArea(gSector, sec, id) {
             [{ texto: 'CONSTRUCCIONES', peso: 'light', size: 9.0  }, { texto: 'LIBRE', peso: 'light', size: 9.5  }]
           ]
         }
+      ]
+    },
+    arg_plaza_izq: {
+      cx: 462, cy: 586, ang: 4.2, hGap: 8, vGap: 8,
+      rows: [
+        [{ texto: 'ABIERTO',   peso: 'regular', size: 10.5 }, { texto: 'RODEADO', peso: 'regular', size: 10.0 }],
+        [{ texto: 'AMPLIO',    peso: 'bold',    size: 15.0 }],
+        [{ texto: 'ESPACIOSO', peso: 'light',   size: 9.2  }, { texto: 'ÁRBOLES', peso: 'light',   size: 9.2  }]
+      ]
+    },
+    arg_plaza_der: {
+      cx: 1442, cy: 724, ang: 4.2, hGap: 8, vGap: 7,
+      rows: [
+        [{ texto: 'AMPLITUD', peso: 'bold',    size: 13.2 }],
+        [{ texto: 'ABIERTO',  peso: 'bold',    size: 12.6 }, { texto: 'LIBRE', peso: 'regular', size: 10.0 }],
+        [{ texto: 'CIELO',    peso: 'light',   size: 9.2  }, { texto: 'VISTA', peso: 'light',   size: 9.2  }]
       ]
     }
   };
@@ -779,7 +983,7 @@ function ocultarTooltip() {
 }
 
 function activarHover(secId, e) {
-  if (sectorSeleccionado) return; // En modo enfoque no elevar calles de fondo
+  if (modoSelectorPais || sectorSeleccionado) return; // En selector de país o modo enfoque no elevar calles
   sectorHover = secId;
 
   // Levantar sutilmente la calle o espacio de color en hover
@@ -797,6 +1001,7 @@ function desactivarHover(secId) {
 }
 
 function seleccionarSector(secId) {
+  if (modoSelectorPais) return;
   // Si ya está seleccionada esta misma calle, mantenerse en ella (solo salir al hacer clic fuera de las calles)
   if (sectorSeleccionado === secId) {
     return;
@@ -928,6 +1133,7 @@ let paginaActual = 1;
 let timerAutoAvance = null;
 let timerPasosP1 = null;
 let timerPasosP2 = null;
+let timerSubtituloP2 = null;
 
 // Crear huellas a lo largo de una trayectoria diagonal de esquina a esquina
 function crearRutaHuellas(numPasos, inicioX, inicioY, finX, finY) {
@@ -1017,6 +1223,7 @@ function limpiarTimersIntro() {
   if (timerAutoAvance) { clearTimeout(timerAutoAvance); timerAutoAvance = null; }
   if (timerPasosP1) { clearTimeout(timerPasosP1); timerPasosP1 = null; }
   if (timerPasosP2) { clearTimeout(timerPasosP2); timerPasosP2 = null; }
+  if (timerSubtituloP2) { clearTimeout(timerSubtituloP2); timerSubtituloP2 = null; }
 }
 
 let pasoP1 = 0;
@@ -1031,15 +1238,15 @@ function animarPasosP1() {
     }, 600);
 
     pasoP1++;
-    timerPasosP1 = setTimeout(animarPasosP1, 190);
+    timerPasosP1 = setTimeout(animarPasosP1, 165);
   } else {
     // Los pasos llegaron a la esquina inferior derecha.
-    // Pausa prolongada para leer y contemplar el título con tranquilidad:
+    // Pausa breve tras terminar los pasos antes de pasar a la página 2:
     timerAutoAvance = setTimeout(() => {
       if (paginaActual === 1) {
         irAPagina(2);
       }
-    }, 2400);
+    }, 550);
   }
 }
 
@@ -1067,11 +1274,186 @@ function animarPasosP2() {
   }
 }
 
+/* ==========================================================================
+   SISTEMA DUAL DE PAÍSES (CHILE / ARGENTINA): ARMADO POR PIEZAS Y ELECCIÓN
+   ========================================================================== */
+const mapaChileEl = document.getElementById('mapa-chile');
+const mapaArgentinaEl = document.getElementById('mapa-argentina');
+const encabezadoCiudadEl = document.getElementById('encabezado-ciudad');
+const ctaPaisEl = document.getElementById('cta-pais');
+const ctaPaisNombreEl = document.getElementById('cta-pais-nombre');
+
+let paisActual = 'chile';
+let paisFijado = null;
+let modoSelectorPais = false;
+let timerCicloPais = null;
+let timerCambioPiezas = null;
+
+function limpiarTimersPais() {
+  if (timerCicloPais) { clearTimeout(timerCicloPais); timerCicloPais = null; }
+  if (timerCambioPiezas) { clearTimeout(timerCambioPiezas); timerCambioPiezas = null; }
+}
+
+// Asignar desplazamientos orgánicos y retardos escalonados a cada pieza del mapa
+function prepararPiezasMapa(mapaEl) {
+  if (!mapaEl) return;
+  const piezas = mapaEl.querySelectorAll('.bloque-manzana, .patio-manzana, [id^="capa-colores-base"] > path');
+  const total = piezas.length || 1;
+  piezas.forEach((el, idx) => {
+    el.classList.add('pieza-mapa');
+    const ang = ((idx * 137.5) % 360) * Math.PI / 180;
+    const dist = 34 + (idx % 5) * 18;
+    const dx = Math.cos(ang) * dist;
+    const dy = Math.sin(ang) * dist;
+    const delay = Math.round((idx / total) * 460);
+    el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+    el.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+    el.style.setProperty('--delay', `${delay}ms`);
+  });
+}
+
+prepararPiezasMapa(mapaChileEl);
+prepararPiezasMapa(mapaArgentinaEl);
+
+function actualizarUIPais(pais) {
+  const esArg = pais === 'argentina';
+  if (encabezadoCiudadEl) {
+    encabezadoCiudadEl.textContent = esArg ? 'Buenos Aires' : 'Valparaíso';
+  }
+  if (ctaPaisNombreEl) {
+    ctaPaisNombreEl.textContent = esArg ? 'ARGENTINA' : 'CHILE';
+  }
+  if (ctaPaisEl) {
+    ctaPaisEl.setAttribute('aria-label', esArg ? 'Explorar aquí: Argentina' : 'Explorar aquí: Chile');
+  }
+}
+
+function mostrarMapaPaisConPiezas(pais) {
+  paisActual = pais;
+  actualizarUIPais(pais);
+
+  const mapaEntrante = pais === 'argentina' ? mapaArgentinaEl : mapaChileEl;
+  const mapaSaliente = pais === 'argentina' ? mapaChileEl : mapaArgentinaEl;
+
+  if (mapaSaliente) {
+    mapaSaliente.classList.remove('activo');
+    mapaSaliente.classList.add('piezas-dispersas');
+  }
+  if (mapaEntrante) {
+    mapaEntrante.classList.add('piezas-dispersas');
+    mapaEntrante.classList.add('activo');
+    // Forzar estado inicial disperso y luego armar pieza por pieza
+    void mapaEntrante.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (paisActual === pais) {
+          mapaEntrante.classList.remove('piezas-dispersas');
+        }
+      });
+    });
+  }
+}
+
+function programarSiguientePais() {
+  limpiarTimersPais();
+  if (!modoSelectorPais) return;
+  // Esperar unos segundos con el mapa armado y luego desarmar y armar el otro país
+  timerCicloPais = setTimeout(() => {
+    if (!modoSelectorPais) return;
+    const mapaVisible = paisActual === 'argentina' ? mapaArgentinaEl : mapaChileEl;
+    if (mapaVisible) mapaVisible.classList.add('piezas-dispersas');
+
+    const siguiente = paisActual === 'chile' ? 'argentina' : 'chile';
+    timerCambioPiezas = setTimeout(() => {
+      if (!modoSelectorPais) return;
+      mostrarMapaPaisConPiezas(siguiente);
+      programarSiguientePais();
+    }, 520);
+  }, 3800);
+}
+
+function iniciarModoSelectorPais() {
+  limpiarTimersPais();
+  if (perspAbierta) cerrarVistaPerspectiva();
+  deseleccionarSector();
+  animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
+
+  modoSelectorPais = true;
+  paisFijado = null;
+  visor.classList.add('modo-selector-pais');
+  visor.classList.remove('pais-fijo');
+  if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
+
+  // Ocultar el 4° punto y dejar activo el 3° punto (elección de país)
+  const kebabPunto4 = document.getElementById('kebab-punto-4');
+  if (kebabPunto4) {
+    kebabPunto4.classList.add('kebab-oculto');
+    kebabPunto4.setAttribute('aria-hidden', 'true');
+  }
+  actualizarKebab(3);
+
+  // Siempre entra primero armando el mapa de Chile por piezas y luego alterna a Argentina
+  mostrarMapaPaisConPiezas('chile');
+  programarSiguientePais();
+}
+
+function fijarPais(pais) {
+  limpiarTimersPais();
+  modoSelectorPais = false;
+  paisFijado = pais;
+  paisActual = pais;
+  actualizarUIPais(pais);
+
+  visor.classList.remove('modo-selector-pais');
+  visor.classList.add('pais-fijo');
+  if (ctaPaisEl) ctaPaisEl.classList.add('fijado');
+
+  const mapaElegido = pais === 'argentina' ? mapaArgentinaEl : mapaChileEl;
+  const mapaOtro = pais === 'argentina' ? mapaChileEl : mapaArgentinaEl;
+  if (mapaOtro) {
+    mapaOtro.classList.remove('activo');
+    mapaOtro.classList.add('piezas-dispersas');
+  }
+  if (mapaElegido) {
+    mapaElegido.classList.add('activo');
+    mapaElegido.classList.remove('piezas-dispersas');
+  }
+
+  // Mostrar 4° punto (exploración fija del país) para poder volver a elección con el punto 3
+  const kebabPunto4 = document.getElementById('kebab-punto-4');
+  if (kebabPunto4) {
+    kebabPunto4.classList.remove('kebab-oculto');
+    kebabPunto4.setAttribute('aria-hidden', 'false');
+  }
+  actualizarKebab(4);
+}
+
+if (ctaPaisEl) {
+  ctaPaisEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!modoSelectorPais) return;
+    fijarPais(paisActual);
+  });
+}
+
 function irAPagina(numPagina, esManual = false) {
   limpiarTimersIntro();
+  limpiarTimersPais();
   actualizarKebab(numPagina);
 
   if (numPagina === 1) {
+    if (perspAbierta) cerrarVistaPerspectiva();
+    deseleccionarSector();
+    modoSelectorPais = false;
+    paisFijado = null;
+    visor.classList.remove('modo-selector-pais', 'pais-fijo');
+    if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
+    const kebabPunto4 = document.getElementById('kebab-punto-4');
+    if (kebabPunto4) {
+      kebabPunto4.classList.add('kebab-oculto');
+      kebabPunto4.setAttribute('aria-hidden', 'true');
+    }
+
     introActiva = true;
     pantallaIntro.classList.remove('oculta');
     pantallaIntro.style.display = 'flex';
@@ -1080,7 +1462,7 @@ function irAPagina(numPagina, esManual = false) {
       pantallaIntro.style.opacity = '1';
     });
 
-    vistaP3P4.classList.remove('activa');
+    vistaP3P4.classList.remove('activa', 'con-subtitulo');
     vistaP2.classList.add('activa');
 
     // Resetear huellas de ambas páginas
@@ -1091,6 +1473,18 @@ function irAPagina(numPagina, esManual = false) {
     timerPasosP1 = setTimeout(animarPasosP1, 350);
 
   } else if (numPagina === 2) {
+    if (perspAbierta) cerrarVistaPerspectiva();
+    deseleccionarSector();
+    modoSelectorPais = false;
+    paisFijado = null;
+    visor.classList.remove('modo-selector-pais', 'pais-fijo');
+    if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
+    const kebabPunto4 = document.getElementById('kebab-punto-4');
+    if (kebabPunto4) {
+      kebabPunto4.classList.add('kebab-oculto');
+      kebabPunto4.setAttribute('aria-hidden', 'true');
+    }
+
     introActiva = true;
     pantallaIntro.classList.remove('oculta');
     pantallaIntro.style.display = 'flex';
@@ -1102,7 +1496,15 @@ function irAPagina(numPagina, esManual = false) {
     huellasP1.forEach(h => h.classList.add('desvanecida'));
 
     vistaP2.classList.remove('activa');
+    vistaP3P4.classList.remove('con-subtitulo');
     vistaP3P4.classList.add('activa');
+
+    // Primero se muestra solo la pregunta en el centro un rato, luego sube y aparece el texto de abajo
+    timerSubtituloP2 = setTimeout(() => {
+      if (introActiva && paginaActual === 2) {
+        vistaP3P4.classList.add('con-subtitulo');
+      }
+    }, 1500);
 
     huellasP2.forEach(h => h.classList.remove('visible', 'pisando', 'desvanecida'));
 
@@ -1111,13 +1513,13 @@ function irAPagina(numPagina, esManual = false) {
 
   } else if (numPagina === 3) {
     cerrarIntro();
+    iniciarModoSelectorPais();
   }
 }
 
 function cerrarIntro() {
   introActiva = false;
   limpiarTimersIntro();
-  actualizarKebab(3);
   pantallaIntro.style.pointerEvents = 'none';
   pantallaIntro.style.opacity = '0';
   setTimeout(() => {
@@ -1134,10 +1536,6 @@ puntosKebab.forEach(btn => {
     e.stopPropagation();
     const pag = parseInt(btn.dataset.pagina, 10);
     if (pag === 4) return;
-    if (perspAbierta) {
-      cerrarVistaPerspectiva();
-      if (pag === 3) return;
-    }
     irAPagina(pag, true);
   });
 });
@@ -1453,13 +1851,17 @@ function cerrarVistaPerspectiva() {
     animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
   }
 
-  // Ocultar el 4° punto y volver a marcar activo el 3° punto (mapa plano)
-  const kebabPunto4 = document.getElementById('kebab-punto-4');
-  if (kebabPunto4) {
-    kebabPunto4.classList.add('kebab-oculto');
-    kebabPunto4.setAttribute('aria-hidden', 'true');
+  // Mantener activo el 4° punto si el usuario sigue explorando un país fijado
+  if (paisFijado) {
+    actualizarKebab(4);
+  } else {
+    const kebabPunto4 = document.getElementById('kebab-punto-4');
+    if (kebabPunto4) {
+      kebabPunto4.classList.add('kebab-oculto');
+      kebabPunto4.setAttribute('aria-hidden', 'true');
+    }
+    actualizarKebab(3);
   }
-  actualizarKebab(3);
 }
 
 if (vistaPerspectiva) {

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=edificios-negros-v23" />
+  <link rel="stylesheet" href="style.css?v=edificios-negros-v28" />
 </head>
 <body>
 
@@ -28,13 +28,13 @@
       <span class="kebab-circulo"></span>
       <span class="kebab-tooltip">Página 2: Pregunta</span>
     </button>
-    <button class="kebab-punto" data-pagina="3" aria-label="Página 3: Mapa interactivo">
+    <button class="kebab-punto" data-pagina="3" aria-label="Página 3: Elección de país">
       <span class="kebab-circulo"></span>
-      <span class="kebab-tooltip">Página 3: Mapa</span>
+      <span class="kebab-tooltip">Página 3: Elección</span>
     </button>
-    <button id="kebab-punto-4" class="kebab-punto kebab-oculto" data-pagina="4" aria-label="Página 4: Calle en perspectiva" aria-hidden="true">
+    <button id="kebab-punto-4" class="kebab-punto kebab-oculto" data-pagina="4" aria-label="Página 4: Exploración del mapa" aria-hidden="true">
       <span class="kebab-circulo"></span>
-      <span class="kebab-tooltip">Página 4: Calle</span>
+      <span class="kebab-tooltip">Página 4: Explorar</span>
     </button>
   </nav>
 
@@ -55,11 +55,12 @@
       <!-- Vista 2: Páginas 3 y 4 del PDF (Pregunta y Subtítulo) -->
       <div id="vista-p3-p4" class="intro-vista">
         <div class="intro-caja-p3">
-          <h2 id="intro-pregunta" class="intro-pregunta">¿Cómo es el sentir de<br>las personas en Barrio<br>Puerto, Valparaíso?</h2>
+          <h2 id="intro-pregunta" class="intro-pregunta">¿Cómo se percibe el<br>entorno según la amplitud<br>del espacio?</h2>
           <p id="intro-subtitulo" class="intro-subtitulo">
             Estas son las respuestas de<br>
-            las personas en <span class="t-naranja">Barrio</span><br>
-            <span class="t-naranja">Puerto</span>, <span class="t-celeste">Valparaíso</span>
+            las personas en Barrios<br>
+            <span class="t-naranja">Puerto</span> de <span class="t-naranja">Chile</span> y<br>
+            <span class="t-naranja">Argentina</span>
           </p>
         </div>
       </div>
@@ -77,8 +78,14 @@
     <header id="encabezado-fijo" class="encabezado-mapa capa-desenfocable" aria-hidden="true">
       <p class="encabezado-linea-1">Estas son las respuestas de</p>
       <p class="encabezado-linea-2">las personas en <span class="t-naranja">Barrio</span></p>
-      <p class="encabezado-linea-3"><span class="t-naranja">Puerto</span>, <span class="t-celeste">Valparaíso</span></p>
+      <p class="encabezado-linea-3"><span class="t-naranja">Puerto</span>, <span id="encabezado-ciudad" class="t-celeste">Valparaíso</span></p>
     </header>
+
+    <!-- Selector inferior derecho de país: "Explorar aquí" en celeste + nombre del país -->
+    <button id="cta-pais" class="cta-pais capa-desenfocable" type="button" aria-label="Explorar aquí: Chile">
+      <span id="cta-pais-explorar" class="cta-pais-explorar">Explorar aquí</span>
+      <span id="cta-pais-nombre" class="cta-pais-nombre">CHILE</span>
+    </button>
 
     <!-- Leyenda inferior izquierda del mapa (Exacto según PDF Página 1) -->
     <aside id="leyenda-fija" class="leyenda-mapa capa-desenfocable" aria-label="Simbología del mapa">
@@ -127,6 +134,11 @@
 
       <!-- Contenedor dinámico transformable por cámara (Pan y Zoom) -->
       <g id="mapa-contenido">
+
+        <!-- ==================================================================
+             MAPA 1: CHILE (Barrio Puerto, Valparaíso)
+             ================================================================== -->
+        <g id="mapa-chile" class="mapa-pais activo">
 
         <!-- Capa 1: Superficies y calles de color base (fondo bajo las manzanas) -->
         <g id="capa-colores-base" class="capa-desenfocable">
@@ -351,6 +363,166 @@
           <path class="hit-interactivo" data-sector="echaurren" d="M 713.594 190.093 L 734.922 269.366 L 566.099 330.538 L 535.016 263.228 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Echaurren: 67% Apertura" />
         </g>
 
+        </g><!-- /#mapa-chile -->
+
+        <!-- ==================================================================
+             MAPA 2: ARGENTINA (Barrio Puerto, Buenos Aires)
+             Calles más juntas con inclinación orgánica hacia la derecha (exacto a la referencia)
+             ================================================================== -->
+        <g id="mapa-argentina" class="mapa-pais">
+          <!-- Capa 1 ARG: Calles y plazas de color base -->
+          <g id="capa-colores-base-arg" class="capa-desenfocable">
+            <!-- Calle 1 superior (#AA918A - Cruce) -->
+            <path id="base-arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="#AA918A" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Calle 2 (#F17149 - Contención) -->
+            <path id="base-arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="#F17149" stroke-width="40" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Calle 3 (#DA7C5F - Contención/Cruce) -->
+            <path id="base-arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="#DA7C5F" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Calle 4 inferior gruesa (#F17149 - Contención) -->
+            <path id="base-arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="#F17149" stroke-width="64" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Plaza Oeste (#86A1A9 - Apertura/Cruce) -->
+            <path id="base-arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#86A1A9" stroke="none" fill-rule="evenodd" />
+            <!-- Plaza Este (#3FC2E9 - Apertura) -->
+            <path id="base-arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#3FC2E9" stroke="none" fill-rule="evenodd" />
+          </g>
+
+          <!-- Capa 2 ARG: Manzanas negras sólidas apretadas en 5 franjas inclinadas -->
+          <g id="capa-manzanas-arg" class="capa-desenfocable">
+            <!-- Franja 1 (arriba de Calle 1) -->
+            <path class="bloque-manzana" d="M 614 232 L 698 236 L 700 286 L 616 282 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 708 206 L 796 216 L 796 294 L 710 288 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 808 192 L 880 194 L 882 232 L 808 230 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 808 240 L 880 244 L 882 300 L 808 296 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 890 256 L 964 260 L 966 306 L 892 302 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 974 226 L 1096 232 L 1098 316 L 976 308 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1110 280 L 1216 286 L 1218 324 L 1110 318 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1226 274 L 1332 280 L 1334 334 L 1228 326 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1344 282 L 1380 284 L 1384 338 L 1346 334 Z" fill="#181818" />
+
+            <!-- Franja 2 (apretada entre Calle 1 y Calle 2) -->
+            <path class="bloque-manzana" d="M 414 312 L 474 316 L 476 356 L 414 352 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 484 318 L 552 322 L 552 362 L 484 358 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 564 324 L 696 334 L 696 372 L 564 364 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 708 334 L 824 342 L 824 382 L 708 374 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 834 344 L 912 350 L 912 388 L 834 382 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 922 350 L 998 356 L 998 394 L 922 388 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1010 356 L 1076 362 L 1076 400 L 1010 396 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1086 362 L 1146 366 L 1146 406 L 1086 402 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1156 368 L 1252 374 L 1252 414 L 1156 406 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1262 376 L 1378 384 L 1378 422 L 1262 414 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1388 384 L 1488 392 L 1490 430 L 1388 424 Z" fill="#181818" />
+
+            <!-- Franja 3 (apretada entre Calle 2 y Calle 3) -->
+            <path class="bloque-manzana" d="M 416 402 L 464 406 L 466 458 L 418 454 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 476 406 L 534 410 L 536 462 L 478 458 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 546 412 L 610 416 L 612 468 L 548 464 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 622 418 L 722 424 L 724 476 L 622 470 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 734 426 L 800 430 L 802 482 L 734 478 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 810 432 L 874 436 L 874 488 L 810 484 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 884 436 L 970 442 L 970 496 L 884 490 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 982 444 L 1152 456 L 1150 510 L 980 496 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1164 456 L 1236 462 L 1234 516 L 1162 510 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1248 462 L 1408 474 L 1406 528 L 1246 516 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1420 476 L 1494 480 L 1492 534 L 1418 528 Z" fill="#181818" />
+
+            <!-- Franja 4 (apretada entre Calle 3 y Calle 4, a la derecha de Plaza Oeste) -->
+            <path class="bloque-manzana" d="M 562 514 L 616 518 L 618 574 L 564 570 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 626 518 L 690 524 L 690 578 L 626 574 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 702 524 L 804 532 L 802 588 L 700 580 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 816 534 L 876 538 L 876 594 L 814 588 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 888 538 L 966 544 L 966 600 L 888 594 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 976 544 L 1122 556 L 1120 612 L 974 600 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1134 556 L 1212 562 L 1210 618 L 1132 612 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1222 564 L 1352 574 L 1350 634 L 1220 622 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1364 574 L 1442 580 L 1440 662 L 1362 656 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1452 582 L 1522 586 L 1524 666 L 1452 662 Z" fill="#181818" />
+
+            <!-- Franja 5 (apretada debajo de Calle 4) -->
+            <path class="bloque-manzana" d="M 450 664 L 548 666 L 550 726 L 452 728 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 572 652 L 632 656 L 632 734 L 572 730 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 648 658 L 728 664 L 728 724 L 648 720 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 646 734 L 730 736 L 730 780 L 648 780 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 740 666 L 896 676 L 896 730 L 740 724 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 814 740 L 892 742 L 892 806 L 814 806 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 910 676 L 1030 684 L 1030 718 L 910 712 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 910 728 L 1030 732 L 1032 794 L 912 794 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1040 684 L 1084 686 L 1084 776 L 1040 774 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1096 688 L 1202 696 L 1200 760 L 1096 756 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1212 698 L 1268 702 L 1268 758 L 1212 756 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1278 704 L 1344 708 L 1344 762 L 1278 758 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1274 772 L 1350 772 L 1350 802 L 1274 804 Z" fill="#181818" />
+            <path class="bloque-manzana" d="M 1368 776 L 1464 780 L 1464 828 L 1370 830 Z" fill="#181818" />
+          </g>
+
+          <!-- Capa 3 ARG: Patios interiores blancos -->
+          <g id="capa-patios-arg" class="capa-desenfocable">
+            <rect class="patio-manzana" x="636" y="246" width="42" height="24" rx="2" fill="#FFFFFF" transform="rotate(4.2 657 258)" />
+            <rect class="patio-manzana" x="826" y="254" width="38" height="28" rx="2" fill="#FFFFFF" transform="rotate(4.2 845 268)" />
+            <rect class="patio-manzana" x="996" y="244" width="78" height="48" rx="2" fill="#FFFFFF" transform="rotate(4.2 1035 268)" />
+            <rect class="patio-manzana" x="1246" y="292" width="56" height="24" rx="2" fill="#FFFFFF" transform="rotate(4.2 1274 304)" />
+
+            <rect class="patio-manzana" x="632" y="340" width="42" height="16" rx="1" fill="#FFFFFF" transform="rotate(4.2 653 348)" />
+            <rect class="patio-manzana" x="770" y="348" width="34" height="16" rx="1" fill="#FFFFFF" transform="rotate(4.2 787 356)" />
+            <rect class="patio-manzana" x="942" y="362" width="36" height="16" rx="1" fill="#FFFFFF" transform="rotate(4.2 960 370)" />
+            <rect class="patio-manzana" x="1274" y="390" width="42" height="18" rx="1" fill="#FFFFFF" transform="rotate(4.2 1295 399)" />
+
+            <rect class="patio-manzana" x="564" y="426" width="28" height="26" rx="2" fill="#FFFFFF" transform="rotate(4.2 578 439)" />
+            <rect class="patio-manzana" x="750" y="440" width="34" height="26" rx="2" fill="#FFFFFF" transform="rotate(4.2 767 453)" />
+            <rect class="patio-manzana" x="902" y="452" width="44" height="26" rx="2" fill="#FFFFFF" transform="rotate(4.2 924 465)" />
+            <rect class="patio-manzana" x="1038" y="460" width="60" height="32" rx="2" fill="#FFFFFF" transform="rotate(4.2 1068 476)" />
+            <rect class="patio-manzana" x="1260" y="476" width="26" height="28" rx="2" fill="#FFFFFF" transform="rotate(4.2 1273 490)" />
+            <rect class="patio-manzana" x="1434" y="492" width="42" height="28" rx="2" fill="#FFFFFF" transform="rotate(4.2 1455 506)" />
+
+            <rect class="patio-manzana" x="642" y="534" width="32" height="28" rx="2" fill="#FFFFFF" transform="rotate(4.2 658 548)" />
+            <rect class="patio-manzana" x="832" y="548" width="30" height="30" rx="2" fill="#FFFFFF" transform="rotate(4.2 847 563)" />
+            <rect class="patio-manzana" x="1016" y="560" width="76" height="34" rx="2" fill="#FFFFFF" transform="rotate(4.2 1054 577)" />
+            <rect class="patio-manzana" x="1286" y="582" width="46" height="34" rx="2" fill="#FFFFFF" transform="rotate(4.2 1309 599)" />
+
+            <rect class="patio-manzana" x="670" y="676" width="36" height="30" rx="2" fill="#FFFFFF" transform="rotate(4.2 688 691)" />
+            <rect class="patio-manzana" x="838" y="688" width="38" height="26" rx="2" fill="#FFFFFF" transform="rotate(4.2 857 701)" />
+            <rect class="patio-manzana" x="834" y="758" width="36" height="30" rx="2" fill="#FFFFFF" transform="rotate(4.2 852 773)" />
+            <rect class="patio-manzana" x="1116" y="706" width="62" height="34" rx="2" fill="#FFFFFF" transform="rotate(4.2 1147 723)" />
+          </g>
+
+          <!-- Capa 4 ARG: Levantamiento sutil en hover -->
+          <g id="capa-levantamiento-hover-arg">
+            <g id="hover-arg_calle1" class="elemento-hover-elevado">
+              <path d="M 426 288 L 1474 364" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="40" stroke-linecap="butt" transform="translate(3, 7)" />
+              <path d="M 426 288 L 1474 364" fill="none" stroke="#AA918A" stroke-width="38" stroke-linecap="butt" />
+            </g>
+            <g id="hover-arg_calle2" class="elemento-hover-elevado">
+              <path d="M 412 376 L 1492 454" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="42" stroke-linecap="butt" transform="translate(3, 7)" />
+              <path d="M 412 376 L 1492 454" fill="none" stroke="#F17149" stroke-width="40" stroke-linecap="butt" />
+            </g>
+            <g id="hover-arg_calle3" class="elemento-hover-elevado">
+              <path d="M 412 478 L 1494 556" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="40" stroke-linecap="butt" transform="translate(3, 7)" />
+              <path d="M 412 478 L 1494 556" fill="none" stroke="#DA7C5F" stroke-width="38" stroke-linecap="butt" />
+            </g>
+            <g id="hover-arg_calle4" class="elemento-hover-elevado">
+              <path d="M 562 612 L 1348 670" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="66" stroke-linecap="butt" transform="translate(3, 7)" />
+              <path d="M 562 612 L 1348 670" fill="none" stroke="#F17149" stroke-width="64" stroke-linecap="butt" />
+            </g>
+            <g id="hover-arg_plaza_izq" class="elemento-hover-elevado">
+              <path d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="rgba(0,0,0,0.22)" stroke="none" fill-rule="evenodd" transform="translate(3, 7)" />
+              <path d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#86A1A9" stroke="none" fill-rule="evenodd" />
+            </g>
+            <g id="hover-arg_plaza_der" class="elemento-hover-elevado">
+              <path d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="rgba(0,0,0,0.22)" stroke="none" fill-rule="evenodd" transform="translate(3, 7)" />
+              <path d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#3FC2E9" stroke="none" fill-rule="evenodd" />
+            </g>
+          </g>
+
+          <!-- Capa 5 ARG: Áreas interactivas para clic y hover -->
+          <g id="capa-interaccion-arg">
+            <path class="hit-interactivo" data-sector="arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 1 Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="50" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 2 Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 3 Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="72" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 4 Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Oeste Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Este Buenos Aires" />
+          </g>
+        </g><!-- /#mapa-argentina -->
+
         <!-- Capa 7: Palabras planas interactivas sobre la calle o espacio (encima para permitir clic) -->
         <g id="capa-edificios" class="capa-edificios"></g>
 
@@ -443,7 +615,7 @@
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=edificios-negros-v23"></script>
+  <script src="script.js?v=edificios-negros-v28"></script>
 </body>
 </html>
 

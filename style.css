@@ -275,50 +275,56 @@ html, body {
   transform: translateY(0);
 }
 
-/* Página 2: Pregunta y Subtítulo juntos (con animación) */
+/* Página 2: Primero aparece la pregunta en el centro, luego sube y aparece el texto de abajo */
 .intro-caja-p3 {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   max-width: 920px;
-  gap: 28px;
+  gap: 34px;
 }
 
 .intro-pregunta {
-  font-size: clamp(26px, 3.6vw, 46px);
+  font-size: clamp(28px, 3.8vw, 48px);
   font-weight: 500;
   letter-spacing: -0.015em;
   color: #111111;
-  line-height: 1.35;
+  line-height: 1.32;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(78px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-vista.activa .intro-pregunta {
+  opacity: 1;
+  transform: translateY(58px);
+}
+
+.intro-vista.activa.con-subtitulo .intro-pregunta {
   opacity: 1;
   transform: translateY(0);
 }
 
 .intro-subtitulo {
-  font-size: clamp(17px, 2.2vw, 26px);
+  font-size: clamp(17px, 2.0vw, 24px);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.42;
   color: #111111;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1) 240ms, transform 750ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+  transform: translateY(26px);
+  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.intro-vista.activa .intro-subtitulo {
+.intro-vista.activa.con-subtitulo .intro-subtitulo {
   opacity: 1;
   transform: translateY(0);
+  transition-delay: 180ms;
 }
 
 .t-naranja {
   color: #F17149;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .t-celeste {
@@ -386,7 +392,116 @@ html, body {
   transition: opacity 260ms ease;
 }
 
-.modo-perspectiva #capa-interaccion {
+.modo-perspectiva #capa-interaccion,
+.modo-perspectiva #capa-interaccion-arg {
+  pointer-events: none !important;
+}
+
+.modo-selector-pais #capa-interaccion,
+.modo-selector-pais #capa-interaccion-arg {
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   SISTEMA DUAL DE PAÍSES (CHILE / ARGENTINA) Y ARMADO POR PIEZAS
+   ========================================================================== */
+.mapa-pais {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms ease, visibility 0s linear 280ms;
+}
+
+.mapa-pais:not(.activo),
+.mapa-pais:not(.activo) * {
+  pointer-events: none !important;
+}
+
+.mapa-pais.activo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s linear 0s;
+}
+
+.pieza-mapa {
+  transform-box: fill-box;
+  transform-origin: center center;
+  opacity: 1;
+  transform: translate(0px, 0px) scale(1);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+              opacity 400ms ease-out var(--delay, 0ms);
+}
+
+.mapa-pais.piezas-dispersas .pieza-mapa {
+  opacity: 0;
+  transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(0.84);
+}
+
+.pais-fijo .pieza-mapa {
+  transition: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+/* Botón inferior derecho: "Explorar aquí" (celeste) + CHILE / ARGENTINA */
+.cta-pais {
+  position: absolute;
+  bottom: 40px;
+  right: 56px;
+  z-index: 35;
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  cursor: pointer;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  transition: opacity 260ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-pais:hover:not(.fijado) {
+  transform: translateY(-3px);
+}
+
+.cta-pais-explorar {
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 600;
+  color: #3FC2E9;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.cta-pais:hover:not(.fijado) .cta-pais-explorar {
+  transform: translateY(-1px);
+}
+
+.cta-pais-nombre {
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cta-pais.fijado {
+  cursor: default;
+  pointer-events: none;
+}
+
+.cta-pais.fijado .cta-pais-explorar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modo-enfoque .cta-pais,
+.modo-perspectiva .cta-pais {
+  opacity: 0 !important;
   pointer-events: none !important;
 }
 

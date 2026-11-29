@@ -551,7 +551,7 @@ html, body {
 }
 
 .grupo-levantamiento-sector.activo .palabra-calle-plana:hover .texto-calle-plana {
-  opacity: 0.78;
+  transform: translateY(-2.4px) scale(1.08);
 }
 
 /* Tipografía Montserrat en blanco puro (#ffffff) plana sobre el pavimento (sin filtros CPU) */
@@ -562,7 +562,9 @@ html, body {
   pointer-events: none;
   text-rendering: optimizeSpeed;
   text-transform: uppercase;
-  transition: opacity 120ms ease;
+  transform-origin: 0 0;
+  transform: translateY(0) scale(1);
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .palabra-calle-plana.peso-bold .texto-calle-plana {

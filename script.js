@@ -22,41 +22,41 @@ const datosSectores = {
     tipo: 'CALLE DE VALPARAÍSO',
     tipoGeom: 'calle',
     color: '#DA7C5F',
-    contencion: 7,
-    cruce: 7,
-    apertura: 1,
+    contencion: 13,
+    cruce: 0,
+    apertura: 2,
     enfoque: { x: 814, y: 488, zoom: 2.35 },
-    descripcion: '47% percibe contención y 47% cruce perceptivo. Es un corredor continuo de fachadas patrimoniales que canalizan el flujo peatonal conectando Plaza Echaurren con Plaza Sotomayor bajo un enmarque espacial constante.'
+    descripcion: '13 de 15 personas (86,7%) perciben contención y 2 de 15 (13,3%) apertura.'
   },
   blanco: {
     nombre: 'Calle Blanco',
     tipo: 'CALLE DE VALPARAÍSO',
     tipoGeom: 'calle',
     color: '#F17149',
-    contencion: 11,
-    cruce: 3,
-    apertura: 1,
+    contencion: 15,
+    cruce: 0,
+    apertura: 0,
     enfoque: { x: 902, y: 386, zoom: 2.35 },
-    descripcion: '11 de 15 personas perciben contención. Vía comercial histórica de alta densidad, definida por bloques de gran masa construida y una línea de cornisa continua y homogénea a ambos lados.'
+    descripcion: '15 de 15 personas (100%) perciben contención absoluta.'
   },
   errazuriz: {
     nombre: 'Avenida Errázuriz',
     tipo: 'AVENIDA COSTERA',
     tipoGeom: 'calle',
     color: '#AA918A',
-    contencion: 5,
-    cruce: 6,
-    apertura: 4,
+    contencion: 9,
+    cruce: 0,
+    apertura: 6,
     enfoque: { x: 1166, y: 511, zoom: 2.10 },
-    descripcion: 'Avenida ancha junto a la faja ferroviaria y el mar; ofrece horizontes abiertos que equilibran la contención de los edificios comerciales con el desahogo visual hacia el puerto.'
+    descripcion: '9 de 15 personas (60%) perciben contención y 6 de 15 (40%) apertura.'
   },
   sotomayor: {
     nombre: 'Plaza Sotomayor',
     tipo: 'GRAN EXPLANADA CÍVICA',
     tipoGeom: 'area',
     color: '#63B1C9',
-    contencion: 1,
-    cruce: 2,
+    contencion: 3,
+    cruce: 0,
     apertura: 12,
     enfoque: { x: 929, y: 776, zoom: 2.3 },
     guias: [
@@ -65,15 +65,15 @@ const datosSectores = {
       [[869, 895], [817, 755]],
       [[817, 755], [988, 684]]
     ],
-    descripcion: '12 de 15 personas perciben apertura. Gran plaza cívica abierta en dirección al mar; la amplia distancia entre edificios y la ausencia de techumbre generan una visión despejada del cielo y del puerto.'
+    descripcion: '12 de 15 personas (80%) perciben apertura y 3 de 15 (20%) contención.'
   },
   monumento: {
-    nombre: 'Monumento a los Héroes',
+    nombre: 'Monumento a los Héroes de Iquique',
     tipo: 'EXPLANADA CONMEMORATIVA',
     tipoGeom: 'area',
     color: '#86A1A9',
-    contencion: 2,
-    cruce: 4,
+    contencion: 6,
+    cruce: 0,
     apertura: 9,
     enfoque: { x: 1066, y: 696, zoom: 2.65 },
     guias: [
@@ -82,7 +82,7 @@ const datosSectores = {
       [[1048, 759], [1001, 686]],
       [[1001, 686], [1085, 633]]
     ],
-    descripcion: '9 de 15 personas perciben apertura. Plataforma conmemorativa central de Plaza Sotomayor que articula el cruce hacia los muelles y la estación, funcionando como bisagra entre la tierra y el mar.'
+    descripcion: '9 de 15 personas (60%) perciben apertura y 6 de 15 (40%) contención.'
   },
   muelle: {
     nombre: 'Muelle Prat',
@@ -96,15 +96,15 @@ const datosSectores = {
     guias: [
       [[1195, 550], [1215, 610]]
     ],
-    descripcion: '15 de 15 personas perciben apertura absoluta. Ausencia total de obstáculos construidos hacia la bahía; máxima amplitud espacial con horizonte marítimo despejado y brisa marina directa.'
+    descripcion: '15 de 15 personas (100%) perciben apertura absoluta.'
   },
   echaurren: {
     nombre: 'Plaza Echaurren',
     tipo: 'PLAZA HISTÓRICA',
     tipoGeom: 'area',
     color: '#7BA7B4',
-    contencion: 2,
-    cruce: 3,
+    contencion: 5,
+    cruce: 0,
     apertura: 10,
     enfoque: { x: 637, y: 263, zoom: 2.65 },
     guias: [
@@ -113,7 +113,7 @@ const datosSectores = {
       [[735, 269], [714, 190]],
       [[714, 190], [535, 263]]
     ],
-    descripcion: '10 de 15 personas perciben apertura. Espacio público fundacional del puerto; su centro arbolado interrumpe la compacidad del tejido urbano inmediato, aportando una pausa de ventilación y luz.'
+    descripcion: '10 de 15 personas (66,7%) perciben apertura y 5 de 15 (33,3%) contención.'
   },
   // Sectores de ARGENTINA (Barrio Puerto, Buenos Aires — nombres provisorios hasta recibir el listado definitivo)
   arg_calle1: {
@@ -494,7 +494,6 @@ function crearPalabrasCalle(gSector, sec, id) {
         { texto: 'CERCA',     peso: 'bold' },
         { texto: 'FACHADAS',  peso: 'light' },
         { texto: 'CERRADO',   peso: 'regular' },
-        { texto: 'OSCURA',    peso: 'light' },
         { texto: 'EDIFICIOS', peso: 'bold' }
       ]
     },
@@ -676,7 +675,7 @@ function crearPalabrasArea(gSector, sec, id) {
         [{ texto: 'DESPEJADO', peso: 'regular', size: 11.5 }, { texto: 'CAMINAR', peso: 'regular', size: 11.5 }],
         [{ texto: 'EDIFICIOS', peso: 'bold',    size: 16.0 }],
         [{ texto: 'AMPLIO',    peso: 'regular', size: 11.5 }, { texto: 'EXTENSO', peso: 'regular', size: 11.5 }],
-        [{ texto: 'ESPACIOSO', peso: 'regular', size: 11.0 }, { texto: 'FERIA',   peso: 'light',   size: 9.8 }]
+        [{ texto: 'FERIA',     peso: 'light',   size: 10.5 }]
       ]
     },
     monumento: {
@@ -684,8 +683,8 @@ function crearPalabrasArea(gSector, sec, id) {
       rows: [
         [{ texto: 'RODEADO',   peso: 'regular', size: 7.6 }],
         [{ texto: 'EDIFICIOS', peso: 'bold',    size: 10.2 }],
-        [{ texto: 'AMPLIO',    peso: 'regular', size: 7.4 }, { texto: 'ABIERTO',   peso: 'regular', size: 7.4 }],
-        [{ texto: 'EXTENSO',   peso: 'light',   size: 6.6 }, { texto: 'ENCERRADO', peso: 'light',   size: 6.6 }]
+        [{ texto: 'AMPLIO',    peso: 'regular', size: 7.8 }],
+        [{ texto: 'EXTENSO',   peso: 'light',   size: 6.8 }, { texto: 'ENCERRADO', peso: 'light',   size: 6.8 }]
       ]
     },
     echaurren: {
@@ -953,18 +952,23 @@ function mostrarTooltip(secId, e) {
   ttBarCruce.style.width = `${pctCrucVal}%`;
   ttBarApertura.style.width = `${pctAperVal}%`;
 
-  if (pctAperVal > 0 && pctContVal === 0 && pctCrucVal === 0) {
-    ttTxtPrincipal.textContent = `${pctAperVal.toFixed(1)}% Apertura 0.0% Contención`;
-    ttTxtSecundario.textContent = '';
+  const fmtPct = (v) => {
+    const r = Math.round(v * 10) / 10;
+    return Number.isInteger(r) ? `${r}%` : `${r.toFixed(1).replace('.', ',')}%`;
+  };
+
+  if (pctAperVal === 100) {
+    ttTxtPrincipal.textContent = `${fmtPct(pctAperVal)} Apertura`;
+    ttTxtSecundario.textContent = `0% Contención`;
   } else if (pctContVal === 100) {
-    ttTxtPrincipal.textContent = `${pctContVal.toFixed(1)}% Contención`;
-    ttTxtSecundario.textContent = '';
+    ttTxtPrincipal.textContent = `${fmtPct(pctContVal)} Contención`;
+    ttTxtSecundario.textContent = `0% Apertura`;
   } else if (pctContVal >= pctAperVal) {
-    ttTxtPrincipal.textContent = `${pctContVal.toFixed(1)}% Contención`;
-    ttTxtSecundario.textContent = pctCrucVal > 0 ? `${pctCrucVal.toFixed(1)}% Cruce` : `${pctAperVal.toFixed(1)}% Apertura`;
+    ttTxtPrincipal.textContent = `${fmtPct(pctContVal)} Contención`;
+    ttTxtSecundario.textContent = pctCrucVal > 0 ? `${fmtPct(pctCrucVal)} Cruce` : `${fmtPct(pctAperVal)} Apertura`;
   } else {
-    ttTxtPrincipal.textContent = `${pctAperVal.toFixed(1)}% Apertura`;
-    ttTxtSecundario.textContent = pctCrucVal > 0 ? `${pctCrucVal.toFixed(1)}% Cruce` : `${pctContVal.toFixed(1)}% Contención`;
+    ttTxtPrincipal.textContent = `${fmtPct(pctAperVal)} Apertura`;
+    ttTxtSecundario.textContent = pctCrucVal > 0 ? `${fmtPct(pctCrucVal)} Cruce` : `${fmtPct(pctContVal)} Contención`;
   }
 
   posicionarTooltip(e);
@@ -1282,16 +1286,20 @@ const mapaArgentinaEl = document.getElementById('mapa-argentina');
 const encabezadoCiudadEl = document.getElementById('encabezado-ciudad');
 const ctaPaisEl = document.getElementById('cta-pais');
 const ctaPaisNombreEl = document.getElementById('cta-pais-nombre');
+const btnElegirArgentina = document.getElementById('btn-elegir-argentina');
+const btnElegirChile = document.getElementById('btn-elegir-chile');
 
 let paisActual = 'chile';
 let paisFijado = null;
 let modoSelectorPais = false;
 let timerCicloPais = null;
 let timerCambioPiezas = null;
+let timerFijarPais = null;
 
 function limpiarTimersPais() {
   if (timerCicloPais) { clearTimeout(timerCicloPais); timerCicloPais = null; }
   if (timerCambioPiezas) { clearTimeout(timerCambioPiezas); timerCambioPiezas = null; }
+  if (timerFijarPais) { clearTimeout(timerFijarPais); timerFijarPais = null; }
 }
 
 // Asignar desplazamientos orgánicos y retardos escalonados a cada pieza del mapa
@@ -1354,35 +1362,41 @@ function mostrarMapaPaisConPiezas(pais) {
   }
 }
 
-function programarSiguientePais() {
+function programarSiguientePais(esperaMs = 2900) {
   limpiarTimersPais();
   if (!modoSelectorPais) return;
   // Esperar unos segundos con el mapa armado y luego desarmar y armar el otro país
   timerCicloPais = setTimeout(() => {
     if (!modoSelectorPais) return;
     const mapaVisible = paisActual === 'argentina' ? mapaArgentinaEl : mapaChileEl;
-    if (mapaVisible) mapaVisible.classList.add('piezas-dispersas');
+    if (mapaVisible) {
+      mapaVisible.classList.remove('armado-inicial');
+      mapaVisible.classList.add('piezas-dispersas');
+    }
 
     const siguiente = paisActual === 'chile' ? 'argentina' : 'chile';
     timerCambioPiezas = setTimeout(() => {
       if (!modoSelectorPais) return;
       mostrarMapaPaisConPiezas(siguiente);
-      programarSiguientePais();
-    }, 380);
-  }, 2100);
+      programarSiguientePais(2900);
+    }, 450);
+  }, esperaMs);
 }
 
 function iniciarModoSelectorPais() {
+  const veniaDePaisFijado = Boolean(paisFijado);
+  const mapaSaliente = paisActual === 'argentina' ? mapaArgentinaEl : mapaChileEl;
+
   limpiarTimersPais();
   if (perspAbierta) cerrarVistaPerspectiva();
   deseleccionarSector();
+  // Mantener el mapa a su tamaño completo en la pantalla de elección
   animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
 
   modoSelectorPais = true;
   paisFijado = null;
   visor.classList.add('modo-selector-pais');
   visor.classList.remove('pais-fijo');
-  if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
 
   // Ocultar el 4° punto y dejar activo el 3° punto (elección de país)
   const kebabPunto4 = document.getElementById('kebab-punto-4');
@@ -1392,32 +1406,47 @@ function iniciarModoSelectorPais() {
   }
   actualizarKebab(3);
 
-  // Siempre entra primero armando el mapa de Chile por piezas y luego alterna a Argentina
-  mostrarMapaPaisConPiezas('chile');
-  programarSiguientePais();
+  // Si salimos de un país fijado, primero desarmar sus piezas y luego armar Chile
+  if (veniaDePaisFijado && mapaSaliente) {
+    void mapaSaliente.getBoundingClientRect();
+    mapaSaliente.classList.add('piezas-dispersas');
+    timerCambioPiezas = setTimeout(() => {
+      if (!modoSelectorPais) return;
+      mostrarMapaPaisConPiezas('chile');
+      programarSiguientePais();
+    }, 450);
+  } else {
+    // Al llegar desde la pantalla 2: esperar a que la pregunta termine de desvanecerse por completo
+    // para que nada choque, y luego armar Chile de forma más pausada y fluida
+    visor.classList.add('intro-saliendo');
+    if (mapaChileEl) {
+      mapaChileEl.classList.remove('activo', 'armado-inicial');
+      mapaChileEl.classList.add('piezas-dispersas');
+    }
+    if (mapaArgentinaEl) {
+      mapaArgentinaEl.classList.remove('activo', 'armado-inicial');
+      mapaArgentinaEl.classList.add('piezas-dispersas');
+    }
+    timerCambioPiezas = setTimeout(() => {
+      if (!modoSelectorPais) return;
+      visor.classList.remove('intro-saliendo');
+      if (mapaChileEl) mapaChileEl.classList.add('armado-inicial');
+      mostrarMapaPaisConPiezas('chile');
+      programarSiguientePais(3600);
+    }, 480);
+  }
 }
 
 function fijarPais(pais) {
+  const mapaSaliente = paisActual === 'argentina' ? mapaArgentinaEl : mapaChileEl;
+
   limpiarTimersPais();
   modoSelectorPais = false;
   paisFijado = pais;
-  paisActual = pais;
   actualizarUIPais(pais);
 
-  visor.classList.remove('modo-selector-pais');
-  visor.classList.add('pais-fijo');
-  if (ctaPaisEl) ctaPaisEl.classList.add('fijado');
-
-  const mapaElegido = pais === 'argentina' ? mapaArgentinaEl : mapaChileEl;
-  const mapaOtro = pais === 'argentina' ? mapaChileEl : mapaArgentinaEl;
-  if (mapaOtro) {
-    mapaOtro.classList.remove('activo');
-    mapaOtro.classList.add('piezas-dispersas');
-  }
-  if (mapaElegido) {
-    mapaElegido.classList.add('activo');
-    mapaElegido.classList.remove('piezas-dispersas');
-  }
+  visor.classList.remove('modo-selector-pais', 'pais-fijo', 'intro-saliendo');
+  animarHacia(VISTA_BASE.x, VISTA_BASE.y, VISTA_BASE.zoom, PIVOT_BASE);
 
   // Mostrar 4° punto (exploración fija del país) para poder volver a elección con el punto 3
   const kebabPunto4 = document.getElementById('kebab-punto-4');
@@ -1426,13 +1455,56 @@ function fijarPais(pais) {
     kebabPunto4.setAttribute('aria-hidden', 'false');
   }
   actualizarKebab(4);
+
+  // Desarmar las piezas actuales y luego armar pieza por pieza el mapa del país elegido
+  if (mapaSaliente) {
+    void mapaSaliente.getBoundingClientRect();
+    mapaSaliente.classList.add('piezas-dispersas');
+  }
+
+  timerCambioPiezas = setTimeout(() => {
+    if (paisFijado !== pais) return;
+    mostrarMapaPaisConPiezas(pais);
+
+    // Una vez armado, fijar el estado estático para una interacción 100% fluida
+    timerFijarPais = setTimeout(() => {
+      if (paisFijado === pais) {
+        visor.classList.add('pais-fijo');
+      }
+    }, 950);
+  }, 420);
 }
 
-if (ctaPaisEl) {
-  ctaPaisEl.addEventListener('click', (e) => {
+if (btnElegirArgentina) {
+  btnElegirArgentina.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!modoSelectorPais) return;
-    fijarPais(paisActual);
+    fijarPais('argentina');
+  });
+}
+
+if (btnElegirChile) {
+  btnElegirChile.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!modoSelectorPais) return;
+    fijarPais('chile');
+  });
+}
+
+// También permitir seleccionar el país presionando directamente su mapa cuando está armado
+if (mapaChileEl) {
+  mapaChileEl.addEventListener('click', (e) => {
+    if (!modoSelectorPais || mapaChileEl.classList.contains('piezas-dispersas')) return;
+    e.stopPropagation();
+    fijarPais('chile');
+  });
+}
+
+if (mapaArgentinaEl) {
+  mapaArgentinaEl.addEventListener('click', (e) => {
+    if (!modoSelectorPais || mapaArgentinaEl.classList.contains('piezas-dispersas')) return;
+    e.stopPropagation();
+    fijarPais('argentina');
   });
 }
 
@@ -1446,7 +1518,7 @@ function irAPagina(numPagina, esManual = false) {
     deseleccionarSector();
     modoSelectorPais = false;
     paisFijado = null;
-    visor.classList.remove('modo-selector-pais', 'pais-fijo');
+    visor.classList.remove('modo-selector-pais', 'pais-fijo', 'intro-saliendo');
     if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
     const kebabPunto4 = document.getElementById('kebab-punto-4');
     if (kebabPunto4) {
@@ -1462,7 +1534,7 @@ function irAPagina(numPagina, esManual = false) {
       pantallaIntro.style.opacity = '1';
     });
 
-    vistaP3P4.classList.remove('activa', 'con-subtitulo');
+    vistaP3P4.classList.remove('activa', 'con-subtitulo', 'saliendo');
     vistaP2.classList.add('activa');
 
     // Resetear huellas de ambas páginas
@@ -1477,7 +1549,7 @@ function irAPagina(numPagina, esManual = false) {
     deseleccionarSector();
     modoSelectorPais = false;
     paisFijado = null;
-    visor.classList.remove('modo-selector-pais', 'pais-fijo');
+    visor.classList.remove('modo-selector-pais', 'pais-fijo', 'intro-saliendo');
     if (ctaPaisEl) ctaPaisEl.classList.remove('fijado');
     const kebabPunto4 = document.getElementById('kebab-punto-4');
     if (kebabPunto4) {
@@ -1496,7 +1568,7 @@ function irAPagina(numPagina, esManual = false) {
     huellasP1.forEach(h => h.classList.add('desvanecida'));
 
     vistaP2.classList.remove('activa');
-    vistaP3P4.classList.remove('con-subtitulo');
+    vistaP3P4.classList.remove('con-subtitulo', 'saliendo');
     vistaP3P4.classList.add('activa');
 
     // Primero se muestra solo la pregunta en el centro un rato, luego sube y aparece el texto de abajo
@@ -1521,10 +1593,20 @@ function cerrarIntro() {
   introActiva = false;
   limpiarTimersIntro();
   pantallaIntro.style.pointerEvents = 'none';
-  pantallaIntro.style.opacity = '0';
-  setTimeout(() => {
+
+  // Paso 1: la pregunta, el subtítulo y las huellas se retiran limpiamente hacia arriba sobre blanco puro
+  vistaP2.classList.remove('activa');
+  vistaP3P4.classList.add('saliendo');
+  huellasP1.forEach(h => h.classList.add('desvanecida'));
+  huellasP2.forEach(h => h.classList.add('desvanecida'));
+
+  // Paso 2: cuando la pantalla ya está 100% blanca y vacía, retirar el overlay sin choque visual
+  timerAutoAvance = setTimeout(() => {
+    if (introActiva) return;
+    pantallaIntro.style.opacity = '0';
     pantallaIntro.classList.add('oculta');
-  }, 700);
+    vistaP3P4.classList.remove('activa', 'con-subtitulo', 'saliendo');
+  }, 420);
 }
 
 // Iniciar secuencia en Página 1 tras 300ms
@@ -1581,44 +1663,280 @@ let perspScrollMax = 600;
 let perspAnimando = false;
 let perspTouchY = null;
 
-// Base de respuestas completas por sector y palabra clave
-// (Estructura lista para cargar las frases textuales exactas que adjunte el usuario)
+// Base de respuestas completas reales por sector y palabra clave (Chile — Barrio Puerto, Valparaíso)
 const RESPUESTAS_ENCUESTA_COMPLETAS = {
   serrano: {
     EDIFICIOS: [
-      'Los edificios altos a ambos lados encierran completamente el recorrido.',
-      'La altura continua de los edificios hace sentir un espacio muy contenido.',
-      'Edificios antiguos y muy cercanos entre sí marcan todo el paso.',
-      'Se siente rodeado por edificios de cuatro y cinco pisos sin pausa.',
-      'La verticalidad de los edificios domina la vista al caminar por Serrano.',
-      'Edificios pegados uno al otro generan una sensación fuerte de resguardo.'
+      'Edificios delimitan como en los otros',
+      'recorrido definido por los edificios',
+      'Rodeada de edificios.'
     ],
     FACHADAS: [
-      'Fachadas continuas que acompañan toda la calle sin dejar vacíos.',
-      'Las fachadas patrimoniales contienen el espacio y guían la mirada.',
-      'Muro continuo de fachadas antiguas muy próximas al peatón.'
+      'Las fachadas hace que la mirada avance hacia adelante y no hacia los lados',
+      'Las fachadas forman una continuidad que hace que se sienta como un corredor',
+      'Calle angosta y fachadas altas'
     ],
     ANGOSTO: [
-      'Perfil muy angosto que intensifica la sensación de contención.',
-      'Calle angosta donde los muros se sienten encima al caminar.',
-      'El ancho reducido de la calle acentúa el cobijo urbano.'
+      'Calle angosta y fachadas altas'
     ],
     CERRADO: [
-      'Se percibe un espacio cerrado y protegido del exterior.',
-      'Sensación de estar encerrado entre muros altos y continuos.',
-      'Un tramo cerrado que apenas deja ver el cielo arriba.'
+      'son calles cerradas',
+      'No se siente tan cerrado como otras calles.',
+      'Calle como encerrada.'
     ],
     PASILLO: [
-      'Funciona como un pasillo urbano largo y contenido.',
-      'Un corredor estrecho que conduce directo hacia Plaza Sotomayor.'
+      'La calle luce como un pasillo largo',
+      'Las fachadas forman una continuidad que hace que se sienta como un corredor'
     ],
     CONTINUA: [
-      'Continuidad total de las construcciones sin interrupciones.',
-      'Línea continua de edificios que mantiene un mismo ritmo espacial.'
+      'Las fachadas forman una continuidad que hace que se sienta como un corredor',
+      'La calle es continua y muy apretada.'
     ],
     ALTOS: [
-      'Muros muy altos en proporción al ancho de la calzada.',
-      'Construcciones altas que proyectan sombra y contención constante.'
+      'Calle angosta y fachadas altas'
+    ]
+  },
+  cochrane: {
+    ESTRECHO: [
+      'La calle parece estrecha porque los edificios están cerca y no se ve más allá de las fachadas',
+      'Los edificios también están muy cerca uno frente a otro y la calle se siente estrecha',
+      'La cuadra de los edificios y el espacio destinado a los vehiculos hacen que la calle se sienta estrecha',
+      'Espacio estrecho, poco espacio para caminar',
+      'Calle estrecha.'
+    ],
+    EDIFICIOS: [
+      'La calle parece estrecha porque los edificios están cerca y no se ve más allá de las fachadas',
+      'Los edificios también están muy cerca uno frente a otro y la calle se siente estrecha',
+      'La cuadra de los edificios y el espacio destinado a los vehiculos hacen que la calle se sienta estrecha',
+      'La calle se ve más angosta por que los edificios están muy próximos entre sí',
+      'Al igual que Blanco, existe menos espacio que en los otros lugares, un edificio muy cerca del otro',
+      'Edificios muy cerca unos de otros.',
+      'Edificios muy cercanos.'
+    ],
+    CERCA: [
+      'La calle parece estrecha porque los edificios están cerca y no se ve más allá de las fachadas',
+      'Los edificios también están muy cerca uno frente a otro y la calle se siente estrecha',
+      'La calle se ve más angosta por que los edificios están muy próximos entre sí',
+      'Al igual que Blanco, existe menos espacio que en los otros lugares, un edificio muy cerca del otro',
+      'Edificios muy cerca unos de otros.',
+      'Edificios muy cercanos.'
+    ],
+    PASILLO: [
+      'Se forma como un pasillo.'
+    ],
+    CAMINAR: [
+      'Espacio estrecho, poco espacio para caminar'
+    ],
+    VEHÍCULOS: [
+      'La cuadra de los edificios y el espacio destinado a los vehiculos hacen que la calle se sienta estrecha'
+    ]
+  },
+  blanco: {
+    EDIFICIOS: [
+      'Los edificios son muy altos y están muy cerca uno del otro transformando el espacio en más encerrado',
+      'Los edificios forman un pasillo junto a la calle',
+      'Los edificios hacen que el espacio se sienta acotado',
+      'Los edificios son altos y están cerca de la calle, por eso siento que la vista queda limitada',
+      'La continuidad del espacio y los edificios reducen la apertura',
+      'Edificios muy cercanos entre sí.',
+      'Edificios muy cercanos.',
+      'Vereda estrecha por cercanía de edificios.',
+      'Calle cerrada y edificios altos.',
+      'Edificios forman un pasillo.'
+    ],
+    CERCA: [
+      'Los edificios son muy altos y están muy cerca uno del otro transformando el espacio en más encerrado',
+      'Los edificios son altos y están cerca de la calle, por eso siento que la vista queda limitada',
+      'Edificios muy cercanos entre sí.',
+      'Edificios muy cercanos.',
+      'Vereda estrecha por cercanía de edificios.'
+    ],
+    ALTOS: [
+      'Los edificios son muy altos y están muy cerca uno del otro transformando el espacio en más encerrado',
+      'Las fachadas sin altas y uno fuerte a la otra, por tan altas que reducen la mirada al fuerte',
+      'Los edificios son altos y están cerca de la calle, por eso siento que la vista queda limitada',
+      'Calle cerrada y edificios altos.'
+    ],
+    PASILLO: [
+      'Los edificios forman un pasillo junto a la calle',
+      'Edificios forman un pasillo.'
+    ],
+    CERRADO: [
+      'Los edificios son muy altos y están muy cerca uno del otro transformando el espacio en más encerrado',
+      'Calle cerrada y edificios altos.'
+    ],
+    FACHADAS: [
+      'Las fachadas sin altas y uno fuerte a la otra, por tan altas que reducen la mirada al fuerte'
+    ]
+  },
+  errazuriz: {
+    EDIFICIOS: [
+      'La calle es ancha, los edificios y el tránsito de vehículos hacen que se sienta más limitado el espacio',
+      'Entre edificios se observa paredes y calles. Menos luz.',
+      'Edificios muy encima, se ve cerrado.',
+      'Edificios alrededor, pero distintos puntos de vista.',
+      'Los edificios muy cercanos a la avenida.',
+      'Edificios bloquean la vista.',
+      'Muchos edificios y autos.',
+      'Edificios juntos, se ve cerrado'
+    ],
+    ANCHO: [
+      'La calle es ancha, los edificios y el tránsito de vehículos hacen que se sienta más limitado el espacio',
+      'La calzada es ancha y se puede mirar a lo largo de la avenida, aunque el movimiento de autos delimita un poco',
+      'el ancho de la avenida permite percibir un espacio extenso'
+    ],
+    VEHÍCULOS: [
+      'La calle es ancha, los edificios y el tránsito de vehículos hacen que se sienta más limitado el espacio'
+    ],
+    AUTOS: [
+      'La calzada es ancha y se puede mirar a lo largo de la avenida, aunque el movimiento de autos delimita un poco',
+      'Muchos edificios y autos.'
+    ],
+    AMPLIO: [
+      'Se puede ver a lo largo de la avenida, es una calle bastante amplia'
+    ],
+    CERRADO: [
+      'Edificios muy encima, se ve cerrado.',
+      'Edificios juntos, se ve cerrado'
+    ],
+    VISTA: [
+      'Edificios alrededor, pero distintos puntos de vista.',
+      'Edificios bloquean la vista.'
+    ],
+    ANGOSTO: [
+      'El espacio es más angosto, para transitar hay que tener más cuidado para no chocar con alguien'
+    ]
+  },
+  sotomayor: {
+    EDIFICIOS: [
+      'Hay espacio despejado en el centro y puedo ver a cierta distancia los edificios, no están sobre mí',
+      'El centro está bastante despejado y los edificios están a buena distancia así que no siento que me encierren',
+      'Edificios muy altos que hacen sentir apretado.',
+      'Los edificios hacen que uno no tenga muchos límites.',
+      'Edificios bajos y separados.'
+    ],
+    DESPEJADO: [
+      'Hay espacio despejado en el centro y puedo ver a cierta distancia los edificios, no están sobre mí',
+      'El centro está bastante despejado y los edificios están a buena distancia así que no siento que me encierren',
+      'Luminoso y despejado, se puede observar el entorno'
+    ],
+    CAMINAR: [
+      'Hay poco espacio para caminar por la feria, eso hace que se achique la vereda'
+    ],
+    AMPLIO: [
+      'El lugar es amplio y extenso'
+    ],
+    EXTENSO: [
+      'El lugar es amplio y extenso'
+    ],
+    FERIA: [
+      'Hay poco espacio para caminar por la feria, eso hace que se achique la vereda'
+    ]
+  },
+  monumento: {
+    EDIFICIOS: [
+      'Espacio amplio, se (?) hay edificios se puede ver por el mar',
+      'Rodeado de edificios, se siente encerrado.',
+      'Edificios a los lados.',
+      'Muchos edificios alrededor.'
+    ],
+    RODEADO: [
+      'El monumento está rodeado de espacio libre como plaza sotomayor',
+      'Rodeado de edificios, se siente encerrado.'
+    ],
+    AMPLIO: [
+      'Al igual que plaza sotomayor el espacio es amplio aunque no tiene por donde caminar',
+      'El monumento se puede observar desde muchos puntos, es un espacio amplio',
+      'Espacio amplio, se (?) hay edificios se puede ver por el mar'
+    ],
+    EXTENSO: [
+      'El monumento se encuentra en un espacio extenso'
+    ],
+    ENCERRADO: [
+      'Rodeado de edificios, se siente encerrado.'
+    ]
+  },
+  echaurren: {
+    EDIFICIOS: [
+      'Los edificios y la distribución de los edificios contienen',
+      'Es un lugar amplio, está rodeado de edificios pero dejando mucho espacio dentro de la plaza para desplazarse',
+      'Los locales / edificios hacen que se perciba en contención, está todo rodeado',
+      'Aunque está el aire libre, los edificios que la rodean hacen que se sienta contenido',
+      'Es un espacio abierto y extenso, pero está completamente rodeado de edificios, por lo que queda en un punto medio',
+      'Edificios apretados, pero no tanto.',
+      'Amplio, aunque los edificios no están tan cerca.'
+    ],
+    AMPLIO: [
+      'Es un lugar amplio, está rodeado de edificios pero dejando mucho espacio dentro de la plaza para desplazarse',
+      'Amplio, aunque los edificios no están tan cerca.',
+      'Plaza amplia y espacio abierto.'
+    ],
+    RODEADO: [
+      'Es un lugar amplio, está rodeado de edificios pero dejando mucho espacio dentro de la plaza para desplazarse',
+      'Los locales / edificios hacen que se perciba en contención, está todo rodeado',
+      'Aunque está el aire libre, los edificios que la rodean hacen que se sienta contenido',
+      'Es un espacio abierto y extenso, pero está completamente rodeado de edificios, por lo que queda en un punto medio'
+    ],
+    ABIERTO: [
+      'Es un espacio abierto y extenso, pero está completamente rodeado de edificios, por lo que queda en un punto medio',
+      'Plaza amplia y espacio abierto.'
+    ],
+    LOCALES: [
+      'los locales delimitan la plaza',
+      'Los locales / edificios hacen que se perciba en contención, está todo rodeado'
+    ],
+    ÁRBOLES: [
+      'Árboles y plaza espaciosa.'
+    ],
+    ESPACIOSA: [
+      'Árboles y plaza espaciosa.'
+    ],
+    EXTENSO: [
+      'Es un espacio abierto y extenso, pero está completamente rodeado de edificios, por lo que queda en un punto medio'
+    ]
+  },
+  muelle: {
+    AMPLITUD: [
+      'La amplitud del espacio es muy amplio, se abre el mar y es muy espaciado'
+    ],
+    AMPLIO: [
+      'Hay más espacios para caminar y no hay construcciones que delimiten el espacio para caminar, es amplio',
+      'Siento que el espacio es amplio porque puedo mirar el mar sin que los edificios tapen la vista',
+      'La amplitud del espacio es muy amplio, se abre el mar y es muy espaciado',
+      'Abierto, vista amplia al mar y pocas construcciones.'
+    ],
+    MAR: [
+      'Siento que el espacio es amplio porque puedo mirar el mar sin que los edificios tapen la vista',
+      'Me da esa sensación (?) la vista hacia el puerto y el espacio entre el paseo y el mar',
+      'La vista da al mar y se ve bien el cielo, mucho espacio',
+      'La amplitud del espacio es muy amplio, se abre el mar y es muy espaciado',
+      'Espacio libre y vista al mar.',
+      'Abierto, vista amplia al mar y pocas construcciones.',
+      'Se ve el mar, edificios a distancia y espacio para mirar.'
+    ],
+    VISTA: [
+      'Siento que el espacio es amplio porque puedo mirar el mar sin que los edificios tapen la vista',
+      'Me da esa sensación (?) la vista hacia el puerto y el espacio entre el paseo y el mar',
+      'La vista da al mar y se ve bien el cielo, mucho espacio',
+      'Espacio libre y vista al mar.',
+      'Abierto, vista amplia al mar y pocas construcciones.',
+      'Me gusta que pueda llegar la vista.'
+    ],
+    ABIERTO: [
+      'Está abierto, se puede visualizar el horizonte y el cielo',
+      'Abierto, vista amplia al mar y pocas construcciones.'
+    ],
+    LIBRE: [
+      'Espacio libre y vista al mar.',
+      'Espacio libre, grande y espacioso.'
+    ],
+    CIELO: [
+      'La vista da al mar y se ve bien el cielo, mucho espacio',
+      'Está abierto, se puede visualizar el horizonte y el cielo'
+    ],
+    CONSTRUCCIONES: [
+      'Hay más espacios para caminar y no hay construcciones que delimiten el espacio para caminar, es amplio',
+      'Abierto, vista amplia al mar y pocas construcciones.'
     ]
   }
 };

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=edificios-negros-v29" />
+  <link rel="stylesheet" href="style.css?v=edificios-negros-v41" />
 </head>
 <body>
 
@@ -74,18 +74,31 @@
        ====================================================================== -->
   <main id="visor-mapa" class="visor-mapa">
 
-    <!-- Encabezado superior derecho del mapa (Exacto según PDF Página 1) -->
-    <header id="encabezado-fijo" class="encabezado-mapa capa-desenfocable" aria-hidden="true">
+    <!-- Encabezado superior derecho en pantalla de elección de país -->
+    <header id="encabezado-selector" class="encabezado-mapa encabezado-selector" aria-hidden="true">
+      <p class="encabezado-linea-1">Elige el mapa de tu</p>
+      <p class="encabezado-linea-2">preferencia para <span class="t-celeste">explorar</span></p>
+    </header>
+
+    <!-- Encabezado superior derecho del mapa ya seleccionado -->
+    <header id="encabezado-fijo" class="encabezado-mapa encabezado-pais capa-desenfocable" aria-hidden="true">
       <p class="encabezado-linea-1">Estas son las respuestas de</p>
       <p class="encabezado-linea-2">las personas en <span class="t-naranja">Barrio</span></p>
       <p class="encabezado-linea-3"><span class="t-naranja">Puerto</span>, <span id="encabezado-ciudad" class="t-celeste">Valparaíso</span></p>
     </header>
 
-    <!-- Selector inferior derecho de país: "Explorar aquí" en celeste + nombre del país -->
-    <button id="cta-pais" class="cta-pais capa-desenfocable" type="button" aria-label="Explorar aquí: Chile">
-      <span id="cta-pais-explorar" class="cta-pais-explorar">Explorar aquí</span>
-      <span id="cta-pais-nombre" class="cta-pais-nombre">CHILE</span>
+    <!-- Botones de elección directa en pantalla 3: ARGENTINA (abajo izquierda) y CHILE (abajo derecha) -->
+    <button id="btn-elegir-argentina" class="btn-pais-selector btn-pais-izq" type="button" aria-label="Elegir mapa de Argentina">
+      ARGENTINA
     </button>
+    <button id="btn-elegir-chile" class="btn-pais-selector btn-pais-der" type="button" aria-label="Elegir mapa de Chile">
+      CHILE
+    </button>
+
+    <!-- Etiqueta fija inferior derecha del país elegido (en pantalla de exploración) -->
+    <div id="cta-pais" class="cta-pais fijado capa-desenfocable" aria-hidden="true">
+      <span id="cta-pais-nombre" class="cta-pais-nombre">CHILE</span>
+    </div>
 
     <!-- Leyenda inferior izquierda del mapa (Exacto según PDF Página 1) -->
     <aside id="leyenda-fija" class="leyenda-mapa capa-desenfocable" aria-label="Simbología del mapa">
@@ -615,7 +628,7 @@
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=edificios-negros-v29"></script>
+  <script src="script.js?v=edificios-negros-v41"></script>
 </body>
 </html>
 

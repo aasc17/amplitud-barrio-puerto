@@ -258,6 +258,13 @@ html, body {
   visibility: visible;
 }
 
+/* Salida limpia de la pantalla de pregunta: sube suavemente y desaparece en blanco antes de que entre el mapa */
+.intro-vista.saliendo {
+  opacity: 0 !important;
+  transform: translateY(-28px);
+  transition: opacity 340ms ease-in, transform 360ms cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
 /* Página 1: Pasos por la Amplitud (Título) */
 .intro-titulo-p2 {
   font-size: clamp(34px, 4.8vw, 60px);
@@ -397,6 +404,10 @@ html, body {
   pointer-events: none !important;
 }
 
+.modo-selector-pais .mapa-pais.activo:not(.piezas-dispersas) {
+  cursor: pointer;
+}
+
 .modo-selector-pais #capa-interaccion,
 .modo-selector-pais #capa-interaccion-arg {
   pointer-events: none !important;
@@ -433,9 +444,22 @@ html, body {
               opacity 400ms ease-out var(--delay, 0ms);
 }
 
+/* Entrada inicial del primer mapa tras la pantalla de pregunta: más pausada y fluida */
+.mapa-pais.armado-inicial .pieza-mapa {
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay, 0ms) * 1.45),
+              opacity 680ms ease-out calc(var(--delay, 0ms) * 1.45);
+}
+
 .mapa-pais.piezas-dispersas .pieza-mapa {
   opacity: 0;
   transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(0.84);
+}
+
+.intro-saliendo .encabezado-selector,
+.intro-saliendo .btn-pais-selector {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .pais-fijo .pieza-mapa {
@@ -444,40 +468,82 @@ html, body {
   transform: none;
 }
 
-/* Botón inferior derecho: "Explorar aquí" (celeste) + CHILE / ARGENTINA */
+/* Encabezado y controles según modo: selector de país vs exploración fija */
+.encabezado-selector {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+
+.modo-selector-pais .encabezado-selector {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+
+.modo-selector-pais .encabezado-pais,
+.modo-selector-pais .leyenda-mapa,
+.modo-selector-pais .cta-pais {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none !important;
+}
+
+/* Botones ARGENTINA (abajo izquierda) y CHILE (abajo derecha) en pantalla de elección */
+.btn-pais-selector {
+  position: absolute;
+  bottom: 40px;
+  z-index: 38;
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 260ms;
+}
+
+.btn-pais-izq {
+  left: 56px;
+}
+
+.btn-pais-der {
+  right: 56px;
+}
+
+.modo-selector-pais .btn-pais-selector {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 260ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.modo-selector-pais .btn-pais-selector:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Etiqueta inferior derecha del país elegido (pantalla de exploración fija) */
 .cta-pais {
   position: absolute;
   bottom: 40px;
   right: 56px;
   z-index: 35;
-  background: transparent;
-  border: none;
   padding: 6px 4px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
-  cursor: pointer;
-  outline: none;
+  pointer-events: none;
   font-family: 'Montserrat', sans-serif;
-  transition: opacity 260ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.cta-pais:hover:not(.fijado) {
-  transform: translateY(-3px);
-}
-
-.cta-pais-explorar {
-  font-size: clamp(12px, 1.05vw, 15px);
-  font-weight: 600;
-  color: #3FC2E9;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-.cta-pais:hover:not(.fijado) .cta-pais-explorar {
-  transform: translateY(-1px);
+  transition: opacity 260ms ease;
 }
 
 .cta-pais-nombre {
@@ -487,16 +553,6 @@ html, body {
   letter-spacing: -0.015em;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.cta-pais.fijado {
-  cursor: default;
-  pointer-events: none;
-}
-
-.cta-pais.fijado .cta-pais-explorar {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .modo-enfoque .cta-pais,

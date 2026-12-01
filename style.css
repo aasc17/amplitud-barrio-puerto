@@ -61,6 +61,43 @@ html, body {
   display: none;
 }
 
+/* Signo de interrogación en celeste encima del menú kebab que lleva al About */
+.kebab-about {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: #3FC2E9;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  outline: none;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease;
+}
+
+.kebab-about:hover {
+  transform: scale(1.2);
+  color: #22b2dd;
+}
+
+.kebab-about:focus-visible {
+  outline: 2px solid #3FC2E9;
+  outline-offset: 2px;
+}
+
+.kebab-about:hover .kebab-tooltip,
+.kebab-about:focus-visible .kebab-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
 .kebab-punto {
   position: relative;
   background: transparent;

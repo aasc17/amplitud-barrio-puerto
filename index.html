@@ -12,14 +12,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=edificios-negros-v41" />
+  <link rel="stylesheet" href="style.css?v=edificios-negros-v46" />
 </head>
 <body>
 
   <!-- ======================================================================
        MENÚ FIJO KEBAB DE NAVEGACIÓN ENTRE PÁGINAS (Página 1, 2, 3 y 4 en perspectiva)
        ====================================================================== -->
+  
   <nav id="menu-kebab" class="menu-kebab" aria-label="Navegación entre páginas">
+    <a id="kebab-about" class="kebab-about" href="about.html" aria-label="Acerca del proyecto">
+      <span class="kebab-signo" aria-hidden="true">?</span>
+      <span class="kebab-tooltip">Acerca del proyecto</span>
+    </a>
     <button class="kebab-punto activo" data-pagina="1" aria-label="Página 1: Título">
       <span class="kebab-circulo"></span>
       <span class="kebab-tooltip">Página 1: Título</span>
@@ -383,20 +388,20 @@
              Calles más juntas con inclinación orgánica hacia la derecha (exacto a la referencia)
              ================================================================== -->
         <g id="mapa-argentina" class="mapa-pais">
-          <!-- Capa 1 ARG: Calles y plazas de color base -->
+          <!-- Capa 1 ARG: Calles y plazas de color base (interpolación exacta Contención #F17149 ↔ Apertura #3FC2E9) -->
           <g id="capa-colores-base-arg" class="capa-desenfocable">
-            <!-- Calle 1 superior (#AA918A - Cruce) -->
-            <path id="base-arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="#AA918A" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
-            <!-- Calle 2 (#F17149 - Contención) -->
-            <path id="base-arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="#F17149" stroke-width="40" stroke-linecap="butt" stroke-linejoin="round" />
-            <!-- Calle 3 (#DA7C5F - Contención/Cruce) -->
-            <path id="base-arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="#DA7C5F" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
-            <!-- Calle 4 inferior gruesa (#F17149 - Contención) -->
-            <path id="base-arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="#F17149" stroke-width="64" stroke-linecap="butt" stroke-linejoin="round" />
-            <!-- Plaza Oeste (#86A1A9 - Apertura/Cruce) -->
-            <path id="base-arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#86A1A9" stroke="none" fill-rule="evenodd" />
-            <!-- Plaza Este (#3FC2E9 - Apertura) -->
-            <path id="base-arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#3FC2E9" stroke="none" fill-rule="evenodd" />
+            <!-- Av. Alicia Moreau de Justo: 60% Apertura / 40% Contención (#86A1A9) -->
+            <path id="base-arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="#86A1A9" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Av. Ing. Huergo: 60% Contención / 40% Apertura (#AA918A) -->
+            <path id="base-arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="#AA918A" stroke-width="40" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Azopardo: 80% Contención / 20% Apertura (#CD8169) -->
+            <path id="base-arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="#CD8169" stroke-width="38" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Av. Paseo Colón: 70% Apertura / 30% Contención (#74AAB9) -->
+            <path id="base-arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="#74AAB9" stroke-width="64" stroke-linecap="butt" stroke-linejoin="round" />
+            <!-- Plaza de las Armas Ejército Argentino: 80% Apertura / 20% Contención (#63B1C9) -->
+            <path id="base-arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#63B1C9" stroke="none" fill-rule="evenodd" />
+            <!-- Monumento Canto al Trabajo: 70% Apertura / 30% Contención (#74AAB9) -->
+            <path id="base-arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#74AAB9" stroke="none" fill-rule="evenodd" />
           </g>
 
           <!-- Capa 2 ARG: Manzanas negras sólidas apretadas en 5 franjas inclinadas -->
@@ -501,38 +506,38 @@
           <g id="capa-levantamiento-hover-arg">
             <g id="hover-arg_calle1" class="elemento-hover-elevado">
               <path d="M 426 288 L 1474 364" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="40" stroke-linecap="butt" transform="translate(3, 7)" />
-              <path d="M 426 288 L 1474 364" fill="none" stroke="#AA918A" stroke-width="38" stroke-linecap="butt" />
+              <path d="M 426 288 L 1474 364" fill="none" stroke="#86A1A9" stroke-width="38" stroke-linecap="butt" />
             </g>
             <g id="hover-arg_calle2" class="elemento-hover-elevado">
               <path d="M 412 376 L 1492 454" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="42" stroke-linecap="butt" transform="translate(3, 7)" />
-              <path d="M 412 376 L 1492 454" fill="none" stroke="#F17149" stroke-width="40" stroke-linecap="butt" />
+              <path d="M 412 376 L 1492 454" fill="none" stroke="#AA918A" stroke-width="40" stroke-linecap="butt" />
             </g>
             <g id="hover-arg_calle3" class="elemento-hover-elevado">
               <path d="M 412 478 L 1494 556" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="40" stroke-linecap="butt" transform="translate(3, 7)" />
-              <path d="M 412 478 L 1494 556" fill="none" stroke="#DA7C5F" stroke-width="38" stroke-linecap="butt" />
+              <path d="M 412 478 L 1494 556" fill="none" stroke="#CD8169" stroke-width="38" stroke-linecap="butt" />
             </g>
             <g id="hover-arg_calle4" class="elemento-hover-elevado">
               <path d="M 562 612 L 1348 670" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="66" stroke-linecap="butt" transform="translate(3, 7)" />
-              <path d="M 562 612 L 1348 670" fill="none" stroke="#F17149" stroke-width="64" stroke-linecap="butt" />
+              <path d="M 562 612 L 1348 670" fill="none" stroke="#74AAB9" stroke-width="64" stroke-linecap="butt" />
             </g>
             <g id="hover-arg_plaza_izq" class="elemento-hover-elevado">
               <path d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="rgba(0,0,0,0.22)" stroke="none" fill-rule="evenodd" transform="translate(3, 7)" />
-              <path d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#86A1A9" stroke="none" fill-rule="evenodd" />
+              <path d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="#63B1C9" stroke="none" fill-rule="evenodd" />
             </g>
             <g id="hover-arg_plaza_der" class="elemento-hover-elevado">
               <path d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="rgba(0,0,0,0.22)" stroke="none" fill-rule="evenodd" transform="translate(3, 7)" />
-              <path d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#3FC2E9" stroke="none" fill-rule="evenodd" />
+              <path d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="#74AAB9" stroke="none" fill-rule="evenodd" />
             </g>
           </g>
 
           <!-- Capa 5 ARG: Áreas interactivas para clic y hover -->
           <g id="capa-interaccion-arg">
-            <path class="hit-interactivo" data-sector="arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 1 Buenos Aires" />
-            <path class="hit-interactivo" data-sector="arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="50" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 2 Buenos Aires" />
-            <path class="hit-interactivo" data-sector="arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 3 Buenos Aires" />
-            <path class="hit-interactivo" data-sector="arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="72" stroke-linecap="round" role="button" tabindex="0" aria-label="Calle 4 Buenos Aires" />
-            <path class="hit-interactivo" data-sector="arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Oeste Buenos Aires" />
-            <path class="hit-interactivo" data-sector="arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza Este Buenos Aires" />
+            <path class="hit-interactivo" data-sector="arg_calle1" d="M 426 288 L 1474 364" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Avenida Alicia Moreau de Justo: 60% Apertura, 40% Contención" />
+            <path class="hit-interactivo" data-sector="arg_calle2" d="M 412 376 L 1492 454" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="50" stroke-linecap="round" role="button" tabindex="0" aria-label="Avenida Ing. Huergo: 60% Contención, 40% Apertura" />
+            <path class="hit-interactivo" data-sector="arg_calle3" d="M 412 478 L 1494 556" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="48" stroke-linecap="round" role="button" tabindex="0" aria-label="Azopardo: 80% Contención, 20% Apertura" />
+            <path class="hit-interactivo" data-sector="arg_calle4" d="M 562 612 L 1348 670" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="72" stroke-linecap="round" role="button" tabindex="0" aria-label="Avenida Paseo Colón: 70% Apertura, 30% Contención" />
+            <path class="hit-interactivo" data-sector="arg_plaza_izq" d="M 368 506 L 548 518 L 554 662 L 380 656 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Plaza de las Armas Ejército Argentino: 80% Apertura, 20% Contención" />
+            <path class="hit-interactivo" data-sector="arg_plaza_der" d="M 1358 668 L 1530 680 L 1532 778 L 1352 768 Z" fill="rgba(0,0,0,0.001)" stroke="none" fill-rule="evenodd" role="button" tabindex="0" aria-label="Monumento Canto al Trabajo: 70% Apertura, 30% Contención" />
           </g>
         </g><!-- /#mapa-argentina -->
 
@@ -628,7 +633,7 @@
   <!-- ======================================================================
        LÓGICA JAVASCRIPT: ANIMACIONES, INTERACCIONES Y CÁMARA
        ====================================================================== -->
-  <script src="script.js?v=edificios-negros-v41"></script>
+  <script src="script.js?v=edificios-negros-v46"></script>
 </body>
 </html>
 

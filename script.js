@@ -115,78 +115,84 @@ const datosSectores = {
     ],
     descripcion: '10 de 15 personas (66,7%) perciben apertura y 5 de 15 (33,3%) contención.'
   },
-  // Sectores de ARGENTINA (Barrio Puerto, Buenos Aires — nombres provisorios hasta recibir el listado definitivo)
+  // Sectores reales de ARGENTINA (Barrio Puerto, Buenos Aires — 10 encuestas)
   arg_calle1: {
     pais: 'argentina',
-    nombre: 'Calle 1 (Buenos Aires)',
+    total: 10,
+    nombre: 'Avenida Alicia Moreau de Justo',
     tipo: 'AVENIDA DE BUENOS AIRES',
     tipoGeom: 'calle',
-    color: '#AA918A',
-    contencion: 5,
-    cruce: 6,
-    apertura: 4,
+    color: '#86A1A9',
+    contencion: 4,
+    cruce: 0,
+    apertura: 6,
     enfoque: { x: 950, y: 326, zoom: 1.85 },
-    descripcion: 'Corredor amplio con equilibrio entre contención edificada y apertura visual.'
+    descripcion: '6 de 10 personas (60%) perciben apertura y 4 de 10 (40%) contención.'
   },
   arg_calle2: {
     pais: 'argentina',
-    nombre: 'Calle 2 (Buenos Aires)',
-    tipo: 'CALLE DE BUENOS AIRES',
+    total: 10,
+    nombre: 'Avenida Ing. Huergo',
+    tipo: 'AVENIDA DE BUENOS AIRES',
     tipoGeom: 'calle',
-    color: '#F17149',
-    contencion: 13,
-    cruce: 2,
-    apertura: 0,
+    color: '#AA918A',
+    contencion: 6,
+    cruce: 0,
+    apertura: 4,
     enfoque: { x: 952, y: 415, zoom: 1.85 },
-    descripcion: 'Tramo continuo de alta contención rodeado por manzanas compactas.'
+    descripcion: '6 de 10 personas (60%) perciben contención y 4 de 10 (40%) apertura.'
   },
   arg_calle3: {
     pais: 'argentina',
-    nombre: 'Calle 3 (Buenos Aires)',
+    total: 10,
+    nombre: 'Azopardo',
     tipo: 'CALLE DE BUENOS AIRES',
     tipoGeom: 'calle',
-    color: '#DA7C5F',
+    color: '#CD8169',
     contencion: 8,
-    cruce: 6,
-    apertura: 1,
+    cruce: 0,
+    apertura: 2,
     enfoque: { x: 953, y: 517, zoom: 1.85 },
-    descripcion: 'Eje intermedio donde se mezclan fachadas cercanas y cruces transversales.'
+    descripcion: '8 de 10 personas (80%) perciben contención y 2 de 10 (20%) apertura.'
   },
   arg_calle4: {
     pais: 'argentina',
-    nombre: 'Calle 4 (Buenos Aires)',
-    tipo: 'CALLE DE BUENOS AIRES',
+    total: 10,
+    nombre: 'Avenida Paseo Colón',
+    tipo: 'AVENIDA DE BUENOS AIRES',
     tipoGeom: 'calle',
-    color: '#F17149',
-    contencion: 12,
-    cruce: 3,
-    apertura: 0,
+    color: '#74AAB9',
+    contencion: 3,
+    cruce: 0,
+    apertura: 7,
     enfoque: { x: 955, y: 641, zoom: 2.05 },
-    descripcion: 'Calzada ancha pero contenida por frentes construidos de gran presencia.'
+    descripcion: '7 de 10 personas (70%) perciben apertura y 3 de 10 (30%) contención.'
   },
   arg_plaza_izq: {
     pais: 'argentina',
-    nombre: 'Plaza Oeste (Buenos Aires)',
+    total: 10,
+    nombre: 'Plaza de las Armas Ejército Argentino',
     tipo: 'PLAZA DE BUENOS AIRES',
     tipoGeom: 'area',
-    color: '#86A1A9',
+    color: '#63B1C9',
     contencion: 2,
-    cruce: 4,
-    apertura: 9,
+    cruce: 0,
+    apertura: 8,
     enfoque: { x: 462, y: 586, zoom: 2.55 },
-    descripcion: 'Espacio abierto que interrumpe la trama densa y entrega respiro espacial.'
+    descripcion: '8 de 10 personas (80%) perciben apertura y 2 de 10 (20%) contención.'
   },
   arg_plaza_der: {
     pais: 'argentina',
-    nombre: 'Plaza Este (Buenos Aires)',
-    tipo: 'EXPLANADA DE BUENOS AIRES',
+    total: 10,
+    nombre: 'Monumento Canto al Trabajo',
+    tipo: 'MONUMENTO DE BUENOS AIRES',
     tipoGeom: 'area',
-    color: '#3FC2E9',
-    contencion: 0,
-    cruce: 1,
-    apertura: 14,
+    color: '#74AAB9',
+    contencion: 3,
+    cruce: 0,
+    apertura: 7,
     enfoque: { x: 1442, y: 724, zoom: 2.65 },
-    descripcion: 'Zona abierta de máxima amplitud visual y sensación de libertad espacial.'
+    descripcion: '7 de 10 personas (70%) perciben apertura y 3 de 10 (30%) contención.'
   }
 };
 
@@ -521,11 +527,13 @@ function crearPalabrasCalle(gSector, sec, id) {
       margenExtremo: 30,
       pool: [
         { texto: 'EDIFICIOS', peso: 'bold' },
-        { texto: 'ANCHO',     peso: 'regular' },
-        { texto: 'AMPLIO',    peso: 'regular' },
-        { texto: 'TRÁNSITO',  peso: 'regular' },
-        { texto: 'ABIERTO',   peso: 'light' },
-        { texto: 'VISTA',     peso: 'light' }
+        { texto: 'ESPACIO',   peso: 'bold' },
+        { texto: 'GRANDE',    peso: 'regular' },
+        { texto: 'AMPLIA',    peso: 'regular' },
+        { texto: 'ANCHA',     peso: 'regular' },
+        { texto: 'ABIERTA',   peso: 'light' },
+        { texto: 'RÍO',       peso: 'light' },
+        { texto: 'CERRADO',   peso: 'light' }
       ]
     },
     arg_calle2: {
@@ -534,12 +542,14 @@ function crearPalabrasCalle(gSector, sec, id) {
       laneOffsets: [0.0],
       margenExtremo: 30,
       pool: [
-        { texto: 'EDIFICIOS', peso: 'bold' },
-        { texto: 'CERRADO',   peso: 'bold' },
-        { texto: 'ANGOSTO',   peso: 'regular' },
-        { texto: 'FACHADAS',  peso: 'regular' },
-        { texto: 'PASILLO',   peso: 'light' },
-        { texto: 'ALTOS',     peso: 'light' }
+        { texto: 'EDIFICIOS',  peso: 'bold' },
+        { texto: 'TRÁNSITO',   peso: 'bold' },
+        { texto: 'ANCHA',      peso: 'regular' },
+        { texto: 'MOVIMIENTO', peso: 'regular' },
+        { texto: 'ESPACIO',    peso: 'regular' },
+        { texto: 'ABIERTO',    peso: 'light' },
+        { texto: 'CERRADA',    peso: 'light' },
+        { texto: 'CARGADA',    peso: 'light' }
       ]
     },
     arg_calle3: {
@@ -548,11 +558,12 @@ function crearPalabrasCalle(gSector, sec, id) {
       laneOffsets: [0.0],
       margenExtremo: 30,
       pool: [
-        { texto: 'CERCA',     peso: 'bold' },
         { texto: 'EDIFICIOS', peso: 'bold' },
-        { texto: 'ESTRECHO',  peso: 'regular' },
-        { texto: 'CAMINAR',   peso: 'regular' },
-        { texto: 'CONTINUA',  peso: 'light' }
+        { texto: 'CERRADA',   peso: 'bold' },
+        { texto: 'APRETADA',  peso: 'regular' },
+        { texto: 'ANGOSTO',   peso: 'regular' },
+        { texto: 'REDUCIDO',  peso: 'light' },
+        { texto: 'DESPEJADA', peso: 'light' }
       ]
     },
     arg_calle4: {
@@ -561,11 +572,13 @@ function crearPalabrasCalle(gSector, sec, id) {
       laneOffsets: [-12.0, 12.0],
       margenExtremo: 24,
       pool: [
-        { texto: 'EDIFICIOS', peso: 'bold' },
-        { texto: 'ALTOS',     peso: 'bold' },
-        { texto: 'CERRADO',   peso: 'regular' },
-        { texto: 'FACHADAS',  peso: 'regular' },
-        { texto: 'RODEADO',   peso: 'light' }
+        { texto: 'ANCHA',      peso: 'bold' },
+        { texto: 'EDIFICIOS',  peso: 'bold' },
+        { texto: 'MOVIMIENTO', peso: 'regular' },
+        { texto: 'AMPLIA',     peso: 'regular' },
+        { texto: 'AUTOS',      peso: 'regular' },
+        { texto: 'LARGA',      peso: 'light' },
+        { texto: 'DESPEJADA',  peso: 'light' }
       ]
     }
   }[id];
@@ -716,19 +729,20 @@ function crearPalabrasArea(gSector, sec, id) {
       ]
     },
     arg_plaza_izq: {
-      cx: 462, cy: 586, ang: 4.2, hGap: 8, vGap: 8,
+      cx: 462, cy: 586, ang: 4.2, hGap: 8, vGap: 7,
       rows: [
-        [{ texto: 'ABIERTO',   peso: 'regular', size: 10.5 }, { texto: 'RODEADO', peso: 'regular', size: 10.0 }],
-        [{ texto: 'AMPLIO',    peso: 'bold',    size: 15.0 }],
-        [{ texto: 'ESPACIOSO', peso: 'light',   size: 9.2  }, { texto: 'ÁRBOLES', peso: 'light',   size: 9.2  }]
+        [{ texto: 'ESPACIO',   peso: 'bold',    size: 13.5 }, { texto: 'LIBRE',  peso: 'bold',    size: 12.8 }],
+        [{ texto: 'ABIERTA',   peso: 'regular', size: 11.0 }, { texto: 'GRANDE', peso: 'regular', size: 11.0 }],
+        [{ texto: 'DESPEJADO', peso: 'light',   size: 9.5  }, { texto: 'AMPLIA', peso: 'light',   size: 9.5  }]
       ]
     },
     arg_plaza_der: {
-      cx: 1442, cy: 724, ang: 4.2, hGap: 8, vGap: 7,
+      cx: 1442, cy: 724, ang: 4.2, hGap: 7, vGap: 6,
       rows: [
-        [{ texto: 'AMPLITUD', peso: 'bold',    size: 13.2 }],
-        [{ texto: 'ABIERTO',  peso: 'bold',    size: 12.6 }, { texto: 'LIBRE', peso: 'regular', size: 10.0 }],
-        [{ texto: 'CIELO',    peso: 'light',   size: 9.2  }, { texto: 'VISTA', peso: 'light',   size: 9.2  }]
+        [{ texto: 'ESPACIO',   peso: 'regular', size: 9.8  }, { texto: 'PLAZA',   peso: 'regular', size: 9.5  }],
+        [{ texto: 'MONUMENTO', peso: 'bold',    size: 12.5 }],
+        [{ texto: 'AMPLIO',    peso: 'regular', size: 9.8  }, { texto: 'ABIERTO', peso: 'light',   size: 9.0  }],
+        [{ texto: 'EDIFICIOS', peso: 'light',   size: 8.8  }, { texto: 'CERRADO', peso: 'light',   size: 8.6  }]
       ]
     }
   };
@@ -944,9 +958,10 @@ function mostrarTooltip(secId, e) {
   const nombreLimpio = sec.nombre.replace(/^(?:Calle|Avenida)\s+/i, '').toUpperCase();
   ttNombre.textContent = nombreLimpio;
 
-  const pctContVal = (sec.contencion / TOTAL_ENCUESTAS) * 100;
-  const pctCrucVal = (sec.cruce / TOTAL_ENCUESTAS) * 100;
-  const pctAperVal = (sec.apertura / TOTAL_ENCUESTAS) * 100;
+  const totalSec = sec.total || TOTAL_ENCUESTAS;
+  const pctContVal = (sec.contencion / totalSec) * 100;
+  const pctCrucVal = (sec.cruce / totalSec) * 100;
+  const pctAperVal = (sec.apertura / totalSec) * 100;
 
   ttBarContencion.style.width = `${pctContVal}%`;
   ttBarCruce.style.width = `${pctCrucVal}%`;
@@ -1937,6 +1952,212 @@ const RESPUESTAS_ENCUESTA_COMPLETAS = {
     CONSTRUCCIONES: [
       'Hay más espacios para caminar y no hay construcciones que delimiten el espacio para caminar, es amplio',
       'Abierto, vista amplia al mar y pocas construcciones.'
+    ]
+  },
+  // Respuestas reales de ARGENTINA (Barrio Puerto, Buenos Aires — 10 encuestas)
+  arg_calle1: {
+    EDIFICIOS: [
+      'Los edificios son enormes, se siente cerrado.',
+      'Hay muchos edificios y cosas a los lados.',
+      'Hay edificios bastante grandes a los costados.',
+      'Son avenidas amplias y hay bastante distancia entre edificios.'
+    ],
+    ESPACIO: [
+      'Tiene mucho más espacio.',
+      'Amplio y espacioso.',
+      'Es una avenida grande, con buena visibilidad y espacio.',
+      'Me parece bastante abierta, sobre todo por el espacio que tiene hacia el puerto.'
+    ],
+    GRANDE: [
+      'Es grande y tiene el río cerca a la vista.',
+      'Hay edificios bastante grandes a los costados.',
+      'Es una avenida bastante ancha con veredas grandes.',
+      'Es una avenida grande, con buena visibilidad y espacio.'
+    ],
+    AMPLIA: [
+      'Son avenidas amplias y hay bastante distancia entre edificios.',
+      'Amplio y espacioso.'
+    ],
+    ANCHA: [
+      'Es una avenida bastante ancha con veredas grandes.'
+    ],
+    ABIERTA: [
+      'Me parece bastante abierta, sobre todo por el espacio que tiene hacia el puerto.'
+    ],
+    RÍO: [
+      'Es grande y tiene el río cerca a la vista.'
+    ],
+    CERRADO: [
+      'Los edificios son enormes, se siente cerrado.'
+    ]
+  },
+  arg_calle2: {
+    EDIFICIOS: [
+      'Hay muchísimos transeúntes y edificios a los dos costados.',
+      'La veo muy cargada de cosas. Con los edificios y todo el tránsito no me parece tan abierta.',
+      'Mucho tránsito y edificios.',
+      'Mucho espacio; se puede ver la ciudad desde distintos edificios.',
+      'Es bastante cerrada, por edificios de un lado y tránsito de todos lados.',
+      'Hay mucho tránsito y edificios; es una zona bastante cargada.'
+    ],
+    TRÁNSITO: [
+      'La veo muy cargada de cosas. Con los edificios y todo el tránsito no me parece tan abierta.',
+      'Mucho tránsito y edificios.',
+      'Es bastante cerrada, por edificios de un lado y tránsito de todos lados.',
+      'Hay mucho tránsito y edificios; es una zona bastante cargada.'
+    ],
+    ANCHA: [
+      'Es ancha y hay bastante lugar.',
+      'Es ancha y tiene mucho movimiento.'
+    ],
+    MOVIMIENTO: [
+      'Esta avenida tiene bastante movimiento y construcciones.',
+      'Es ancha y tiene mucho movimiento.'
+    ],
+    ESPACIO: [
+      'Es abierto y hay bastante cielo y espacio.',
+      'Mucho espacio; se puede ver la ciudad desde distintos edificios.'
+    ],
+    ABIERTO: [
+      'Es abierto y hay bastante cielo y espacio.'
+    ],
+    CERRADA: [
+      'Es bastante cerrada, por edificios de un lado y tránsito de todos lados.'
+    ],
+    CARGADA: [
+      'La veo muy cargada de cosas. Con los edificios y todo el tránsito no me parece tan abierta.',
+      'Hay mucho tránsito y edificios; es una zona bastante cargada.'
+    ]
+  },
+  arg_calle3: {
+    EDIFICIOS: [
+      'Las calles se ven más cerradas por los edificios y hay bastante cosas.',
+      'Esto es más encerrado, los edificios cerca.',
+      'Los edificios te rodean bastante y se siente mucho tránsito; hay muchos edificios.',
+      'Edificios súper pegados.',
+      'Hay varios edificios de ambos lados y el espacio se ve más reducido.',
+      'Es bastante cerrada, edificios de ambos lados; no hay mucho espacio.'
+    ],
+    CERRADA: [
+      'Las calles se ven más cerradas por los edificios y hay bastante cosas.',
+      'Esto es más encerrado, los edificios cerca.',
+      'Es bastante cerrada, edificios de ambos lados; no hay mucho espacio.'
+    ],
+    APRETADA: [
+      'Es una zona con muchas construcciones y se siente más apretada.',
+      'Edificios súper pegados.'
+    ],
+    ANGOSTO: [
+      'Es más angosto.'
+    ],
+    REDUCIDO: [
+      'Hay varios edificios de ambos lados y el espacio se ve más reducido.'
+    ],
+    DESPEJADA: [
+      'Hay partes donde se ve bastante lejos y no hay tantas cosas que tapen.',
+      'Tiene algunas secciones despejadas.'
+    ]
+  },
+  arg_calle4: {
+    ANCHA: [
+      'Es muy ancha y se ve despejada. Podés moverte bastante.',
+      'Aunque es ancha, hay edificios y mucho movimiento.',
+      'Ancha, varias cuadras; muy aireante.',
+      'Es una calle; tiene una avenida muy ancha, mucha amplitud de un lado a otro.',
+      'Es una calle, tiene una avenida muy ancha de un lado a otro.'
+    ],
+    EDIFICIOS: [
+      'Aunque es ancha, hay edificios y mucho movimiento.',
+      'Mucho movimiento de autos y edificios altos y edificios a los costados.',
+      'Hay mucho movimiento y edificios altos.'
+    ],
+    MOVIMIENTO: [
+      'Aunque es ancha, hay edificios y mucho movimiento.',
+      'Mucho movimiento de autos y edificios altos y edificios a los costados.',
+      'Hay mucho movimiento y edificios altos.'
+    ],
+    AMPLIA: [
+      'Tiene una vereda amplia y la Av. es bastante larga.',
+      'Es muy amplia, pasan muchos autos.',
+      'Es una calle; tiene una avenida muy ancha, mucha amplitud de un lado a otro.'
+    ],
+    AUTOS: [
+      'Es muy amplia, pasan muchos autos.',
+      'Mucho movimiento de autos y edificios altos y edificios a los costados.'
+    ],
+    LARGA: [
+      'Tiene una vereda amplia y la Av. es bastante larga.',
+      'Tiene mucho [ilegible] y es una calle larga.'
+    ],
+    DESPEJADA: [
+      'Es muy ancha y se ve despejada. Podés moverte bastante.'
+    ]
+  },
+  arg_plaza_izq: {
+    ESPACIO: [
+      'Es una plaza grande y es espaciosa.',
+      'Se ve bastante abierta, hay espacio para caminar.',
+      'No es un espacio muy libre.',
+      'Me parece bastante libre, tiene gran espacio y árboles.',
+      'Se siente bastante abierto, espacio para caminar; se puede mirar para todos lados.',
+      'Ahí tenés bastante espacio libre y se ve todo más despejado.',
+      'Tiene sectores bastante marcados y no es todo un espacio libre.'
+    ],
+    LIBRE: [
+      'No es un espacio muy libre.',
+      'Me parece bastante libre, tiene gran espacio y árboles.',
+      'Ahí tenés bastante espacio libre y se ve todo más despejado.',
+      'Tiene sectores bastante marcados y no es todo un espacio libre.'
+    ],
+    ABIERTA: [
+      'Se ve bastante abierta, hay espacio para caminar.',
+      'Se siente bastante abierto, espacio para caminar; se puede mirar para todos lados.'
+    ],
+    GRANDE: [
+      'Es una plaza grande y es espaciosa.',
+      'Es un lugar bastante despejado, se puede ver hacia la plaza y es muy grande.'
+    ],
+    DESPEJADO: [
+      'Es un lugar bastante despejado, se puede ver hacia la plaza y es muy grande.',
+      'Ahí tenés bastante espacio libre y se ve todo más despejado.'
+    ],
+    AMPLIA: [
+      'Me parece bastante ancha y tiene el río cerca, así no se siente apretado.',
+      'Es bien amplia y tranquila.'
+    ]
+  },
+  arg_plaza_der: {
+    MONUMENTO: [
+      'El monumento y los edificios que están cerca hacen que se vea cerrado.',
+      'El monumento ocupa bastante lugar.',
+      'Tiene espacio alrededor, podés ver desde distintos lados el monumento.',
+      'El espacio es muy amplio y se puede ver alrededor del monumento.',
+      'El monumento es muy grande, es como una plaza.',
+      'Es muy abierto y podés acercarte al mismo monumento.'
+    ],
+    AMPLIO: [
+      'El espacio es muy amplio y se puede ver alrededor del monumento.',
+      'Podés ver todo y es muy amplio, una plaza.'
+    ],
+    ESPACIO: [
+      'Tiene espacio alrededor, podés ver desde distintos lados el monumento.',
+      'El espacio es muy amplio y se puede ver alrededor del monumento.',
+      'Mucho espacio porque está rodeado de avenidas con mucho tránsito y edificios gigantes.'
+    ],
+    ABIERTO: [
+      'Es muy abierto y podés acercarte al mismo monumento.'
+    ],
+    PLAZA: [
+      'Podés ver todo y es muy amplio, una plaza.',
+      'El monumento es muy grande, es como una plaza.'
+    ],
+    EDIFICIOS: [
+      'El monumento y los edificios que están cerca hacen que se vea cerrado.',
+      'Mucho espacio porque está rodeado de avenidas con mucho tránsito y edificios gigantes.'
+    ],
+    CERRADO: [
+      'El monumento y los edificios que están cerca hacen que se vea cerrado.',
+      'Por causa de los lados.'
     ]
   }
 };

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Pasos por la Amplitud — Acerca del proyecto</title>
+
+  <!-- Tipografía global: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --ink-primary: #111111;
+      --ink-secondary: #222222;
+      --contencion: #F17149;
+      --apertura: #3FC2E9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Botón de volver: flecha visible fija en la esquina superior izquierda (misma zona del menú) */
+    .btn-volver {
+      position: fixed;
+      left: 28px;
+      top: 28px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      color: var(--apertura);
+      text-decoration: none;
+      outline: none;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+    }
+
+    .btn-volver svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .btn-volver:hover {
+      transform: translateX(-4px) scale(1.06);
+      color: #22b2dd;
+    }
+
+    .btn-volver:focus-visible {
+      outline: 2px solid var(--apertura);
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
+
+    /* Contenedor único centrado vertical y horizontalmente sobre blanco puro */
+    .about-pantalla {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 36px;
+    }
+
+    .about-contenido {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .about-pregunta {
+      font-size: clamp(1.38rem, 2.55vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      margin-bottom: 40px;
+      max-width: 30ch;
+    }
+
+    .about-descripcion {
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .t-naranja {
+      color: var(--contencion);
+    }
+
+    .t-celeste {
+      color: var(--apertura);
+    }
+
+    .t-destaque {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 768px) {
+      .btn-volver {
+        left: 14px;
+        top: 14px;
+      }
+      .about-pantalla {
+        padding: 80px 24px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="btn-volver" aria-label="Volver al mapa" title="Volver al mapa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+  </a>
+
+  <main class="about-pantalla">
+    <div class="about-contenido">
+      <h1>Pasos por la Amplitud</h1>
+      <p class="about-pregunta">
+        ¿Cómo se percibe el entorno según la <span class="t-naranja">amplitud</span> del espacio?
+      </p>
+      <p class="about-descripcion">
+        Visualización de respuestas recogidas en terreno sobre cómo las personas sienten la
+        <span class="t-naranja">contención</span> y la <span class="t-celeste">apertura</span> al caminar por
+        <span class="t-destaque">Barrio Puerto</span> en <span class="t-destaque">Valparaíso</span> y
+        <span class="t-destaque">Buenos Aires</span>, haciendo visibles tanto las percepciones compartidas como sus diferencias.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
